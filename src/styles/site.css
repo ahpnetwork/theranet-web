@@ -376,6 +376,7 @@ details[open] > summary::after { content: '–'; }
 /* Homepage on phones: tighter spacing and one alignment throughout. */
 @media (max-width: 820px) {
   .band { padding-block: 48px; }
+  .fm-grid, .fm-seq { max-width: 480px; margin-inline: auto; }
   .rts { text-align: center; }
   .rts .more.left { text-align: center; justify-content: center; }
   .gain { gap: 24px; }
