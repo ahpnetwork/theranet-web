@@ -57,15 +57,18 @@ img, picture { display: block; width: 100%; height: auto; }
 
 .hero { padding-block: clamp(28px, 4vw, 56px) clamp(44px, 5vw, 72px); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 4.3fr) minmax(0, 7.7fr); gap: 5%; align-items: center; }
+.hero .sub { text-wrap: balance; }
+.hero h1 { font-size: clamp(40px, 4.5vw, 58px); }
 .for { color: var(--teal); font-weight: 600; margin-bottom: 14px; }
 .map { position: relative; background: #fff; border-radius: 22px; padding: 20px; color: #526062; }
 .bodies { position: relative; }
 .layer { position: absolute; inset: 0; height: 100%; }
 .map ul { list-style: none; margin: 0; padding: 0; }
+.map .key-head { position: absolute; left: 40%; top: var(--top); color: #1d5a5f; font: 600 15px/1.3 var(--head); }
 .map li { position: absolute; left: 40%; top: var(--top); padding-left: 12px; border-left: 4px solid var(--c); font-size: 15px; line-height: 1.35; }
 .map b { display: block; color: #122022; font: 600 17px/1.3 var(--head); letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: no-preference) {
-  .layer, .map li { animation: fill-in 0.7s ease-out calc(0.5s + var(--i) * 0.55s) backwards; }
+  .layer, .map li, .key-head { animation: fill-in 0.7s ease-out calc(0.5s + var(--i) * 0.55s) backwards; }
   @keyframes fill-in { from { opacity: 0; } }
 }
 
@@ -123,6 +126,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer b { color: var(--ink); }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 
+/* The words move under the bodies before they would touch them. */
+@media (max-width: 1100px) {
+  .keys { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; margin-top: 16px; }
+  .map ul { display: grid; gap: 10px; margin-top: 8px; }
+  .map li, .map .key-head { position: static; }
+}
 @media (max-width: 920px) {
   .links, .sign-in { display: none; }
   .menu-btn { display: block; }
@@ -133,8 +142,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .hero-grid, .split, .offline .split, .gain, .chain, .duo, .booked { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 36px; }
   .map { padding: 16px; }
-  .map ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-  .map li { position: static; }
+  .keys { grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+  .keys > div:first-child { grid-row: span 2; }
   .pair { padding: 0; }
   .pair > .shot, .written { width: 100%; position: static; }
   .written { margin-top: 14px; }
