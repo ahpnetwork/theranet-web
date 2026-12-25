@@ -25,6 +25,8 @@ import report from '../assets/report.webp';
 import reportPhone from '../assets/report-phone.webp';
 import rts from '../assets/rts.webp';
 import rtsPhone from '../assets/rts-phone.webp';
+import snipRom from '../assets/snip-rom.webp';
+import snipTests from '../assets/snip-tests.webp';
 import story from '../assets/story.webp';
 import storyPhone from '../assets/story-phone.webp';
 import tileAvg from '../assets/tile-avg.webp';
@@ -93,6 +95,11 @@ const progress = [
     <div class="wrap">
       <div class="say"><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
       <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
+      <div class="beside">
+        <p>Beside the rest of the examination</p>
+        <figure><Shot src={snipRom} alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /><figcaption>Range of motion</figcaption></figure>
+        <figure><Shot src={snipTests} alt="Hawkins-Kennedy positive on the right, Empty can negative" /><figcaption>Special tests</figcaption></figure>
+      </div>
       <div class="versus">
         {readings.map(([title, points]) => <div><h3>{title}</h3><ul>{points.map((p) => <li>{p}</li>)}</ul></div>)}
       </div>
