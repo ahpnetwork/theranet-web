@@ -202,7 +202,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
       </form>
       {/* A first look at the chart, until there is a patient to open. */}
       {patients.length === 0 && picture && (
-        <picture>
+        <picture className="block">
           <source media="(max-width: 743px)" srcSet={picture.narrow} />
           <img src={picture.wide} width={1996} height={372} alt="The palpation grid, with graded and treated points on three segments" className="w-full rounded-2xl border border-[var(--border)]" />
         </picture>
