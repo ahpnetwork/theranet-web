@@ -1,4 +1,5 @@
 ---
+import HeroScreens from '../components/HeroScreens.astro';
 import BodyMap from '../components/BodyMap.astro';
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
@@ -92,32 +93,35 @@ const progress = [
         <p class="act"><a class="btn" href={LINKS.signUp}>Start free</a><a href="/pricing/">See pricing</a></p>
         <p class="free">Free for good, up to 50 visits a month.</p>
       </div>
-      <figure class="chart">
-        <BodyMap />
-        <figcaption>Your patient’s clinical picture in one chart</figcaption>
-      </figure>
+      <HeroScreens />
     </div>
   </section>
 
-  <section class="band deep">
-    <div class="wrap say why">
-      <h2>Built by a practising physiotherapist</h2>
-      <blockquote>“I tried other software, and it didn’t fit the way I work. The assessments and workflows weren’t made for physiotherapy, so I built TheraNet around a physiotherapist’s day.”</blockquote>
-    </div>
-  </section>
-
-  <section class="band">
+  <section class="band deep" id="why">
     <div class="wrap">
-      <div class="say"><h2>Where other tools may fall short</h2></div>
-      <ul class="gaps">
-        {gaps.map(([pain, answer]) => <li><p>{pain}</p><p><b>{answer}</b></p></li>)}
-      </ul>
+      <div class="say"><h2>Why TheraNet</h2></div>
+      <div class="whygrid">
+        <blockquote><p>“I tried other software, and it didn’t fit the way I work. The assessments and workflows weren’t made for physiotherapy, so I built TheraNet around a physiotherapist’s day.”</p><p class="by">The practising physiotherapist who built TheraNet</p></blockquote>
+        <div>
+          <h3>Where other tools may fall short</h3>
+          <ul class="gaps">
+            {gaps.map(([pain, answer]) => <li><p>{pain}</p><p><b>{answer}</b></p></li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="band raised" id="therapists">
+  <section class="band" id="therapists">
     <div class="wrap">
-      <div class="say"><p class="for">For therapists</p><h2>You tap. It writes.</h2><p>The complaint and history, in clear clinical sentences.</p></div>
+      <div class="say"><p class="for">For therapists</p><h2>Your patient’s clinical picture in one chart</h2><p>Symptoms, history and findings fill in on the body chart as you assess.</p></div>
+      <div class="chart"><BodyMap /></div>
+    </div>
+  </section>
+
+  <section class="band raised">
+    <div class="wrap">
+      <div class="say"><h2>You tap. It writes.</h2><p>The complaint and history, in clear clinical sentences.</p></div>
       <div class="pair">
         <Shot src={story} phone={storyPhone} alt="Symptoms, onset, duration and episode chosen by tapping" />
         <div class="written">

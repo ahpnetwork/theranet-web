@@ -30,13 +30,13 @@ const timed = groups.map((g) => {
 });
 const layers = timed.flatMap((g) => g.items);
 const widths = [480, 760, 1100, 1600];
-const sizes = '(max-width: 820px) 92vw, 700px';
+const sizes = '(max-width: 820px) 92vw, 860px';
 ---
 
 <div class="map">
   <div class="bodies">
-    <Image src={body} alt="Body chart, front and back, with symptoms, past surgery, past injury and findings filled in" widths={widths} sizes={sizes} loading="eager" fetchpriority="high" />
-    {layers.map((l) => <Image src={l.img} alt="" widths={widths} sizes={sizes} loading="eager" class="layer" style={`--i:${l.at}`} />)}
+    <Image src={body} alt="Body chart, front and back, with symptoms, past surgery, past injury and findings filled in" widths={widths} sizes={sizes} loading="lazy" />
+    {layers.map((l) => <Image src={l.img} alt="" widths={widths} sizes={sizes} loading="lazy" class="layer" style={`--i:${l.at}`} />)}
   </div>
   <div class="keys">
     {timed.map((g) => (
@@ -47,3 +47,16 @@ const sizes = '(max-width: 820px) 92vw, 700px';
     ))}
   </div>
 </div>
+
+{/* The chart fills in when it comes into view. Without this script it fills in on load. */}
+<script is:inline>
+  document.querySelectorAll('.map').forEach((map) => {
+    if (!('IntersectionObserver' in window)) return;
+    map.classList.add('wait');
+    new IntersectionObserver((seen, watch) => {
+      if (!seen.some((s) => s.isIntersecting)) return;
+      map.classList.remove('wait');
+      watch.disconnect();
+    }, { threshold: 0.35 }).observe(map);
+  });
+</script>

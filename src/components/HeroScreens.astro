@@ -1,0 +1,29 @@
+---
+/** One patient's visit in three real app screens: booked, assessed, paid. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import day from '../assets/hero-day.webp';
+import assess from '../assets/hero-assess.webp';
+import pay from '../assets/hero-pay.webp';
+import payPhone from '../assets/hero-pay-phone.webp';
+const webp = async (src: ImageMetadata) => (await getImage({ src, format: 'webp' })).src;
+const cards = [
+  { name: 'Assess', src: assess, small: assess, alt: 'Shoulder flexion, right 145 degrees and left 170 degrees, right 25 degrees less' },
+  { name: 'Collect', src: pay, small: payPhone, alt: 'Package visit, session 1 of 10, with ₹4,000 to collect' },
+];
+const urls = await Promise.all(cards.map(async (c) => [await webp(c.src), await webp(c.small)]));
+const dayUrl = await webp(day);
+---
+
+<div class="screens">
+  <figure class="base"><figcaption>Book</figcaption><img src={dayUrl} width={day.width} height={day.height} alt="Today’s schedule for two therapists, with Meera Nair at 9:30" loading="eager" fetchpriority="high" /></figure>
+  {cards.map((c, i) => (
+    <figure class="card">
+      <figcaption>{c.name}</figcaption>
+      <picture>
+        <source media="(max-width: 820px)" srcset={urls[i][1]} width={c.small.width} height={c.small.height} />
+        <img src={urls[i][0]} width={c.src.width} height={c.src.height} alt={c.alt} loading="eager" />
+      </picture>
+    </figure>
+  ))}
+</div>
