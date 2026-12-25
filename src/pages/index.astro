@@ -23,8 +23,22 @@ import reportPhone from '../assets/report-phone.webp';
 import session from '../assets/session.webp';
 import tap from '../assets/tap.webp';
 import tapPhone from '../assets/tap-phone.webp';
+import tileAvg from '../assets/tile-avg.webp';
+import tileAvgPhone from '../assets/tile-avg-phone.webp';
+import tileNew from '../assets/tile-new.webp';
+import tileNewPhone from '../assets/tile-new-phone.webp';
+import tilePacks from '../assets/tile-packs.webp';
+import tilePacksPhone from '../assets/tile-packs-phone.webp';
+import tileRepeat from '../assets/tile-repeat.webp';
+import tileRepeatPhone from '../assets/tile-repeat-phone.webp';
 import { LINKS, PLANS } from '../site';
 
+const tiles = [
+  { src: tileNew, phone: tileNewPhone, alt: 'New patients: 44, up 7%' },
+  { src: tileRepeat, phone: tileRepeatPhone, alt: 'Repeat visits within 30 days: 86%' },
+  { src: tilePacks, phone: tilePacksPhone, alt: 'Packages started: 12' },
+  { src: tileAvg, phone: tileAvgPhone, alt: 'Average charge per session: ₹735' },
+];
 const strength = [['9.4 kg', 'Right'], ['11.2 kg', 'Left'], ['84%', 'Symmetry']];
 /** Bars are a share of the other side, except SPADI, which is out of 100. */
 const progress = [
@@ -122,10 +136,11 @@ const progress = [
 
   <section class="band deep">
     <div class="wrap">
-      <div class="say"><h2>Know how your clinic is doing</h2><p>Revenue and visits, month by month.</p></div>
+      <div class="say"><h2>Know how your clinic is doing</h2><p>New patients, repeat visits, packages and revenue, month by month.</p></div>
+      <div class="tiles">{tiles.map((t) => <Shot {...t} />)}</div>
       <div class="duo">
-        <Shot src={revenue} phone={revenuePhone} alt="Bar chart of monthly revenue, rising and falling through the year, ₹2,54,800 in November" />
-        <Shot src={visits} phone={visitsPhone} alt="Bar chart of monthly patient visits, rising and falling through the year, 327 in November" />
+        <Shot src={revenue} phone={revenuePhone} alt="Bar chart of monthly revenue, rising and falling through the year, ₹2,35,200 in November" />
+        <Shot src={visits} phone={visitsPhone} alt="Bar chart of monthly patient visits, rising and falling through the year, 320 in November" />
       </div>
     </div>
   </section>

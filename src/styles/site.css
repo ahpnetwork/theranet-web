@@ -98,6 +98,8 @@ img, picture { display: block; width: 100%; height: auto; }
 .booked { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: 32px; align-items: center; }
 .booked .phone { margin: 0; height: auto; border-bottom: 9px solid #061517; border-radius: 38px; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-bottom: 26px; }
+.tiles .shot { border-radius: 20px; }
 .duo > div { display: flex; flex-direction: column; }
 .duo h3 { margin-bottom: 14px; }
 .duo div .shot { flex: 1; }
@@ -138,6 +140,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .split + .shot { margin-top: 30px; }
   .offline { text-align: center; padding-top: 60px; }
   .phone { margin: 0 auto; width: min(320px, 100%); height: 500px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
   .booked .phone { width: min(290px, 100%); margin-inline: auto; }
   .report { max-height: none; mask-image: none; }
   .chain { max-width: 440px; margin-inline: auto; }
