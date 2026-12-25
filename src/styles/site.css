@@ -395,7 +395,7 @@ details[open] > summary::after { content: '–'; }
   .gain > div { background: var(--deep); border-radius: 16px; padding: 20px; }
   .devices { margin-inline: -2%; }
 }
-.from, .full-note, .fold > summary { display: none; }
+.from, .fold > summary { display: none; }
 
 /* Phones. Most visitors arrive here, so pages are kept short and pictures large enough to read. */
 @media (max-width: 700px) {
@@ -427,7 +427,7 @@ details[open] > summary::after { content: '–'; }
   .gaps thead { display: none; }
   .fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-block: 1px solid #2c5458; font: 600 18px var(--head); }
   .fold[open] > summary { border-bottom: 0; }
-  .full-note { display: block; margin-top: 18px; }
+  .report { mask-image: linear-gradient(#000 78%, transparent); }
   .gaps tr:is(tbody *) { border-top: 1px solid #2c5458; padding: 11px 0; }
   .gaps td:is(:first-child, :last-child), .gaps tr:last-child td:last-child { border: 0; border-radius: 0; background: none; padding: 0; line-height: 1.45; }
   .gaps td:first-child { font-size: 15px; }
