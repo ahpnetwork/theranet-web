@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'TheraNet',
   /** The website's own address, without a slash at the end. Change it when the domain is connected. */
-  url: 'https://theranet-web.theranetconnect.workers.dev',
+  url: 'https://theranet.in',
   title: 'TheraNet: physiotherapy assessment and clinic app',
   description:
     'Physiotherapy assessments, notes, home visits and payments in one app. The body chart and the note fill in as you assess. Free for good up to 50 visits a month.',
