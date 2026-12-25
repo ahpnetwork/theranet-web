@@ -1,0 +1,536 @@
+@import 'tailwindcss' source(none);
+@source '..';
+@source '../../pages/fm';
+
+/*
+ * `tab:` breakpoint — 744px, not Tailwind's default `md:` (768px).
+ * Deliberately custom: iPad Mini's portrait width is 744px, just under
+ * `md:`, so screens using `md:` for the phone/tablet split were putting
+ * it in the phone-card layout by accident. `tab:` is the one breakpoint
+ * every "does this count as a working tablet" decision in the app should
+ * use, so that answer stays consistent everywhere rather than each screen
+ * picking its own threshold.
+ *
+ * `desktop:` breakpoint — 1000px, matching the plain-CSS tablet/desktop
+ * split below (`.screen-body` etc). For layouts that reserve their own
+ * side column (Settings' section nav rail), switching that column in at
+ * `tab:` steals width from content at exactly the iPad-portrait widths
+ * `tab:` exists to serve well — a 744-834px iPad portrait was left with a
+ * ~500px content area. Those layouts should gate the side column on
+ * `desktop:` instead, so iPad portrait still gets the tablet content
+ * layout (`tab:`-gated tables etc.) at full width, with just the nav
+ * itself staying as horizontal chips through the whole tablet range.
+ */
+@theme {
+  --breakpoint-tab: 46.5rem;
+  --breakpoint-desktop: 62.5rem;
+  --breakpoint-wide: 80rem;
+  /*
+   * Small-text tiers, below `text-xs` (12px) so secondary text sits clearly under the main information.
+   * Field labels 13px, hints and notes 11px, captions (chart ruler, legend, tiny badges) 10px.
+   */
+  --text-label: 13px;
+  --text-label--line-height: 1.35;
+  --text-hint: 11px;
+  --text-hint--line-height: 1.4;
+  --text-caption: 10px;
+  --text-caption--line-height: 1.3;
+  /* Block titles inside a section (owner-approved type scale, 2026-12-03: 11 · 12 · 13 · 14 · 15 · 16). */
+  --text-block: 15px;
+  --text-block--line-height: 1.3;
+}
+
+/* A mouse-and-monitor screen reads small text from further away than a phone does: captions step up to 11px. */
+@media (min-width: 62.5rem) {
+  :root {
+    --text-caption: 11px;
+  }
+}
+
+/*
+ * Design tokens. Neutrals (paper/surface/ink/muted/border) are true neutral
+ * gray — only the accents carry hue. Teal is the one primary action color
+ * (buttons, active nav, links); rust is reserved for attention states only
+ * (alerts, the current-session marker, non-zero adjustments) and is never a
+ * background fill; moss is confirmed-good states only (paid, synced).
+ */
+:root {
+  --paper: #f5f5f4;
+  --surface: #ffffff;
+  --ink: #262626;
+  --muted: #3f4549;
+  --border: #e2e2e1;
+  --teal: #2c5f63;
+  --teal-strong: #244d50;
+  --teal-light: #e4edec;
+  /* Guided setup only: the one dark surface, and a quiet fill for settled cards. */
+  --teal-deep: #173a3d;
+  --teal-mist: #f1f6f5;
+  --rust: #a6552f;
+  --rust-light: #f3e4dd;
+  /* Rust text on the stronger selected tint (4.9:1 on #ecd0c2, where --rust is 3.6:1). */
+  --rust-text: #8a4325;
+  --moss: #5b7a52;
+  --moss-strong: #41583b;
+  --moss-light: #eaf0e7;
+  /* Core Assessment (ported from TheraNet-OS): amber = stale-package /
+     screening-concern states, slate = incomplete-note states. */
+  --amber: #9c6f1e;
+  --amber-light: #f6ecd8;
+  /* Amber text on amber fills (attention pills, due Collect): 5.3:1 on --amber-light, where --amber is 3.8:1. */
+  --amber-strong: #80591a;
+  --slate: #55636e;
+  --slate-light: #e9edf0;
+  /* Stat icon hues only (Workspace stat badges) — never for state. */
+  --sky: #2f6690;
+  --sky-light: #e3eef6;
+  --plum: #6a4c86;
+  --plum-light: #eee8f4;
+  /* Neutral selected state in the Assessment editor: a muted dark slate-teal (less saturated than --teal, crisp with white text). */
+  --teal-mid: #46666b;
+  /* Shift type chips (Team → Shifts): eight distinct palettes, one per shift type, picked by the type's id. */
+  --shift-1-bg: #e6f4f1;
+  --shift-1-ink: #1b5e54;
+  --shift-1-line: #9fd3c7;
+  --shift-2-bg: #e8edf9;
+  --shift-2-ink: #1e3a8a;
+  --shift-2-line: #a5b4fc;
+  --shift-3-bg: #fef3c7;
+  --shift-3-ink: #92400e;
+  --shift-3-line: #fcd34d;
+  --shift-4-bg: #ecfdf5;
+  --shift-4-ink: #065f46;
+  --shift-4-line: #6ee7b7;
+  --shift-5-bg: #f5f3ff;
+  --shift-5-ink: #5b21b6;
+  --shift-5-line: #c4b5fd;
+  --shift-6-bg: #fff1f2;
+  --shift-6-ink: #9f1239;
+  --shift-6-line: #fda4af;
+  --shift-7-bg: #f0f9ff;
+  --shift-7-ink: #0369a1;
+  --shift-7-line: #7dd3fc;
+  --shift-8-bg: #fef9c3;
+  --shift-8-ink: #854d0e;
+  --shift-8-line: #fde047;
+  --shadow-1: 0 1px 2px rgba(38, 38, 36, 0.06), 0 2px 8px rgba(38, 38, 36, 0.05);
+  --shadow-2: 0 4px 16px rgba(38, 38, 36, 0.08), 0 1px 3px rgba(38, 38, 36, 0.06);
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Titles, section headers and patient names (Inter, semibold) — the headline face, not the body face. */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* MRNOs, invoice numbers, and every currency figure — misaligned rupee
+   columns are the fastest way for a ledger to look untrustworthy. Tabular figures in the body font: every digit is the
+   same width so columns line up, but the commas stay narrow (a monospaced font gives each comma a full digit cell, which
+   made "₹1,50,000" look gappy). */
+.font-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chart bars grow from the baseline on mount (see components/BarChart.tsx) */
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.bar-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar-grow 0.45s ease-out backwards;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  /* The app's own side padding (Shell's <main>, 1rem each side) is screen chrome. Left on, it stacks on the document's
+     @page margin: a clinical note printed with a 14 mm margin came out with about 18 mm. */
+  body main {
+    padding-inline: 0 !important;
+  }
+}
+
+/* Clinic documents (bills, receipts, clinical notes). One look for the screen, the shared PDF and every printer: colours are
+   dark enough to read in grey, Total is set apart by rules and weight, and only the table headings carry a very light tint
+   (a printer or browser that drops backgrounds loses nothing, because those headings also have their own rules). */
+.doc-paper {
+  --doc-rule: var(--teal);
+  --doc-name: var(--teal-deep);
+  --doc-head: var(--teal-strong);
+  --doc-fill: var(--teal-mist);
+  --doc-good: var(--moss-strong);
+  --doc-due: var(--rust);
+}
+
+/* ==========================================================================
+   Core Assessment / Note Editor — ported wholesale from TheraNet-OS's
+   index.css rather than hand-translated to Tailwind (docs/CORE-ASSESSMENT-
+   PORT-PLAN.md §4.6). Class names mirror TheraNet-OS's mockup 1:1.
+   ========================================================================== */
+
+/* Deliberately NOT sticky. It used to be `position: sticky; top: 0`, which
+   collided with Shell's app nav (also sticky at top:0, but z-10 vs this
+   z-2) -- they overlapped instead of stacking, so this header's back-link
+   sat *behind* the nav and unreachable, and the combined sticky chrome
+   (~110px) exceeded the 80px that NoteEditorPage's jump-nav (`md:top-20`)
+   and its sections (`scroll-mt-20`) both assume, cutting the first rail
+   item off the top and landing jumped-to sections under the header.
+   Non-sticky leaves the nav as the only sticky chrome (~57px), which both
+   80px offsets clear comfortably. */
+.app-header {
+  /* Horizontal padding deliberately 0: Shell's <main> (Shell.tsx) already
+     applies px-4 around every page. This page is the only .app-header
+     user, so it doubled up unnoticed until it made the note editor
+     measurably narrower than every other screen on mobile. */
+  padding: 16px 0 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+.screen-title { font-family: var(--font-display); font-size: 21px; font-weight: 600; margin: 2px 0 0; }
+.screen-body { padding: 16px 0; display: flex; flex-direction: column; gap: 18px; max-width: 720px; margin: 0 auto; width: 100%; }
+
+.section-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 720px) {
+  .stat-row { gap: 12px; }
+}
+@media (min-width: 1000px) {
+  .stat-row { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+}
+
+.pheader { display: flex; align-items: center; gap: 12px; }
+.pheader .avatar { width: 52px; height: 52px; font-size: 18px; }
+.pheader .pname-row { display: flex; align-items: center; gap: 8px; }
+.pheader .pname { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.pheader .pmeta { font-size: 12px; color: var(--muted); margin-top: 4px; font-family: var(--font-mono); }
+
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--teal-light); color: var(--teal-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 600; font-size: 13px;
+  flex-shrink: 0;
+}
+
+.chip { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; display: inline-block; }
+.chip.pending { background: var(--rust-light); color: var(--rust); }
+.chip.pkg { background: var(--teal-light); color: var(--teal-strong); }
+.chip.inactive { background: var(--slate-light); color: var(--slate); }
+
+.kebab { color: var(--muted); font-size: 15px; padding: 2px 4px; flex-shrink: 0; align-self: center; background: none; border: none; cursor: pointer; }
+
+.frozen-note {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--amber-light); color: var(--amber); font-size: 11.5px; font-weight: 500;
+  border-radius: 10px; padding: 8px 11px; margin-bottom: 12px;
+}
+/* ---------------------------------------------------------------------------
+   Form primitives — kept in exact visual lockstep with the Tailwind
+   equivalents in components/ui.tsx (`Field`, `inputCls`, `SectionCard`,
+   `btnPrimary`, `btnSecondary`). NoteEditorPage/BodyChart are written
+   against these plain-CSS classes while every other screen uses the
+   Tailwind ones, so any drift here shows up as two visibly different form
+   styles in the same app. Values below mirror ui.tsx literally:
+     label  = `mb-1 block text-xs font-medium text-[var(--muted)]`
+     input  = `w-full rounded-md border bg-[var(--surface)] px-3 py-2 text-sm
+               focus:border-[var(--teal)] disabled:bg-[var(--paper)]`
+   If ui.tsx changes, change these too.
+   --------------------------------------------------------------------------- */
+.field-block { margin-bottom: 10px; }
+.field-block label,
+.field-label {
+  display: block; font-size: 12px; font-weight: 500; letter-spacing: normal;
+  text-transform: none; color: var(--muted); margin-bottom: 4px;
+}
+.field-block input, .field-block select, .field-block textarea,
+.field-input {
+  width: 100%; font-family: var(--font-sans); font-size: 16px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; box-sizing: border-box;
+}
+@media (min-width: 640px) {
+  .field-block input, .field-block select, .field-block textarea,
+  .field-input { font-size: 14px; }
+}
+.field-block input:focus, .field-block select:focus, .field-block textarea:focus,
+.field-input:focus {
+  outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 30%, transparent);
+}
+.field-block input:disabled, .field-block select:disabled, .field-block textarea:disabled,
+.field-input:disabled {
+  background: var(--paper); color: var(--muted); cursor: not-allowed;
+}
+.field-block textarea { resize: vertical; min-height: 50px; font-family: var(--font-sans); }
+.modal-shell { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-2); overflow: hidden; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.modal-header h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.modal-close { background: none; border: none; font-size: 20px; color: var(--muted); cursor: pointer; padding: 0; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { color: var(--ink); }
+.modal-body { padding: 16px 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; padding: 0 18px 16px; border-top: 1px solid var(--border); }
+/* Mirrors `btnSecondary` / `btnPrimary` in ui.tsx — these were pills
+   (border-radius 999px, 12.5px) while every Tailwind button in the app is
+   a 6px-radius 14px rounded rect, so the note editor's buttons read as a
+   different app. */
+.btn-secondary {
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  font-size: 14px; font-weight: 500; border-radius: 8px; padding: 8px 16px; min-height: 44px;
+  cursor: pointer; font-family: var(--font-sans);
+}
+.btn-secondary:hover { background: var(--paper); }
+.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background: var(--teal); color: #fff; border: none;
+  font-size: 14px; font-weight: 500; border-radius: 8px; padding: 8px 16px; min-height: 44px;
+  cursor: pointer; font-family: var(--font-sans);
+}
+.btn-primary:hover { background: var(--teal-strong); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.panel-close { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 2px 6px; }
+
+/* Mirrors `SectionCard` in ui.tsx (rounded-2xl / p-5 / shadow-sm) — for a
+   top-level page section, not a repeated entry inside one. */
+.setup-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; box-shadow: var(--shadow-1);
+}
+
+/* One row of a repeatable list (a trauma event, a goal, a ROM entry…).
+   Earlier attempt gave this its own background/border/radius (a lighter
+   .setup-card) -- still read as a distinct grey box sitting inside an
+   otherwise flat white section, "patchwork" against the plain fields
+   around it, no matter how light. No box at all now: same background as
+   its section (none — transparent), just a hairline divider between
+   entries, the same `divide-y` pattern already used for every other list
+   in this app (invoices, the visits table, a patient's note history) —
+   so a repeated entry is legible as "one more row," not a separate
+   surface. */
+.list-entry {
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.list-entry:first-child { padding-top: 0; }
+.list-entry:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* Was `1fr 1fr` unconditionally — two input columns on a 360px phone,
+   which is why fields overflowed the card and got clipped on mobile.
+   Now matches the `grid-cols-1 sm:grid-cols-2` pattern the Tailwind forms
+   use, at Tailwind's own sm: breakpoint so both stacks flip together. */
+.field-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* Title/subtitle header for the always-open blocks (General health,
+   Attending therapist) that sit outside the accordion — deliberately
+   identical to .setup-section-head's typography so they read as the same
+   kind of thing, minus the chevron since they don't collapse. */
+.ne-block-head { margin-bottom: 14px; }
+.ne-block-head h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin: 0; }
+.ne-block-head .sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+.setup-accordion { display: flex; flex-direction: column; gap: 12px; }
+.setup-section {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: var(--shadow-1); overflow: hidden;
+}
+.setup-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; cursor: pointer; background: none; border: none; width: 100%; text-align: left;
+}
+.setup-section-head h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin: 0; }
+.setup-section-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.setup-section-head .chev { color: var(--muted); transition: transform 0.15s; font-size: 12px; }
+.setup-section.open .setup-section-head .chev { transform: rotate(90deg); }
+.setup-section-body { display: none; padding: 0 20px 20px; }
+.setup-section.open .setup-section-body { display: block; }
+
+.empty-note { font-size: 13px; color: var(--muted); padding: 12px 2px; }
+
+/* multi-select / tri-state toggle chips */
+.toggle-chip {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+}
+.toggle-chip.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.toggle-chip.state-yes { background: var(--rust); border-color: var(--rust); color: #fff; }
+.toggle-chip.state-no { background: var(--moss); border-color: var(--moss); color: #fff; }
+.toggle-chip.state-some-concern { background: var(--amber); border-color: var(--amber); color: #fff; }
+.toggle-chip.state-significant-concern { background: var(--rust); border-color: var(--rust); color: #fff; }
+.toggle-chip.state-no-concern { background: var(--moss); border-color: var(--moss); color: #fff; }
+/* In a layer so Tailwind display utilities (`hidden`, `desktop:hidden`) can
+   override it — unlayered, it beat them and the Schedule therapist chips
+   showed on desktop beside the rail's own therapist list. */
+@layer components {
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* Centered pop-up panels: never taller than the visible screen, scroll inside
+     instead. Without it, a short phone (or an open keyboard) cuts off the top
+     and the action buttons with no way to reach them. 100dvh tracks the
+     browser toolbar; the vh line is the fallback for browsers without dvh. */
+  .dialog-panel {
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.mini-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 6px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+.mini-table td { padding: 3px 6px; }
+.mini-table select, .mini-table input { width: 100%; font-size: 12px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+
+.nrs-scale, .psfs-scale { display: flex; gap: 3px; }
+.nrs-scale .n, .psfs-scale .n { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 11px; padding: 5px 0; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+.nrs-scale .n.active, .psfs-scale .n.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.scale-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 3px; }
+.derived-value { font-size: 11px; color: var(--teal-strong); background: var(--teal-light); border-radius: 8px; padding: 5px 9px; margin-top: 4px; }
+
+.outcome-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 10px; box-shadow: var(--shadow-1); text-align: center; }
+.outcome-card .instrument { font-size: 10.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.outcome-card .score { font-family: var(--font-mono); font-size: 17px; font-weight: 500; margin: 3px 0; }
+.outcome-card .score .arrow { font-size: 13px; }
+.outcome-card.improving .score { color: var(--moss); }
+.outcome-card .trend-label { font-size: 10.5px; color: var(--moss); }
+.outcome-card.declining .score { color: var(--rust); }
+.outcome-card.declining .trend-label { color: var(--rust); }
+
+/* Note Editor: real mockup parity */
+.ne-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+.ne-episode { font-size: 11px; color: var(--muted); }
+.note-status-chip { font-size: 10px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--amber-light); color: var(--amber); }
+.note-status-chip.completed { background: var(--moss-light); color: var(--moss); }
+
+.mode-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; box-shadow: var(--shadow-1); }
+.mode-toggle button { font-family: var(--font-sans); font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 999px; border: none; background: transparent; color: var(--muted); cursor: default; }
+.mode-toggle button.active { background: var(--teal); color: #fff; }
+
+.carry-forward { background: var(--paper); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
+.carry-forward .cf-update { color: var(--teal-strong); font-weight: 600; cursor: pointer; background: none; border: none; padding: 0; font-family: var(--font-sans); font-size: 12px; }
+
+/* Same card geometry as .setup-section so screening sits in the same
+   visual rhythm as every other block on the note — it keeps its
+   status-tinted background (that colour IS the signal) but no longer has
+   its own radius/padding scale. */
+.screening-banner { border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-1); overflow: hidden; }
+.screening-banner.clear { background: var(--moss-light); border-color: transparent; }
+.screening-banner.amber { background: var(--amber-light); border-color: transparent; }
+.screening-banner.red { background: var(--rust-light); border-color: transparent; }
+.sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 20px; cursor: pointer; font-size: 16px; font-weight: 600; font-family: var(--font-display); background: none; border: none; width: 100%; text-align: left; }
+.screening-banner.clear .sb-head { color: var(--moss); }
+.screening-banner.amber .sb-head { color: var(--amber); }
+.screening-banner.red .sb-head { color: var(--rust); }
+.sb-head .chev { transition: transform 0.15s; opacity: 0.7; }
+.screening-banner.open .sb-head .chev { transform: rotate(90deg); }
+.sb-body { display: none; padding: 0 20px 20px; }
+.screening-banner.open .sb-body { display: block; }
+.sb-body .section-label { margin: 10px 0 6px; }
+.flag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.flag-pill { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--ink); cursor: pointer; }
+.flag-pill.no { background: var(--moss-light); color: var(--moss); border-color: transparent; }
+.flag-pill.some-concern { background: var(--amber-light); color: var(--amber); border-color: transparent; }
+.flag-pill.significant-concern, .flag-pill.yes { background: var(--rust-light); color: var(--rust); border-color: transparent; }
+.sb-bulk-btn { font-size: 11.5px; font-weight: 500; color: var(--teal-strong); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; margin-bottom: 8px; cursor: pointer; }
+.sb-provenance { font-size: 10.5px; color: var(--muted); margin-top: 6px; font-style: italic; }
+
+/* ---------- body chart (BodyChart.tsx) ---------- */
+.bc-mkbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.mkb { font-size: 11.5px; font-weight: 500; padding: 6px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--ink); cursor: pointer; }
+.mkb:disabled { opacity: 0.5; cursor: not-allowed; }
+.mkb.active { color: #fff; }
+.bc-canvas-wrap { width: 100%; }
+.bc-canvas { width: 100%; aspect-ratio: 1000 / 512; display: block; border: 1.5px solid var(--border); border-radius: 10px; cursor: crosshair; touch-action: none; }
+.bc-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.bc-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.bc-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+/* ---------- responsive breakpoints ---------- */
+/* Tablet threshold aligned to 744px (`--breakpoint-tab` above), so
+   NoteEditorPage/AddPatientDetailsModal's plain-CSS sizing agrees with
+   every `tab:` Tailwind utility elsewhere on what counts as a tablet —
+   this used to be 720px, a few pixels under iPad Mini's 744px portrait
+   width, so a device right at that edge could get the desktop-sized
+   dialog here while getting the phone-card Ledger layout elsewhere.
+   (.mobile-only/.desktop-only/.dir-toolbar/.panel-sheet, previously
+   defined in these blocks, had zero usages anywhere in src/ — removed
+   rather than migrated. Below 744px, `.screen-body` falls back to its
+   unqualified base rule above; `.modal-card` has no base rule and is
+   simply unconstrained on phones, same as before this change.) */
+
+/* tablet/iPad: medium screens (744px - 999px) */
+@media (min-width: 744px) and (max-width: 999.98px) {
+  .screen-body { max-width: 900px; padding: 18px 0; gap: 20px; }
+  .modal-card { max-width: 480px; }
+}
+
+/* desktop/laptop: large screens (1000px+) */
+@media (min-width: 1000px) {
+  .screen-body { max-width: 1000px; padding: 22px 0; gap: 22px; }
+  .modal-card { max-width: 500px; }
+}
+
+/* Settings search: the card you jumped to. A short ring, no motion. */
+.settings-card-highlight {
+  box-shadow: 0 0 0 2px var(--teal);
+  transition: box-shadow 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-card-highlight {
+    transition: none;
+  }
+}
+
+/* A chart/card nested inside a SectionCard. On phones the extra border + padding
+   costs ~50px of chart width and reads as a box inside a box, so it flattens to
+   a divided section; from sm: up it keeps its own card look. */
+@media (max-width: 639.98px) {
+  .chart-panel {
+    border-width: 0;
+    border-top-width: 1px;
+    border-radius: 0;
+    background: transparent;
+    padding: 16px 0 0;
+    box-shadow: none;
+  }
+  .chart-panel:first-child { border-top-width: 0; padding-top: 0; }
+}
+
+/* New Visit: every field reads 14px, like the rest of the page's values (Date, Therapist and Condition used to be
+   16px on phones). iPhones zoom into any field under 16px, so on iOS phones only the fields stay 16px. */
+.nv-form :is(input, select, textarea) { font-size: 14px; }
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 639.98px) {
+    .nv-form :is(input, select, textarea) { font-size: 16px; }
+  }
+}
+
+/* A scroll strip without the bar (Ledger tabs, chip rows, date presets): the row still scrolls by touch, wheel and keys. */
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

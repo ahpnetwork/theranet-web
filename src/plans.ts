@@ -35,7 +35,7 @@ export const FEATURES: Row[][] = [
     from(1, 'Bills and receipts', 'Numbered bills to print, save as PDF or send on WhatsApp.'),
     from(1, 'Printed notes', 'Assessments, session logs, insurer packets and patient summaries.'),
     from(1, 'Online booking', 'Patients ask for a free time. You confirm it.'),
-    from(1, 'Fascial Manipulation', 'Movement and palpation grids, suggested sequences and a log of segments treated.'),
+    from(1, 'FM inside your notes', 'The FM chart joined to your assessment, visits and backup. The separate FM chart is free for everyone.'),
     from(1, 'Hospital revenue share', 'Each side’s share of every visit, with a monthly settlement.'),
   ],
   [from(2, 'Therapist pay and payslips', 'Pay worked out from visits, locked each month, with payslips to share.')],

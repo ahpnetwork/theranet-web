@@ -1,0 +1,4 @@
+/* On top of the app's own styles (app/app.css). */
+:focus-visible { outline: 3px solid #c26a3f; outline-offset: 2px; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+@page { margin: 14mm; }

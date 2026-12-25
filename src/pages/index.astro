@@ -14,6 +14,10 @@ import schedulePhone from '../assets/schedule-phone.webp';
 import visits from '../assets/visits.webp';
 import visitsPhone from '../assets/visits-phone.webp';
 import due from '../assets/due.webp';
+import fmGrid from '../assets/fm-grid.webp';
+import fmGridPhone from '../assets/fm-grid-phone.webp';
+import fmSeq from '../assets/fm-seq.webp';
+import fmSeqPhone from '../assets/fm-seq-phone.webp';
 import kg from '../assets/kg.webp';
 import kgPhone from '../assets/kg-phone.webp';
 import note from '../assets/note.webp';
@@ -112,6 +116,15 @@ const progress = [
     <div class="wrap split">
       <div><h2>No signal? Keep going.</h2><p class="sub">Home visits save on your phone and sync when you’re back online.</p></div>
       <div class="phone"><Shot src={offline} alt="Phone showing an offline message above three home visits with addresses" /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="say"><h2>Free FM chart</h2><p>Grade the points, find the pattern, plan the sequence. No account needed.</p></div>
+      <Shot src={fmGrid} phone={fmGridPhone} alt="Palpation grid for scapula, shoulder and elbow with graded and treated points on both sides" />
+      <Shot class="fm-seq" src={fmSeq} phone={fmSeqPhone} alt="Detected pattern, an anterior sequence on the right, with points in treatment order" />
+      <p class="act center"><a class="btn" href="/fm/">Open the FM chart</a></p>
     </div>
   </section>
 
