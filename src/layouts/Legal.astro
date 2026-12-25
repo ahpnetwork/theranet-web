@@ -7,7 +7,7 @@ const { title, description, short } = Astro.props;
 
 <Page title={`${title} | ${SITE.name}`} description={description}>
   <article class="wrap legal">
-    {!SITE.launched && <p class="draft"><b>Draft.</b> Not yet checked by a lawyer. Marked gaps still need an answer.</p>}
+    {!SITE.launched && <p class="draft"><b>Draft.</b> Not yet checked by a lawyer.</p>}
     <h1>{title}</h1>
     <p class="updated">Last updated {LEGAL_UPDATED}</p>
     <section class="short"><h2>In short</h2><ul>{short.map((s) => <li>{s}</li>)}</ul></section>

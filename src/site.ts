@@ -26,18 +26,18 @@ export const CONTACT = { email: 'theranetconnect@gmail.com' };
  */
 export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 'gst' | 'refunds' | 'courts', string | null> = {
   /** The person or company that runs TheraNet. */
-  owner: null,
-  address: null,
+  owner: 'Prem Anand, operating as TheraNet',
+  address: 'Hyderabad, Telangana 502319, India',
   /** Name of the person who handles privacy complaints. */
-  grievance: null,
+  grievance: 'Prem Anand',
   /** Country of the Supabase project, such as "India". */
-  dataLocation: null,
+  dataLocation: 'India (Mumbai)',
   /** A full sentence. */
   gst: 'We don’t add GST at the moment.',
   /** A full sentence or two on refunds. */
   refunds: 'You get a full refund if you ask within 7 days of your first payment. After that, your plan runs to the end of the period you paid for.',
   /** City whose courts hear disputes. */
-  courts: null,
+  courts: 'Hyderabad',
 };
 export const LEGAL_UPDATED = '25 December 2026';
 
