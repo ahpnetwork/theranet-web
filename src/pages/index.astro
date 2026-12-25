@@ -99,16 +99,15 @@ const progress = [
 
   <section class="band deep" id="why">
     <div class="wrap">
-      <div class="say"><h2>Why TheraNet</h2></div>
-      <div class="whygrid">
-        <blockquote><p>“I tried other software, and it didn’t fit the way I work. The assessments and workflows weren’t made for physiotherapy, so I built TheraNet around a physiotherapist’s day.”</p><p class="by">The practising physiotherapist who built TheraNet</p></blockquote>
-        <div>
-          <h3>Where other tools may fall short</h3>
-          <ul class="gaps">
-            {gaps.map(([pain, answer]) => <li><p>{pain}</p><p><b>{answer}</b></p></li>)}
-          </ul>
-        </div>
+      <div class="say">
+        <h2>Why TheraNet</h2>
+        <blockquote>“I tried other software, and it didn’t fit the way I work. The assessments and workflows weren’t made for physiotherapy, so I built TheraNet around a physiotherapist’s day.”</blockquote>
+        <p class="by">Beyond Mechanics Physiotherapy, Kondapur</p>
       </div>
+      <table class="gaps">
+        <thead><tr><th scope="col">Where other tools may fall short</th><th scope="col">With TheraNet</th></tr></thead>
+        <tbody>{gaps.map(([pain, answer]) => <tr><td>{pain}</td><td>{answer}</td></tr>)}</tbody>
+      </table>
     </div>
   </section>
 
