@@ -186,7 +186,7 @@ details[open] > summary::after { content: '–'; }
 .pricing thead h2, .cards h2 { font-size: 21px; letter-spacing: -0.01em; }
 .pricing .tip { width: 27%; vertical-align: bottom; color: var(--soft); font-size: 16px; padding: 0 20px 14px 0; }
 .pricing .who { font-size: 16px; line-height: 1.4; min-height: 68px; margin-top: 6px; }
-.pricing .price { font-size: 34px; margin: 14px 0 0; }
+.pricing .price { font-size: 31px; white-space: nowrap; margin: 14px 0 0; }
 .bill { font-size: 15px; margin: 4px 0 16px; }
 .pricing th .btn { display: block; text-align: center; padding-inline: 8px; }
 .pricing thead th:nth-child(n + 4) .btn, .cards article:nth-child(n + 3) .btn { background: #fff; }
