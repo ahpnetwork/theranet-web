@@ -95,7 +95,13 @@ img, picture { display: block; width: 100%; height: auto; }
 .phone .shot { border-radius: 0; }
 
 .report { max-width: 860px; margin-inline: auto; max-height: 760px; mask-image: linear-gradient(#000 82%, transparent); }
-.chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.booked { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: 32px; align-items: center; }
+.booked .phone { margin: 0; height: auto; border-bottom: 9px solid #061517; border-radius: 38px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.duo > div { display: flex; flex-direction: column; }
+.duo h3 { margin-bottom: 14px; }
+.duo div .shot { flex: 1; }
+.chain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; max-width: 860px; margin-inline: auto; }
 .chain h3 { margin-bottom: 14px; }
 .chain img { aspect-ratio: 1.56; object-fit: cover; object-position: left top; }
 
@@ -117,7 +123,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .menu-btn { display: block; }
   .bar { gap: 12px; height: 62px; }
   .bar .btn { margin-left: auto; }
-  .hero-grid, .split, .offline .split, .gain, .chain { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .split, .offline .split, .gain, .chain, .duo, .booked { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 36px; }
   .map { padding: 16px; }
   .map ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
@@ -132,6 +138,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .split + .shot { margin-top: 30px; }
   .offline { text-align: center; padding-top: 60px; }
   .phone { margin: 0 auto; width: min(320px, 100%); height: 500px; }
+  .booked .phone { width: min(290px, 100%); margin-inline: auto; }
   .report { max-height: none; mask-image: none; }
   .chain { max-width: 440px; margin-inline: auto; }
   .plans { grid-template-columns: minmax(0, 1fr); }

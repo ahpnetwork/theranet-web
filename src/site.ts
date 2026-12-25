@@ -15,6 +15,7 @@ export const LINKS = { signUp: APP, signIn: APP };
 export const NAV = [
   { href: '#features', label: 'Features' },
   { href: '#home-visits', label: 'Home visits' },
+  { href: '#clinics', label: 'For clinics' },
   { href: '#plans', label: 'Pricing' },
 ];
 

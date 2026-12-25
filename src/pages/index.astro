@@ -2,7 +2,17 @@
 import BodyMap from '../components/BodyMap.astro';
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
-import calendar from '../assets/calendar.webp';
+import booking from '../assets/booking.webp';
+import attendance from '../assets/attendance.webp';
+import attendancePhone from '../assets/attendance-phone.webp';
+import leave from '../assets/leave.webp';
+import leavePhone from '../assets/leave-phone.webp';
+import revenue from '../assets/revenue.webp';
+import revenuePhone from '../assets/revenue-phone.webp';
+import schedule from '../assets/schedule.webp';
+import schedulePhone from '../assets/schedule-phone.webp';
+import visits from '../assets/visits.webp';
+import visitsPhone from '../assets/visits-phone.webp';
 import due from '../assets/due.webp';
 import kg from '../assets/kg.webp';
 import kgPhone from '../assets/kg-phone.webp';
@@ -76,6 +86,13 @@ const progress = [
     </div>
   </section>
 
+  <section class="band raised">
+    <div class="wrap">
+      <div class="say"><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
+      <Shot class="report" src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" />
+    </div>
+  </section>
+
   <section class="deep offline" id="home-visits">
     <div class="wrap split">
       <div><h2>No signal? Keep going.</h2><p class="sub">Home visits save on your phone and sync when you’re back online.</p></div>
@@ -83,20 +100,42 @@ const progress = [
     </div>
   </section>
 
+  <section class="band raised" id="clinics">
+    <div class="wrap">
+      <div class="say"><h2>Your whole team’s day, on one screen</h2><p>Patients pick a free time from your booking link, and you confirm. Online booking is on Solo and above.</p></div>
+      <div class="booked">
+        <Shot src={schedule} phone={schedulePhone} alt="Day schedule with a colour for each of four therapists and their appointments" />
+        <div class="phone"><Shot src={booking} alt="Clinic booking page on a patient’s phone, showing days and free times" /></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap">
-      <div class="say"><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
-      <Shot class="report" src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" />
+      <div class="say"><h2>Log one visit. The rest follows.</h2><p>The session count and balance update for you.</p></div>
+      <div class="chain">
+        <div><h3>Session 4 of 10</h3><Shot src={session} alt="Visit card showing session 4 of 10 in a package" /></div>
+        <div><h3>₹4,000 still due</h3><Shot src={due} alt="Package visit with a button to collect ₹4,000" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap">
+      <div class="say"><h2>Know how your clinic is doing</h2><p>Revenue and visits, month by month.</p></div>
+      <div class="duo">
+        <Shot src={revenue} phone={revenuePhone} alt="Bar chart of monthly revenue, ₹2,37,000 in November, up 9%" />
+        <Shot src={visits} phone={visitsPhone} alt="Bar chart of monthly patient visits, 305 in November, up 24" />
+      </div>
     </div>
   </section>
 
   <section class="band raised">
     <div class="wrap">
-      <div class="say"><h2>Log one visit. The rest follows.</h2><p>The session count and balance update for you.</p></div>
-      <div class="chain">
-        <div><h3>Seen at 10:30</h3><Shot src={calendar} alt="Clinic calendar with the morning’s appointments" /></div>
-        <div><h3>Session 4 of 10</h3><Shot src={session} alt="Visit card showing session 4 of 10 in a package" /></div>
-        <div><h3>₹4,000 still due</h3><Shot src={due} alt="Package visit with a button to collect ₹4,000" /></div>
+      <div class="say"><h2>See who’s in and who’s away</h2><p>Attendance and leave for your whole team. On Practice Pro.</p></div>
+      <div class="duo">
+        <div><h3>Attendance</h3><Shot src={attendance} phone={attendancePhone} alt="Today’s attendance: four people in, one of them late, and one on sick leave" /></div>
+        <div><h3>Leave</h3><Shot src={leave} phone={leavePhone} alt="Team leave for December, with two requests waiting for approval" /></div>
       </div>
     </div>
   </section>
