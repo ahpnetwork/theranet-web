@@ -17,9 +17,6 @@ const steps = [
   { src: chart, title: 'The body chart fills itself in', alt: 'Body chart with pain, numbness and stiffness shaded' },
   { src: due, title: 'Track sessions and dues', alt: 'Package visit with the amount to collect' },
 ];
-/** On a phone each plan lists what is coming that the plan before it does not have. */
-const soonFor = (i: number) =>
-  SOON.filter((r) => r.values[i] && r.values[i] !== r.values[i - 1]).map((r) => (typeof r.values[i] === 'string' ? `${r.name}: ${String(r.values[i]).toLowerCase()}` : r.name));
 const buttonHref = (i: number) => (i ? `/contact/?plan=${encodeURIComponent(PLANS[i].name)}` : LINKS.signUp);
 ---
 
@@ -35,47 +32,43 @@ const buttonHref = (i: number) => (i ? `/contact/?plan=${encodeURIComponent(PLAN
         </fieldset>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <td class="tip">Tap any feature to see what it does.</td>
+      <div class="cards">
+        {PLANS.map((p, i) => (
+          <article>
+            <h2>{p.name}</h2>
+            <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
+            <p class="who">{p.who}</p>
+            <a class="btn small" href={buttonHref(i)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
+          </article>
+        ))}
+      </div>
+
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <td class="tip" role="cell">Tap any feature to see what it does.</td>
             {PLANS.map((p, i) => (
-              <th scope="col">
+              <th scope="col" role="columnheader">
                 <h2>{p.name}</h2><p class="who">{p.who}</p>
                 <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
                 <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
-                <a class="btn small" href={buttonHref(i)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
+                <a class="btn small" href={buttonHref(i)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
               </th>
             ))}
           </tr>
         </thead>
         {groups.map((g) => (
-          <tbody>
-            <tr><th class="group" colspan="5" scope="rowgroup">{g.title}</th></tr>
+          <tbody role="rowgroup">
+            <tr role="row"><th class="group" colspan="5" scope="rowgroup" role="rowheader">{g.title}</th></tr>
             {g.rows.map((r) => (
-              <tr>
-                <th scope="row"><details><summary>{r.name}</summary><p>{r.about}</p></details></th>
-                {r.values.map((v) => (typeof v === 'string' ? <td>{v}</td> : <td class={v ? 'yes' : 'no'}><span role="img" aria-label={v ? 'Included' : 'Not included'}>{v ? '✓' : '–'}</span></td>))}
+              <tr role="row">
+                <th scope="row" role="rowheader"><details><summary>{r.name}</summary><p>{r.about}</p></details></th>
+                {r.values.map((v) => (typeof v === 'string' ? <td role="cell">{v}</td> : <td role="cell" class={v ? 'yes' : 'no'}><span role="img" aria-label={v ? 'Included' : 'Not included'}>{v ? '✓' : '–'}</span></td>))}
               </tr>
             ))}
           </tbody>
         ))}
       </table>
-
-      <div class="cards">
-        {PLANS.map((p, i) => (
-          <article>
-            <h2>{p.name}</h2><p class="who">{p.who}</p>
-            <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
-            <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
-            <a class="btn small" href={buttonHref(i)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
-            <dl>{LIMITS.map((l) => <div><dt>{l.name}</dt><dd>{l.values[i]}</dd></div>)}</dl>
-            <h3>{i ? `Everything in ${PLANS[i - 1].name}, plus` : 'What you get'}</h3>
-            {FEATURES[i].map((f) => <details><summary>{f.name}</summary><p>{f.about}</p></details>)}
-            {soonFor(i).length > 0 && <><h3>Coming soon</h3><ul>{soonFor(i).map((t) => <li>{t}</li>)}</ul></>}
-          </article>
-        ))}
-      </div>
     </div>
   </section>
 

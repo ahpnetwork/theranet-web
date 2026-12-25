@@ -11,6 +11,7 @@ h1, h2, h3, .brand, .price, .change { font-family: var(--head); margin: 0; text-
 h1, h2 { letter-spacing: -0.035em; line-height: 1.05; }
 h1 { font-size: clamp(42px, 4.9vw, 64px); }
 h2 { font-size: clamp(32px, 4.6vw, 54px); }
+.keep { white-space: nowrap; }
 h3 { font-size: 20px; letter-spacing: -0.01em; line-height: 1.2; }
 p { margin: 0; }
 a { color: inherit; text-underline-offset: 4px; }
@@ -207,19 +208,35 @@ details[open] > summary::after { content: '–'; }
 .faq p { color: var(--soft); margin-top: 8px; }
 
 @media (max-width: 1000px) {
-  .pricing table { display: none; }
-  .cards { display: grid; gap: 16px; }
-  .cards article { padding: 24px 20px; border-radius: 16px; background: #1a2a2b; }
-  .cards .who { min-height: 0; }
-  .cards .btn { display: block; text-align: center; }
-  .cards dl { margin: 20px 0 0; }
-  .cards dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgb(255 255 255 / 0.18); }
-  .cards dd { margin: 0; font-weight: 600; }
-  .cards h3 { font-size: 17px; margin: 20px 0 6px; }
-  .cards summary { padding: 5px 0; }
-  .cards summary::after { color: inherit; }
-  .cards details p { color: #d3e0de; margin: 0 0 6px; }
-  .cards ul { margin: 0; padding-left: 20px; }
+  .pricing thead th { padding: 18px 10px 20px; }
+  .pricing thead h2 { font-size: 16px; white-space: nowrap; }
+  .pricing .tip { width: 25%; }
+  .pricing .who { font-size: 14px; min-height: 80px; }
+  .pricing .price { font-size: 26px; }
+  .pricing .price small { display: block; }
+  .pricing thead .bill { font-size: 13px; line-height: 1.4; min-height: 37px; }
+  .pricing thead th:nth-child(2) .bill { min-height: 59px; }
+  .pricing th .long { position: absolute; clip-path: inset(50%); }
+  .pricing tbody th, .pricing tbody td { font-size: 16px; }
+}
+/* Phones: short cards to choose from, then the same table with each feature above its four answers. */
+@media (max-width: 700px) {
+  .cards { display: grid; gap: 12px; margin-bottom: 40px; }
+  .cards article { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; padding: 20px; border-radius: 16px; background: #1a2a2b; }
+  .cards .price { margin: 0; font-size: 26px; }
+  .cards .price small { display: inline; }
+  .cards .who, .cards .btn { grid-column: 1 / -1; min-height: 0; margin: 0; }
+  .cards .who { font-size: 16px; }
+  .cards .btn { text-align: center; margin-top: 8px; }
+  .pricing table, .pricing thead, .pricing tbody { display: block; }
+  .pricing table tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pricing thead { position: sticky; top: 62px; z-index: 5; }
+  .pricing thead th { padding: 10px 4px; text-align: center; }
+  .pricing thead h2 { font-size: 14px; line-height: 1.2; white-space: normal; }
+  .pricing thead .who, .pricing thead .price, .pricing thead .bill, .pricing thead .btn, .pricing .tip { display: none; }
+  .pricing tbody th { grid-column: 1 / -1; border: 0; padding: 14px 0 0; }
+  .pricing tbody th.group { padding-top: 30px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .pricing tbody td { padding: 6px 2px 14px; font-size: 15px; }
 }
 
 /* Contact */
