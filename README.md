@@ -20,4 +20,4 @@ When the domain is connected, change `SITE.url` in `src/site.ts`. Before launch:
 
 ## Hosting
 
-Cloudflare builds and serves the site from this repository. Settings: build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` says what to serve, and `public/_headers` sets the security headers. Don't add a long cache time for `/_astro/*`: Cloudflare also applies it to "not found" answers, so a file missed during an update would stay missing.
+Cloudflare builds and serves the site from this repository. Settings: build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` says what to serve, and `public/_headers` sets the security headers. `no-transform` and the script rule keep Cloudflare's visitor analytics off the pages, because the Privacy page says there are none; change both together. Don't add a long cache time for `/_astro/*`: Cloudflare also applies it to "not found" answers, so a file missed during an update would stay missing.
