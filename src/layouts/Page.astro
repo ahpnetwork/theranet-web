@@ -1,0 +1,36 @@
+---
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import { LINKS, NAV, SITE } from '../site';
+const { title = SITE.title, description = SITE.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c1516" />
+    {!SITE.launched && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p><b>{SITE.name}</b>, for physiotherapists. App screens are real; the clinic and patients shown are invented.</p>
+        <nav aria-label="Footer">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a href={LINKS.signIn}>Sign in</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>

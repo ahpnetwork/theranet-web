@@ -1,0 +1,16 @@
+---
+/** An app screen. `phone` is a tighter crop for small screens, so nothing is cut off mid-word. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; phone?: ImageMetadata; alt: string; class?: string }
+const { src, phone, alt, class: cls } = Astro.props;
+const small = phone && (await getImage({ src: phone, format: 'webp' }));
+const large = await getImage({ src, format: 'webp' });
+---
+
+<div class:list={['shot', cls]}>
+  <picture>
+    {small && <source media="(max-width: 820px)" srcset={small.src} width={phone!.width} height={phone!.height} />}
+    <img src={large.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" />
+  </picture>
+</div>

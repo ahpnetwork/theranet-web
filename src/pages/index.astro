@@ -1,0 +1,118 @@
+---
+import BodyMap from '../components/BodyMap.astro';
+import Shot from '../components/Shot.astro';
+import Page from '../layouts/Page.astro';
+import calendar from '../assets/calendar.webp';
+import due from '../assets/due.webp';
+import kg from '../assets/kg.webp';
+import kgPhone from '../assets/kg-phone.webp';
+import note from '../assets/note.webp';
+import offline from '../assets/offline.webp';
+import report from '../assets/report.webp';
+import reportPhone from '../assets/report-phone.webp';
+import session from '../assets/session.webp';
+import tap from '../assets/tap.webp';
+import tapPhone from '../assets/tap-phone.webp';
+import { LINKS, PLANS } from '../site';
+
+const strength = [['9.4 kg', 'Right'], ['11.2 kg', 'Left'], ['84%', 'Symmetry']];
+/** Bars are a share of the other side, except SPADI, which is out of 100. */
+const progress = [
+  { name: 'Shoulder flexion', from: '95°', to: '145°', was: 55.9, now: 85.3, note: 'Today, of 170° on the other side' },
+  { name: 'External rotator strength', from: '4.1', to: '7.3 kg', was: 44.6, now: 79.3, note: 'Today, of 9.2 kg on the other side' },
+  { name: 'Shoulder disability (SPADI)', from: '68', to: '31', was: 68, now: 31, note: 'Today, lower is better' },
+];
+---
+
+<Page>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="for">For physiotherapists</p>
+        <h1>See your whole patient at a glance</h1>
+        <p class="sub">Every ache, injury, surgery and finding in one picture. It fills in as you assess.</p>
+        <p class="act"><a class="btn" href={LINKS.signUp}>Start free</a><a href="#plans">See pricing</a></p>
+      </div>
+      <BodyMap />
+    </div>
+  </section>
+
+  <section class="band raised" id="features">
+    <div class="wrap">
+      <div class="say"><h2>You tap. It writes.</h2><p>Each finding becomes a clear clinical sentence.</p></div>
+      <div class="pair">
+        <Shot src={tap} phone={tapPhone} alt="Shoulder range of motion entered by tapping, with left and right compared" />
+        <div class="written">
+          <Shot src={note} alt="The same findings written as a sentence in the note" />
+          <p aria-hidden="true"><b>Objective</b>Key findings: flexion R 145°, L 170° (25° difference); abduction R 130° painful, L 165° (35° difference).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap">
+      <div class="split">
+        <div><h2>Put a number on strength</h2><p class="sub">Grade with MMT, measure with a dynamometer, and compare both sides.</p></div>
+        <dl class="nums">{strength.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+      </div>
+      <Shot src={kg} phone={kgPhone} alt="Deltoid strength with manual grade, peak force, trials and last reading" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="say"><h2>Show patients how far they’ve come</h2><p>The same tests, six weeks apart.</p></div>
+      <div class="gain">
+        {progress.map((p) => (
+          <div>
+            <h3>{p.name}</h3>
+            <p class="change"><span>{p.from}</span> <i aria-label="to">→</i> {p.to}</p>
+            <small>First visit</small><div class="meter was"><i style={`width:${p.was}%`} /></div>
+            <small>{p.note}</small><div class="meter"><i style={`width:${p.now}%`} /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="deep offline" id="home-visits">
+    <div class="wrap split">
+      <div><h2>No signal? Keep going.</h2><p class="sub">Home visits save on your phone and sync when you’re back online.</p></div>
+      <div class="phone"><Shot src={offline} alt="Phone showing an offline message above three home visits with addresses" /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="say"><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
+      <Shot class="report" src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" />
+    </div>
+  </section>
+
+  <section class="band raised">
+    <div class="wrap">
+      <div class="say"><h2>Log one visit. The rest follows.</h2><p>The session count and balance update for you.</p></div>
+      <div class="chain">
+        <div><h3>Seen at 10:30</h3><Shot src={calendar} alt="Clinic calendar with the morning’s appointments" /></div>
+        <div><h3>Session 4 of 10</h3><Shot src={session} alt="Visit card showing session 4 of 10 in a package" /></div>
+        <div><h3>₹4,000 still due</h3><Shot src={due} alt="Package visit with a button to collect ₹4,000" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="plans">
+    <div class="wrap">
+      <div class="say"><h2>A plan for how you practise</h2><p>Prices when billed yearly.</p></div>
+      <ul class="plans">
+        {PLANS.map((p) => (
+          <li><h3>{p.name}</h3><p class="price">{p.price ? <>₹{p.price.toLocaleString('en-IN')} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band deep last">
+    <div class="wrap say"><h2>Start with your next patient</h2><p>Free for good, up to 50 visits a month. Download a full backup any time.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
+  </section>
+</Page>

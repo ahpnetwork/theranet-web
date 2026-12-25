@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/icon.png';
+import { LINKS, NAV, SITE } from '../site';
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><Image src={icon} alt="" width={34} height={34} loading="eager" />{SITE.name}</a>
+    <nav class="links" aria-label="Main">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <a class="sign-in" href={LINKS.signIn}>Sign in</a>
+    <a class="btn small" href={LINKS.signUp}>Start free</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a href={LINKS.signIn}>Sign in</a>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => setOpen(Boolean(menu.hidden)));
+  menu.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  matchMedia('(min-width: 821px)').addEventListener('change', () => setOpen(false));
+
+  // Underline the section being read. A link's section runs until the next linked one starts.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.links a')];
+  const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash));
+  const mark = () => {
+    const line = innerHeight * 0.4;
+    let now = -1;
+    targets.forEach((t, i) => t && t.getBoundingClientRect().top <= line && (now = i));
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
