@@ -25,8 +25,10 @@ import report from '../assets/report.webp';
 import reportPhone from '../assets/report-phone.webp';
 import rts from '../assets/rts.webp';
 import rtsPhone from '../assets/rts-phone.webp';
-import snipRom from '../assets/snip-rom.webp';
-import snipTests from '../assets/snip-tests.webp';
+import rom from '../assets/snip-rom.webp';
+import romWide from '../assets/snip-rom-wide.webp';
+import tests from '../assets/snip-tests.webp';
+import testsWide from '../assets/snip-tests-wide.webp';
 import story from '../assets/story.webp';
 import storyPhone from '../assets/story-phone.webp';
 import tileAvg from '../assets/tile-avg.webp';
@@ -54,8 +56,8 @@ const access = [
   ['Other clinics', 'No access. They can’t see your patients, and you can’t see theirs.'],
 ];
 const readings: [string, string[]][] = [
-  ['Kept in a separate app', ['Strength in one place, notes in another', 'Symmetry and change worked out by hand', 'Hard to see the full picture at review']],
-  ['Kept in TheraNet', ['Beside range, MMT, special tests and pain', 'Symmetry and change worked out for you', 'Every visit together, and in the printed report']],
+  ['Kept in a separate app', ['Strength apart from your notes', 'Symmetry worked out by hand', 'No full picture at review']],
+  ['Kept in TheraNet', ['Beside range, tests and pain', 'Symmetry worked out for you', 'Every visit in one record']],
 ];
 /** Bars are a share of the other side, except SPADI, which is out of 100. */
 const progress = [
@@ -96,9 +98,8 @@ const progress = [
       <div class="say"><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
       <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
       <div class="beside">
-        <p>Beside the rest of the examination</p>
-        <figure><Shot src={snipRom} alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /><figcaption>Range of motion</figcaption></figure>
-        <figure><Shot src={snipTests} alt="Hawkins-Kennedy positive on the right, Empty can negative" /><figcaption>Special tests</figcaption></figure>
+        <figure><figcaption>Range of motion</figcaption><Shot src={romWide} phone={rom} alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /></figure>
+        <figure><figcaption>Special tests</figcaption><Shot src={testsWide} phone={tests} alt="Hawkins-Kennedy positive on the right, Empty can and Drop arm negative" /></figure>
       </div>
       <div class="versus">
         {readings.map(([title, points]) => <div><h3>{title}</h3><ul>{points.map((p) => <li>{p}</li>)}</ul></div>)}
@@ -107,7 +108,7 @@ const progress = [
   </section>
 
   <section class="band">
-    <div class="wrap rts">
+    <div class="wrap rts acl">
       <div>
         <p class="tag">Coming soon</p>
         <h2>From strength reading to return to sport</h2>
@@ -171,7 +172,7 @@ const progress = [
     <div class="wrap">
       <div class="say"><h2>Know how your clinic is doing</h2><p>New patients, repeat visits, packages and revenue, month by month.</p></div>
       <div class="tiles">{tiles.map((t) => <Shot {...t} />)}</div>
-      <div class="duo">
+      <div class="duo charts">
         <Shot src={revenue} phone={revenuePhone} alt="Bar chart of monthly revenue, rising and falling through the year, ₹2,35,200 in November" />
         <Shot src={visits} phone={visitsPhone} alt="Bar chart of monthly patient visits, rising and falling through the year, 320 in November" />
       </div>
