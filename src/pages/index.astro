@@ -8,12 +8,14 @@ import attendance from '../assets/attendance.webp';
 import attendancePhone from '../assets/attendance-phone.webp';
 import leave from '../assets/leave.webp';
 import leavePhone from '../assets/leave-phone.webp';
-import revenue from '../assets/revenue.webp';
-import revenuePhone from '../assets/revenue-phone.webp';
+import profit from '../assets/profit.webp';
+import profitPhone from '../assets/profit-phone.webp';
+import referrals from '../assets/referrals.webp';
+import referralsPhone from '../assets/referrals-phone.webp';
+import teamNumbers from '../assets/team-numbers.webp';
+import teamNumbersPhone from '../assets/team-numbers-phone.webp';
 import schedule from '../assets/schedule.webp';
 import schedulePhone from '../assets/schedule-phone.webp';
-import visits from '../assets/visits.webp';
-import visitsPhone from '../assets/visits-phone.webp';
 import fmGrid from '../assets/fm-grid.webp';
 import fmGridPhone from '../assets/fm-grid-phone.webp';
 import fmSeq from '../assets/fm-seq.webp';
@@ -32,29 +34,15 @@ import tests from '../assets/snip-tests.webp';
 import testsWide from '../assets/snip-tests-wide.webp';
 import story from '../assets/story.webp';
 import storyPhone from '../assets/story-phone.webp';
-import tileAvg from '../assets/tile-avg.webp';
-import tileAvgPhone from '../assets/tile-avg-phone.webp';
-import tileNew from '../assets/tile-new.webp';
-import tileNewPhone from '../assets/tile-new-phone.webp';
-import tilePacks from '../assets/tile-packs.webp';
-import tilePacksPhone from '../assets/tile-packs-phone.webp';
-import tileRepeat from '../assets/tile-repeat.webp';
-import tileRepeatPhone from '../assets/tile-repeat-phone.webp';
 import { PLANS, rupees } from '../plans';
 import { LINKS } from '../site';
 
-const tiles = [
-  { src: tileNew, phone: tileNewPhone, alt: 'New patients: 44, up 7%' },
-  { src: tileRepeat, phone: tileRepeatPhone, alt: 'Repeat visits within 30 days: 86%' },
-  { src: tilePacks, phone: tilePacksPhone, alt: 'Packages started: 12' },
-  { src: tileAvg, phone: tileAvgPhone, alt: 'Average charge per session: ₹735' },
-];
 /** Checked in the app's migrations and Supabase's security pages. Encryption at rest covers the server, not offline copies on a device. */
 const protection = [
-  ['Row-level security (RLS)', 'The database checks every request and returns only your own clinic’s records.'],
-  ['Encryption', 'AES-256 for records stored in our database, and TLS whenever they travel.'],
-  ['Role-based access', 'Each login can do only what its role allows, enforced by the database.'],
-  ['Change history', 'Edits to patients, visits and notes are logged, with who made them and when.'],
+  ['Row-level security (RLS)', 'The database checks every request and returns only your own clinic’s records.', 'Only your own clinic’s records'],
+  ['Encryption', 'AES-256 for records stored in our database, and TLS whenever they travel.', 'AES-256 in our database, TLS on the way'],
+  ['Role-based access', 'Each login can do only what its role allows, enforced by the database.', 'Enforced by the database'],
+  ['Change history', 'Edits to patients, visits and notes are logged, with who made them and when.', 'Who edited what, and when'],
 ];
 /** Matches the app's database rules for each role. Check them before changing a word here. */
 const access = [
@@ -105,22 +93,13 @@ const progress = [
         <p class="by">Beyond Mechanics Physiotherapy, Kondapur</p>
       </div>
       {/* Folded on phones, always open on larger screens. Without the script it is simply open. */}
-      <details class="fold" open>
+      <details class="fold why-fold" open>
       <summary>Where other tools may fall short</summary>
       <table class="gaps">
         <thead><tr><th scope="col">Where other tools may fall short</th><th scope="col">With TheraNet</th></tr></thead>
         <tbody>{gaps.map(([pain, answer]) => <tr><td>{pain}</td><td>{answer}</td></tr>)}</tbody>
       </table>
       </details>
-      <script is:inline>
-        (() => {
-          const fold = document.querySelector('.fold');
-          const phone = matchMedia('(max-width: 700px)');
-          const set = () => (fold.open = !phone.matches);
-          set();
-          phone.addEventListener('change', set);
-        })();
-      </script>
     </div>
   </section>
 
@@ -223,11 +202,11 @@ const progress = [
 
   <section class="band deep">
     <div class="wrap">
-      <div class="say"><h2>Know how your clinic is doing</h2><p>New patients, repeat visits, packages and revenue, month by month.</p></div>
-      <div class="tiles">{tiles.map((t) => <Shot {...t} />)}</div>
-      <div class="duo charts swipe">
-        <Shot src={revenue} phone={revenuePhone} alt="Bar chart of monthly revenue, rising and falling through the year, ₹2,35,200 in November" />
-        <Shot src={visits} phone={visitsPhone} alt="Bar chart of monthly patient visits, rising and falling through the year, 320 in November" />
+      <div class="say"><h2>Know how your clinic is doing</h2><p>What you keep each month, how each therapist is doing, and what brings patients in.</p></div>
+      <div class="insights swipe">
+        <div><h3>What you keep</h3><p>Revenue, less pay and overheads. On Practice Pro.</p><Shot src={profit} phone={profitPhone} alt="Monthly profit for November: ₹2,35,200 revenue, less ₹1,09,000 for the team and ₹62,000 of overheads, leaves ₹64,200" /></div>
+        <div><h3>What brings patients in</h3><p>Every referral source, compared.</p><Shot src={referrals} phone={referralsPhone} alt="Referral sources: word of mouth 31%, doctor referral 31%, online 19%, hospital referral 10%, walk-in 9%" /></div>
+        <div class="wide"><h3>How each therapist is doing</h3><p>Visits, hours used, repeat visits and earnings. On Practice and above.</p><Shot src={teamNumbers} phone={teamNumbersPhone} alt="Team performance for four therapists: visits a day, utilisation, repeat visits, packages and net share" /></div>
       </div>
     </div>
   </section>
@@ -245,10 +224,9 @@ const progress = [
   <section class="band deep" id="security">
     <div class="wrap">
       <div class="say"><h2>Your patients’ records, protected</h2><p>Protection is built into the database itself, not only the screens.</p></div>
-      <div class="guard swipe">
-        {[['How it is protected', protection], ['Who can access what', access]].map(([title, rows]) => (
-          <div><h3>{title}</h3><dl>{(rows as string[][]).map(([name, what]) => <div><dt>{name}</dt><dd>{what}</dd></div>)}</dl></div>
-        ))}
+      <div class="guard">
+        <div class="how"><h3>How it is protected</h3><dl>{protection.map(([name, what, short]) => <div><dt>{name}</dt><dd><span class="long">{what}</span><span class="short-text">{short}</span></dd></div>)}</dl></div>
+        <details class="fold" open><summary><h3>Who can access what</h3></summary><dl>{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl></details>
       </div>
       <p class="assure"><span>Database in Mumbai, India</span><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your data to download, any time</span></p>
       <p class="more"><a href="/privacy/">Read how we protect your data</a></p>
@@ -270,4 +248,13 @@ const progress = [
   <section class="band deep last">
     <div class="wrap say"><h2>Start with your next patient</h2><p>Free for good, up to 50 visits a month. Download a full backup any time.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const phone = matchMedia('(max-width: 700px)');
+      const set = () => document.querySelectorAll('.fold').forEach((f) => (f.open = !phone.matches));
+      set();
+      phone.addEventListener('change', set);
+    })();
+  </script>
 </Page>

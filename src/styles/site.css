@@ -136,8 +136,6 @@ img, picture { display: block; width: 100%; height: auto; }
 .booked { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 290px); gap: 32px; align-items: center; }
 .booked .phone { margin: 0; height: auto; border-bottom: 9px solid #061517; border-radius: 38px; }
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-bottom: 26px; }
-.tiles .shot { border-radius: 20px; }
 .duo > div { display: flex; flex-direction: column; }
 .duo h3 { margin-bottom: 6px; }
 .duo h3 + p { text-wrap: balance; color: var(--soft); margin: 0 0 16px; }
@@ -192,7 +190,6 @@ footer nav a { padding-block: 9px; }
   .written p b { display: block; color: #1d5a5f; font: 600 18px var(--head); margin-bottom: 6px; }
   .offline { text-align: center; padding-top: 60px; }
   .phone { margin: 0 auto; width: min(320px, 100%); height: 500px; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
   .booked .phone { width: min(290px, 100%); margin-inline: auto; }
   .report { max-height: none; mask-image: none; }
   .plans { grid-template-columns: minmax(0, 1fr); }
@@ -395,7 +392,15 @@ details[open] > summary::after { content: '–'; }
   .gain > div { background: var(--deep); border-radius: 16px; padding: 20px; }
   .devices { margin-inline: -2%; }
 }
-.from, .fold > summary { display: none; }
+.from, .short-text, .why-fold > summary { display: none; }
+.guard .fold { background: #143a3e; border-radius: 18px; padding: 28px 30px 12px; }
+.guard summary { pointer-events: none; padding: 0; }
+.guard summary::after { content: none !important; }
+.assure span { text-wrap: balance; }
+.insights { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 34px 26px; }
+.insights .wide { grid-column: 1 / -1; }
+.insights h3 { margin-bottom: 6px; }
+.insights h3 + p { color: #b7cbc9; margin: 0 0 16px; }
 
 /* Phones. Most visitors arrive here, so pages are kept short and pictures large enough to read. */
 @media (max-width: 700px) {
@@ -410,7 +415,7 @@ details[open] > summary::after { content: '–'; }
   .swipe { --gutter: max(5vw, 16px); display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; align-items: start; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > * { scroll-snap-align: start; margin: 0; max-width: none; }
-  .gain.swipe, .guard.swipe { align-items: stretch; }
+  .gain.swipe { align-items: stretch; }
   .gain.swipe { grid-auto-columns: 78%; }
   .beside.swipe { margin-top: 20px; }
   .beside img, .beside figure:last-child img { aspect-ratio: 1.24; object-fit: contain; background: #fff; }
@@ -425,8 +430,8 @@ details[open] > summary::after { content: '–'; }
   /* Why TheraNet: each problem with its answer straight under it. */
   .gaps, .gaps tbody, .gaps tr, .gaps td { display: block; width: auto; }
   .gaps thead { display: none; }
-  .fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-block: 1px solid #2c5458; font: 600 18px var(--head); }
-  .fold[open] > summary { border-bottom: 0; }
+  .why-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-block: 1px solid #2c5458; font: 600 18px var(--head); }
+  .why-fold[open] > summary { border-bottom: 0; }
   .report { mask-image: linear-gradient(#000 78%, transparent); }
   .gaps tr:is(tbody *) { border-top: 1px solid #2c5458; padding: 11px 0; }
   .gaps td:is(:first-child, :last-child), .gaps tr:last-child td:last-child { border: 0; border-radius: 0; background: none; padding: 0; line-height: 1.45; }
@@ -447,10 +452,25 @@ details[open] > summary::after { content: '–'; }
   .faq summary { align-items: center; min-height: 48px; }
   .faq details[open] p { margin: 0 0 12px; }
   .booked .phone { height: 374px; margin-bottom: -44px; border-bottom: 0; border-radius: 38px 38px 0 0; }
-  .guard dt { font-size: 17px; }
-  .guard dd { font-size: 16px; }
-  .guard dl > div { padding: 12px 0; }
-  .assure { gap: 6px 24px; margin-top: 24px; font-size: 16px; }
+  /* Patient records: four short facts, and the access list folded. */
+  .guard { gap: 10px; }
+  .guard .how { background: none; padding: 0; }
+  .guard .how h3, .guard .long { display: none; }
+  .guard .short-text { display: inline; }
+  .guard .how dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+  .guard .how dl > div { background: #143a3e; border: 0; border-radius: 14px; padding: 14px; }
+  .guard dt { font-size: 16px; }
+  .guard dd { font-size: 15px; line-height: 1.4; }
+  .guard .fold { border-radius: 14px; padding: 0 16px; }
+  .guard .fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 54px; pointer-events: auto; }
+  .guard .fold summary::after { content: '+' !important; }
+  .guard .fold[open] summary::after { content: '–' !important; }
+  .guard .fold h3 { font-size: 17px; }
+  .guard .fold dl { margin: 0 0 6px; }
+  .guard .fold dl > div { padding: 11px 0; }
+  .assure { gap: 4px 20px; margin-top: 18px; font-size: 15px; font-weight: 500; }
+  .insights .wide { grid-column: auto; }
+  .insights.swipe { grid-auto-columns: 82%; }
 
   /* Pricing: the group's title already says which plan a feature starts on, so its ticks are left out. */
   .pricing thead { position: static; }
