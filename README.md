@@ -16,4 +16,4 @@ The marketing site for TheraNet, built with [Astro](https://astro.build) as plai
 - **The body chart** is a blank chart plus one transparent layer per colour, which fade in one by one.
 - **The free FM chart** (`/fm/`) is the app's own FM screens in `src/fm/app/`, copied by `npm run sync-fm -- <path to the app>`. Never edit that folder by hand. Around it, `src/fm/store.ts` keeps patients in the browser only and `src/fm/FmTool.tsx` is the page.
 
-Before launch: fill in `CONTACT` and `LEGAL`, have a lawyer check the privacy and terms pages, and set `launched: true` in `src/site.ts` (until then search engines are told to stay away), and point `signUp` at a direct sign-up link once the app has one.
+Before launch: fill in `LEGAL`, have a lawyer check the privacy and terms pages, and set `launched: true` in `src/site.ts` (until then search engines are told to stay away), and point `signUp` at a direct sign-up link once the app has one.

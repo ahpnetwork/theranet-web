@@ -1,0 +1,67 @@
+---
+import Shot from '../components/Shot.astro';
+import Page from '../layouts/Page.astro';
+import attendance from '../assets/attendance-close.webp';
+import booking from '../assets/booking-close.webp';
+import fm from '../assets/fm-grid-phone.webp';
+import rts from '../assets/rts.webp';
+import rtsPhone from '../assets/rts-phone.webp';
+import share from '../assets/share.webp';
+
+const now = [
+  { img: fm, alt: 'Palpation grid with graded and treated points', name: 'FM inside your notes', line: 'Grade points, find the pattern and log what you treated.', plan: 'From Solo' },
+  { img: booking, alt: 'Clinic booking page with days and free times', name: 'Online booking', line: 'Patients pick a free time from your link. You confirm it.', plan: 'From Solo' },
+  { img: share, alt: 'Monthly settlement with a partner hospital', name: 'Hospital revenue share', line: 'Each side’s share worked out, with a monthly settlement.', plan: 'From Solo' },
+  { img: attendance, alt: 'Team attendance for today', name: 'Team and expenses', line: 'Attendance, leave, clinic expenses and monthly profit.', plan: 'On Practice Pro' },
+];
+const soon = [
+  { name: 'Exercises', line: 'Your own exercise library and home programs for patients.', plan: 'On every plan, with limits on Starter' },
+  { name: 'Inpatient', line: 'Admissions, ward rounds and one bill at discharge.', plan: 'From Practice' },
+];
+const planned = [
+  { name: 'Neuro', line: 'Assessment and progress for neurological rehab.' },
+  { name: 'Cardio', line: 'Assessment and progress for heart and lung rehab.' },
+  { name: 'S&C', line: 'Strength and conditioning, from testing to training.' },
+];
+---
+
+<Page title="Modules | TheraNet" description="Add what your clinic needs: FM, online booking, hospital revenue share, team tools, and return to sport testing coming soon.">
+  <section class="modules">
+    <div class="wrap">
+      <h1>Add only what you need</h1>
+      <p class="sub">Every plan starts with the full assessment. Modules add the rest.</p>
+      <div class="mods first">
+        {now.map((m) => (
+          <article class="mod"><Shot src={m.img} alt={m.alt} /><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap modules-part">
+      <div class="rts">
+        <div>
+          <p class="tag">Coming soon</p>
+          <h2>Return to sport testing</h2>
+          <p class="sub">Strength, hops and confidence, checked against clear goals at every phase. Starting with ACL.</p>
+          <p class="plan">From Solo</p>
+        </div>
+        <Shot src={rts} phone={rtsPhone} alt="ACL pathway at 40 weeks with five of its return to sport goals met, including quad strength at 94% of the other leg" />
+      </div>
+      <div class="mods also">
+        {soon.map((m) => <article class="mod"><p class="tag">Coming soon</p><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap modules-part">
+      <div class="say"><h2>Planned next</h2></div>
+      <div class="mods three">
+        {planned.map((m) => <article class="mod"><h3>{m.name}</h3><p>{m.line}</p></article>)}
+      </div>
+      <p class="more">Which one do you need first? <a href="/contact/">Tell us</a></p>
+    </div>
+  </section>
+</Page>

@@ -18,16 +18,12 @@ export const signUpLink = (plan: string) => `${APP}/?signup=1&plan=${plan}`;
 export const APP_REMEMBERS_PLAN = false;
 export const LINKS = { signUp: signUpLink('lite'), signIn: `${APP}/` };
 
-/** Fill these in before launch: the site will not build with `launched: true` while one is missing. */
-export const CONTACT: { whatsapp: string | null; email: string | null; reply: string | null } = {
-  /** Digits only, with the country code, such as 919876543210. */
-  whatsapp: null,
-  email: null,
-  /** Such as "Within one working day". */
-  reply: null,
-};
+export const CONTACT = { email: 'theranetconnect@gmail.com' };
 
-/** For the privacy and terms pages. Also needed before launch, after a lawyer has checked both pages. */
+/**
+ * For the privacy and terms pages. The site will not build with `launched: true` while one is missing, and a lawyer
+ * should check both pages first.
+ */
 export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 'gst' | 'refunds' | 'courts', string | null> = {
   /** The person or company that runs TheraNet. */
   owner: null,
@@ -36,8 +32,8 @@ export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 
   grievance: null,
   /** Country of the Supabase project, such as "India". */
   dataLocation: null,
-  /** A full sentence, such as "Prices include GST." */
-  gst: null,
+  /** A full sentence. */
+  gst: 'We don’t add GST at the moment.',
   /** A full sentence or two on refunds. */
   refunds: null,
   /** City whose courts hear disputes. */
@@ -45,13 +41,13 @@ export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 
 };
 export const LEGAL_UPDATED = '25 December 2026';
 
-if (SITE.launched && [...Object.values(CONTACT), ...Object.values(LEGAL)].includes(null))
-  throw new Error('Fill in CONTACT and LEGAL in src/site.ts before launch.');
+if (SITE.launched && Object.values(LEGAL).includes(null)) throw new Error('Fill in LEGAL in src/site.ts before launch.');
 
 /** Two parts of the homepage, by who is reading, then the two pages people look for. */
 export const NAV = [
   { href: '/#therapists', label: 'For therapists' },
   { href: '/#clinics', label: 'For clinics' },
+  { href: '/modules/', label: 'Modules' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/contact/', label: 'Contact' },
 ];
