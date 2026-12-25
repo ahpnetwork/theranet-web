@@ -1,24 +1,29 @@
 /** Plans, prices, limits and features. Keep in step with `plans.ts` and `planOffer.ts` in the app. */
 export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
 
-/** Rupees a month: `yearly` when paid once a year, `monthly` when paid each month. 0 is free. */
+/**
+ * Rupees a month: `yearly` when paid once a year, `monthly` when paid each month. 0 is free. `code` is the app's name
+ * for the plan, `limits` the short version for a plan's card on a phone.
+ */
 export const PLANS = [
-  { name: 'Starter', yearly: 0, monthly: 0, who: 'Students, and freelancers with a few patients' },
-  { name: 'Solo', yearly: 299, monthly: 399, who: 'Freelancers, home care and one-person clinics' },
-  { name: 'Practice', yearly: 999, monthly: 1299, who: 'Clinics with 2 to 5 therapists' },
-  { name: 'Practice Pro', yearly: 1599, monthly: 2099, who: 'Clinics with a manager, or 6 to 10 therapists' },
+  { name: 'Starter', code: 'lite', yearly: 0, monthly: 0, limits: '1 therapist, 50 visits a month', who: 'Students, and freelancers with a few patients' },
+  { name: 'Solo', code: 'solo', yearly: 299, monthly: 399, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
+  { name: 'Practice', code: 'clinic', yearly: 999, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
+  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1599, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there' },
 ];
 
 /** One value per plan, smallest plan first. true and false show as a tick and a dash. */
-export interface Row { name: string; about: string; values: (string | boolean)[] }
+export interface Row { name: string; about: string; values: (string | boolean)[]; soon?: true }
 const U = 'Unlimited';
 const from = (plan: number, name: string, about: string): Row => ({ name, about, values: PLANS.map((_, i) => i >= plan) });
 
 export const LIMITS: Row[] = [
-  { name: 'Therapists', about: 'Everyone who treats patients, with or without a login.', values: ['1', '1', '5', '10'] },
-  { name: 'Admin and therapist logins', about: 'People who sign in as an owner, therapist or manager.', values: ['1', '1', '8', '15'] },
-  { name: 'Front desk logins', about: 'Reception staff who book, bill and collect.', values: ['None', '2', U, U] },
+  // The login limit is here, not in a row of its own: few clinics reach it, but on Starter and Solo it is one.
+  { name: 'Therapists', about: 'Everyone who treats patients. Logins for owners, managers and therapists: 1 on Starter and Solo, 8 on Practice, 15 on Practice Pro.', values: ['1', '1', '5', '10'] },
+  { name: 'Front desk logins', about: 'Reception staff who book, bill and collect, at no extra cost.', values: ['None', '2', U, U] },
   { name: 'Visits a month', about: 'Each treatment session you log.', values: ['50', U, U, U] },
+  { name: 'Exercise library', about: 'Exercises you can save for home programs.', values: ['10', U, U, U], soon: true },
+  { name: 'Active home programs', about: 'Programs running at the same time.', values: ['5', U, U, U], soon: true },
 ];
 
 /** What each plan adds, in the same order as PLANS. */
@@ -38,26 +43,28 @@ export const FEATURES: Row[][] = [
     from(1, 'FM inside your notes', 'The FM chart joined to your assessment, visits and backup. The separate FM chart is free for everyone.'),
     from(1, 'Hospital revenue share', 'Each side’s share of every visit, with a monthly settlement.'),
   ],
-  [from(2, 'Therapist pay and payslips', 'Pay worked out from visits, locked each month, with payslips to share.')],
+  [
+    from(2, 'Therapist pay and payslips', 'Pay worked out from visits, locked each month, with payslips to share.'),
+    from(2, 'Therapist performance', 'Visits, repeat visits and earnings, side by side.'),
+  ],
   [
     from(3, 'Manager login', 'Runs the clinic day to day without changing settings or pay plans.'),
-    from(3, 'Leave and attendance', 'Requests, balances and clock-in. Unpaid leave carries into payslips.'),
+    from(3, 'Leave and attendance', 'Requests, balances and clock-in for the whole team.'),
+    from(3, 'Unpaid leave in payslips', 'Unpaid days are carried across, so pay is right without extra sums.'),
     from(3, 'Expenses and monthly profit', 'What the clinic earned, spent and kept.'),
   ],
 ];
 
 /** Being tested with a few clinics; everyone else sees "Coming soon" in the app. */
 export const SOON: Row[] = [
-  { name: 'Exercise library', about: 'Exercises you can save for home programs.', values: ['10', U, U, U] },
-  { name: 'Active home programs', about: 'Programs running at the same time.', values: ['5', U, U, U] },
-  from(1, 'ACL pathway', 'Phase tests up to return to sport.'),
+  from(1, 'Sports', 'ACL pathway and sport tests, with a report for the athlete.'),
   from(2, 'Inpatient care', 'Admissions, ward rounds and one discharge bill.'),
 ];
 
 export const QUESTIONS = [
   ['Is Starter really free for good?', 'Yes. If you need more than 50 visits a month, move to Solo.'],
-  ['How do I pay?', 'Start free, then ask for a plan inside the app or message us. We agree payment and switch it on. Everything you entered stays.'],
-  ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price.'],
+  ['How do I pay?', 'Start on Starter, then ask for a plan inside the app or message us. We agree payment and switch it on. Everything you entered stays.'],
+  ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price. One login opens them all, and each clinic keeps its own plan, patients and records.'],
   ['Can I move to a smaller plan?', 'Yes. Nothing is deleted, but you can’t add more people than it allows.'],
   ['How long does the yearly price last?', 'It’s a launch price for clinics that join by 30 June 2027. You keep it while you renew on time.'],
 ];

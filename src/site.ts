@@ -9,8 +9,14 @@ export const SITE = {
 };
 
 const APP = 'https://thera-net-three.vercel.app';
-/** The app has no direct sign-up link yet: both open its sign-in page. */
-export const LINKS = { signUp: APP, signIn: APP };
+/** The app does not read these yet, so for now they open its sign-in page. */
+export const signUpLink = (plan: string) => `${APP}/?signup=1&plan=${plan}`;
+/**
+ * Set to true once the app remembers the plan in the link. Until then a paid plan's button opens the contact page with
+ * the plan filled in, so the choice is not lost.
+ */
+export const APP_REMEMBERS_PLAN = false;
+export const LINKS = { signUp: signUpLink('lite'), signIn: `${APP}/` };
 
 /** Fill these in before launch: the site will not build with `launched: true` while one is missing. */
 export const CONTACT: { whatsapp: string | null; email: string | null; reply: string | null } = {

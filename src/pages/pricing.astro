@@ -5,7 +5,7 @@ import chart from '../assets/chart-close.webp';
 import due from '../assets/due.webp';
 import tap from '../assets/tap-phone.webp';
 import { FEATURES, LIMITS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
-import { LINKS } from '../site';
+import { APP_REMEMBERS_PLAN, LINKS, signUpLink } from '../site';
 
 const groups: { title: string; rows: Row[] }[] = [
   { title: 'Limits', rows: LIMITS },
@@ -17,17 +17,19 @@ const steps = [
   { src: chart, title: 'The body chart fills itself in', alt: 'Body chart with pain, numbness and stiffness shaded' },
   { src: due, title: 'Track sessions and dues', alt: 'Package visit with the amount to collect' },
 ];
-const buttonHref = (i: number) => (i ? `/contact/?plan=${encodeURIComponent(PLANS[i].name)}` : LINKS.signUp);
+const buttonHref = (i: number) =>
+  !i ? LINKS.signUp : APP_REMEMBERS_PLAN ? signUpLink(PLANS[i].code) : `/contact/?plan=${encodeURIComponent(PLANS[i].name)}`;
+const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(100 - (p.yearly / p.monthly) * 100)));
 ---
 
 <Page title="Pricing | TheraNet" description="Free for good up to 50 visits a month. Paid plans for physiotherapists and clinics from ₹299 a month.">
   <section class="pricing">
     <div class="wrap">
       <div class="pricing-head">
-        <div><h1>Simple plans</h1><p class="sub">Each one includes everything before it.</p></div>
+        <div><h1>Simple plans</h1><p class="sub">Each one includes everything before it. Start on Starter today, and we’ll set up your plan with you.</p></div>
         <fieldset class="period">
           <legend class="hide">Show prices</legend>
-          <label><input type="radio" name="period" id="p-year" checked /><span>Yearly</span></label>
+          <label><input type="radio" name="period" id="p-year" checked /><span>Yearly <small>save up to {saving}%</small></span></label>
           <label><input type="radio" name="period" id="p-month" /><span>Monthly</span></label>
         </fieldset>
       </div>
@@ -37,7 +39,7 @@ const buttonHref = (i: number) => (i ? `/contact/?plan=${encodeURIComponent(PLAN
           <article>
             <h2>{p.name}</h2>
             <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
-            <p class="who">{p.who}</p>
+            <p class="who">{p.who}<br /><b>{p.limits}</b></p>
             <a class="btn small" href={buttonHref(i)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
           </article>
         ))}
@@ -62,7 +64,7 @@ const buttonHref = (i: number) => (i ? `/contact/?plan=${encodeURIComponent(PLAN
             <tr role="row"><th class="group" colspan="5" scope="rowgroup" role="rowheader">{g.title}</th></tr>
             {g.rows.map((r) => (
               <tr role="row">
-                <th scope="row" role="rowheader"><details><summary>{r.name}</summary><p>{r.about}</p></details></th>
+                <th scope="row" role="rowheader"><details><summary>{r.name}{r.soon && <em class="soon">Coming soon</em>}</summary><p>{r.about}</p></details></th>
                 {r.values.map((v) => (typeof v === 'string' ? <td role="cell">{v}</td> : <td role="cell" class={v ? 'yes' : 'no'}><span role="img" aria-label={v ? 'Included' : 'Not included'}>{v ? '✓' : '–'}</span></td>))}
               </tr>
             ))}
