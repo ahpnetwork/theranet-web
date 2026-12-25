@@ -63,13 +63,9 @@ img, picture { display: block; width: 100%; height: auto; }
 .free { color: var(--soft); font-size: 15px; margin-top: 14px; }
 .chart { max-width: 860px; margin: 0 auto; }
 .wait .layer, .wait li, .wait .key-head { animation-play-state: paused; }
-.devices { container-type: inline-size; }
-.scene { position: relative; padding-bottom: 7cqw; }
+/* The phone reaches past the text column's edge a little, so the pair can be larger. */
+.devices { margin: 0 -3% 0 -4%; }
 .devices img { display: block; width: 100%; height: auto; }
-.laptop { width: 92%; box-sizing: border-box; border: 1.7cqw solid #22363a; border-radius: 3cqw 3cqw 0 0; overflow: hidden; background: #fff; }
-.keyboard { width: 98%; height: 2.6cqw; margin-left: -3%; border-radius: 0 0 3cqw 3cqw; background: linear-gradient(#46605f, #22363a); }
-.handset { position: absolute; right: 0; bottom: 0; width: 32%; box-sizing: border-box; border: 1.3cqw solid #061517; outline: 2px solid #46605f; border-radius: 4.2cqw; overflow: hidden; background: #061517; box-shadow: 0 3cqw 7cqw rgb(0 0 0 / 0.55); }
-.handset img { border-radius: 2.2cqw; }
 .say blockquote { margin: 20px 0 0; font-size: 21px; line-height: 1.55; color: #dbe7e5; text-wrap: balance; }
 .say p.by { color: var(--teal) !important; font-size: 17px !important; font-weight: 600; }
 .gaps { width: 100%; max-width: 1000px; margin: 0 auto; border-collapse: separate; border-spacing: 0; text-align: left; }
@@ -411,11 +407,8 @@ details[open] > summary::after { content: '–'; }
   .charts .shot:last-child { display: none; }
   .booked .phone { height: 400px; margin-bottom: -44px; border-bottom: 0; border-radius: 38px 38px 0 0; }
 }
-@media (max-width: 520px) {
-  .laptop { width: 95%; }
-  .keyboard { width: 101%; }
-  .handset { width: 37%; }
-  .scene { padding-bottom: 14cqw; }
+@media (max-width: 820px) {
+  .devices { margin-inline: -2%; }
 }
 @media (max-width: 700px) {
   /* Each problem sits above its answer. */
