@@ -34,7 +34,7 @@ export const FEATURES: Row[][] = [
     from(0, 'Packages and payments', 'Sessions used, part payments, dues and a daily cash book.'),
     from(0, 'Revenue and visit charts', 'New patients, repeat visits, packages and revenue, month by month.'),
     from(0, 'Works offline', 'Visits and notes save on your device and sync later. Numbered bills need a connection.'),
-    from(0, 'Excel import and full backup', 'Bring in past visits. Download your data any time.'),
+    from(0, 'Excel import and backup', 'Bring in past visits. Download patients, notes, visits, bills and payments any time.'),
   ],
   [
     from(1, 'Bills and receipts', 'Numbered bills to print, save as PDF or send on WhatsApp.'),

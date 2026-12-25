@@ -7,7 +7,7 @@ const short = [
   'Patient records belong to the clinic. We store them so the clinic can use TheraNet.',
   'We don’t sell data, show ads or use tracking cookies.',
   'Only people a clinic adds can open its records, and what each can do depends on their role.',
-  'A clinic can download its data, or delete it, at any time.',
+  'A clinic can download its patient records, or delete its data, at any time.',
 ];
 const services = [
   ['Supabase', 'Database, sign-in and file storage', 'Everything a clinic saves'],
@@ -77,7 +77,7 @@ const services = [
     <li><strong>One patient without clinical notes.</strong> Deleting the patient also removes their copies in the change history. Their invoices are kept as the clinic’s financial record.</li>
     <li><strong>One patient with clinical notes.</strong> They can be hidden, but not deleted on their own. Their data is removed when the clinic deletes all patient data or the whole clinic.</li>
   </ul>
-  <p>Your own login and uploaded images may remain after a deletion. Write to <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a> if you want them removed. Backup copies held by our database service are not erased at once; they go on its normal schedule.</p>
+  <p>Your own login and uploaded images may remain after a deletion. Write to <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a> if you want them removed. Any backup copies held by our database service are not erased at once; they go on its normal schedule.</p>
   <p>Clinics may have to keep patient records for a number of years by law. Download a backup before you delete.</p>
 
   <h2>Children</h2>

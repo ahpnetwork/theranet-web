@@ -228,7 +228,7 @@ const progress = [
         <div class="how"><h3>How it is protected</h3><dl>{protection.map(([name, what, short]) => <div><dt>{name}</dt><dd><span class="long">{what}</span><span class="short-text">{short}</span></dd></div>)}</dl></div>
         <details class="fold" open><summary><h3>Who can access what</h3></summary><dl>{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl></details>
       </div>
-      <p class="assure"><span>Database in Mumbai, India</span><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your data to download, any time</span></p>
+      <p class="assure"><span>Database in Mumbai, India</span><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your patient records to download, any time</span></p>
       <p class="more"><a href="/privacy/">Read how we protect your data</a></p>
     </div>
   </section>
@@ -246,7 +246,7 @@ const progress = [
   </section>
 
   <section class="band deep last">
-    <div class="wrap say"><h2>Start with your next patient</h2><p>Free for good, up to 50 visits a month. Download a full backup any time.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
+    <div class="wrap say"><h2>Start with your next patient</h2><p>Free for good, up to 50 visits a month. Download your patient records any time.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
   </section>
 
   <script is:inline>
