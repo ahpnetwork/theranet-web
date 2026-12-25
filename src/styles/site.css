@@ -46,7 +46,7 @@ img, picture { display: block; width: 100%; height: auto; }
 .raised { background: var(--raised); }
 .deep { background: var(--deep); }
 .say { text-align: center; max-width: 760px; margin: 0 auto clamp(28px, 4.5vw, 52px); }
-.say > p:not(.act, .for) { color: var(--soft); font-size: 20px; margin-top: 14px; }
+.say > p:not(.act, .for) { text-wrap: balance; color: var(--soft); font-size: 20px; margin-top: 14px; }
 .sub { color: var(--soft); font-size: 20px; margin-top: 18px; max-width: 27em; }
 .deep .sub, .deep .say > p:not(.act, .for), .say.wrap > p:not(.act) { color: #b7cbc9; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
@@ -122,7 +122,8 @@ img, picture { display: block; width: 100%; height: auto; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-bottom: 26px; }
 .tiles .shot { border-radius: 20px; }
 .duo > div { display: flex; flex-direction: column; }
-.duo h3 { margin-bottom: 14px; }
+.duo h3 { margin-bottom: 6px; }
+.duo h3 + p { text-wrap: balance; color: var(--soft); margin: 0 0 16px; }
 .duo div .shot { flex: 1; background: #fff; }
 
 .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
