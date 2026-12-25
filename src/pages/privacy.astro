@@ -71,7 +71,13 @@ const services = [
   <p>Data travels over encrypted connections (TLS) and is stored encrypted (AES-256) by our database provider, Supabase, which is audited every year to the SOC 2 Type 2 standard. Edits to patients, visits and notes are logged, with who made them and when. The rules on who can see what are enforced in the database itself (row-level security), not only on screen. It checks each person’s clinic and role on every request, and refuses anyone from outside the clinic. No system is perfectly safe. If a breach affects your clinic’s data, we will tell you without delay, with what happened and what to do, and report it to the authorities as the law requires.</p>
 
   <h2>How long we keep it</h2>
-  <p>We keep a clinic’s records for as long as the clinic uses TheraNet, including on the free plan. An admin can delete all patient data, or the whole clinic, in Settings. This removes it from our live database straight away and can’t be undone. Your own login and uploaded images, such as a logo, may remain: write to us and we’ll delete them. Any backup copies held by our database service go on its normal schedule.</p>
+  <p>We keep a clinic’s records for as long as the clinic uses TheraNet, including on the free plan.</p>
+  <ul>
+    <li><strong>All patient data, or the whole clinic.</strong> An admin can delete either in Settings. This removes the records from our live database straight away, along with their copies in the change history, and can’t be undone.</li>
+    <li><strong>One patient without clinical notes.</strong> Deleting the patient also removes their copies in the change history. Their invoices are kept as the clinic’s financial record.</li>
+    <li><strong>One patient with clinical notes.</strong> They can be hidden, but not deleted on their own. Their data is removed when the clinic deletes all patient data or the whole clinic.</li>
+  </ul>
+  <p>Your own login and uploaded images may remain after a deletion. Write to us if you want them removed. Backup copies held by our database service are not erased at once; they go on its normal schedule.</p>
   <p>Clinics may have to keep patient records for a number of years by law. Download a backup before you delete.</p>
 
   <h2>Children</h2>
