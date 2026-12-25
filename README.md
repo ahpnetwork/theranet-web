@@ -17,3 +17,7 @@ The marketing site for TheraNet, built with [Astro](https://astro.build) as plai
 - **The free FM chart** (`/fm/`) is the app's own FM screens in `src/fm/app/`, copied by `npm run sync-fm -- <path to the app>`. Never edit that folder by hand. Around it, `src/fm/store.ts` keeps patients in the browser only and `src/fm/FmTool.tsx` is the page.
 
 Before launch: fill in `LEGAL`, have a lawyer check the privacy and terms pages, and set `launched: true` in `src/site.ts` (until then search engines are told to stay away), and point `signUp` at a direct sign-up link once the app has one.
+
+## Hosting
+
+Cloudflare builds and serves the site from this repository. Settings: build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` says what to serve, and `public/_headers` sets the security and caching headers.

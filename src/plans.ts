@@ -64,6 +64,7 @@ export const SOON: Row[] = [
 export const QUESTIONS = [
   ['Is Starter really free for good?', 'Yes. If you need more than 50 visits a month, move to Solo.'],
   ['How do I pay?', 'Start on Starter, then ask for a plan inside the app or email us. We’ll send you our UPI details and switch your plan on once you’ve paid. Everything you entered stays.'],
+  ['Can I get a refund?', 'Yes, in full, if you ask within 7 days of your first payment. After that, your plan runs to the end of the period you paid for.'],
   ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price. One login opens them all, and each clinic keeps its own plan, patients and records.'],
   ['Can I move to a smaller plan?', 'Yes. Nothing is deleted, but you can’t add more people than it allows.'],
   ['How long does the yearly price last?', 'It’s a launch price for clinics that join by 30 June 2027. You keep it while you renew on time.'],

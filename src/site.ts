@@ -35,7 +35,7 @@ export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 
   /** A full sentence. */
   gst: 'We don’t add GST at the moment.',
   /** A full sentence or two on refunds. */
-  refunds: null,
+  refunds: 'You get a full refund if you ask within 7 days of your first payment. After that, your plan runs to the end of the period you paid for.',
   /** City whose courts hear disputes. */
   courts: null,
 };
