@@ -19,12 +19,14 @@ import fmSeq from '../assets/fm-seq.webp';
 import fmSeqPhone from '../assets/fm-seq-phone.webp';
 import kg from '../assets/kg.webp';
 import kgPhone from '../assets/kg-phone.webp';
-import note from '../assets/note.webp';
+import written from '../assets/story-note.webp';
 import offline from '../assets/offline.webp';
 import report from '../assets/report.webp';
 import reportPhone from '../assets/report-phone.webp';
-import tap from '../assets/tap.webp';
-import tapPhone from '../assets/tap-phone.webp';
+import rts from '../assets/rts.webp';
+import rtsPhone from '../assets/rts-phone.webp';
+import story from '../assets/story.webp';
+import storyPhone from '../assets/story-phone.webp';
 import tileAvg from '../assets/tile-avg.webp';
 import tileAvgPhone from '../assets/tile-avg-phone.webp';
 import tileNew from '../assets/tile-new.webp';
@@ -49,7 +51,10 @@ const access = [
   ['Front desk', 'Schedule, visits and payments. They can open and print completed notes, not write them.'],
   ['Other clinics', 'No access. They can’t see your patients, and you can’t see theirs.'],
 ];
-const strength = [['9.4 kg', 'Right'], ['11.2 kg', 'Left'], ['84%', 'Symmetry']];
+const readings: [string, string[]][] = [
+  ['Kept in a separate app', ['Strength in one place, notes in another', 'Symmetry and change worked out by hand', 'Hard to see the full picture at review']],
+  ['Kept in TheraNet', ['Beside range, MMT, special tests and pain', 'Symmetry and change worked out for you', 'Every visit together, and in the printed report']],
+];
 /** Bars are a share of the other side, except SPADI, which is out of 100. */
 const progress = [
   { name: 'Shoulder flexion', from: '95°', to: '145°', was: 55.9, now: 85.3, note: 'Today, of 170° on the other side' },
@@ -73,12 +78,12 @@ const progress = [
 
   <section class="band raised" id="therapists">
     <div class="wrap">
-      <div class="say"><p class="for">For therapists</p><h2>You tap. It writes.</h2><p>Each finding becomes a clear clinical sentence.</p></div>
+      <div class="say"><p class="for">For therapists</p><h2>You tap. It writes.</h2><p>The complaint and history, in clear clinical sentences.</p></div>
       <div class="pair">
-        <Shot src={tap} phone={tapPhone} alt="Shoulder range of motion entered by tapping, with left and right compared" />
+        <Shot src={story} phone={storyPhone} alt="Symptoms, onset, duration and episode chosen by tapping" />
         <div class="written">
-          <Shot src={note} alt="The same findings written as a sentence in the note" />
-          <p aria-hidden="true"><b>Objective</b>Key findings: flexion R 145°, L 170° (25° difference); abduction R 130° painful, L 165° (35° difference).</p>
+          <Shot src={written} alt="The chief complaint written from those choices" />
+          <p aria-hidden="true"><b>Chief complaint</b>Right shoulder pain and stiffness, difficulty reaching overhead. Pain and stiffness began gradually 3 months ago. This is the first episode.</p>
         </div>
       </div>
     </div>
@@ -86,15 +91,27 @@ const progress = [
 
   <section class="band deep">
     <div class="wrap">
-      <div class="split">
-        <div><h2>Put a number on strength</h2><p class="sub">Grade with MMT, measure with a dynamometer, and compare both sides.</p></div>
-        <dl class="nums">{strength.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl>
+      <div class="say"><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
+      <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
+      <div class="versus">
+        {readings.map(([title, points]) => <div><h3>{title}</h3><ul>{points.map((p) => <li>{p}</li>)}</ul></div>)}
       </div>
-      <Shot src={kg} phone={kgPhone} alt="Deltoid strength with manual grade, peak force, trials and last reading" />
     </div>
   </section>
 
   <section class="band">
+    <div class="wrap rts">
+      <div>
+        <p class="tag">Coming soon</p>
+        <h2>From strength reading to return to sport</h2>
+        <p class="sub">After ACL surgery, quad, hamstring and hop results count towards clear goals at every phase.</p>
+        <p class="more left"><a href="/modules/">See the modules</a></p>
+      </div>
+      <Shot src={rts} phone={rtsPhone} alt="ACL pathway at 40 weeks, with quad strength at 94% of the other leg and other return to sport goals met" />
+    </div>
+  </section>
+
+  <section class="band raised">
     <div class="wrap">
       <div class="say"><h2>Show patients how far they’ve come</h2><p>The same tests, six weeks apart.</p></div>
       <div class="gain">
@@ -110,7 +127,7 @@ const progress = [
     </div>
   </section>
 
-  <section class="band raised">
+  <section class="band">
     <div class="wrap">
       <div class="say"><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
       <Shot class="report" src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" />

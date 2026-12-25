@@ -16,7 +16,7 @@ const groups: { title: string; rows: Row[] }[] = [
 /** One patient's visit, from booking to payment. */
 const steps = [
   { src: day, title: 'Book the visit', text: 'See your whole day. From Solo, patients can book online too.', alt: 'Day schedule with Meera Nair at 9:30 AM' },
-  { src: chart, title: 'Assess by tapping', text: 'The body chart and the note fill in as you go.', alt: 'Body chart with the right shoulder shaded', note: 'Flexion R\u00a0145°, L\u00a0170° (25°\u00a0difference)' },
+  { src: chart, title: 'Assess by tapping', text: 'The body chart and the note fill in as you go.', alt: 'Body chart with the right shoulder shaded', note: 'Pain and stiffness began gradually 3\u00a0months ago.' },
   { src: tap, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
   { src: due, title: 'Collect what’s due', text: 'Sessions used and money owed stay up to date.', alt: 'Package visit with a button to collect ₹4,000' },
 ];
@@ -81,7 +81,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
     <div class="wrap">
       <h2>How it works</h2>
       <p class="sub">One patient’s visit, from booking to payment.</p>
-      <ol class="steps">{steps.map((s) => <li><div class="pic"><Shot src={s.src} alt={s.alt} />{s.note && <p class="written-note"><b>Objective</b>{s.note}</p>}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+      <ol class="steps">{steps.map((s) => <li><div class="pic"><Shot src={s.src} alt={s.alt} />{s.note && <p class="written-note"><b>Chief complaint</b>{s.note}</p>}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
       <p class="start"><a class="btn" href={signUpLink('lite')}>Start free</a><span>Sign up and begin on Starter. If you chose a paid plan, we’ll send our UPI details and switch it on.</span></p>
     </div>
   </section>
