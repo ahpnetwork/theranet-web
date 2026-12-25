@@ -6,9 +6,11 @@ import { emptyPayloadV14 } from '@/domain/assessment/catalogs';
 import { carryChiefComplaint } from '@/domain/assessment/carryForward';
 import type { AssessmentPayloadV14 } from '@/domain/assessment/payload';
 import type { EarlierVisit } from '@/domain/fm/fmGrid';
+import { fmHistoryRows } from '@/domain/fm/fmHistory';
 import { hasFmData, readFm, withFm } from '@/domain/fm/fmPayload';
 
-export interface Visit { id: string; date: string; payload: AssessmentPayloadV14 }
+/** `updatedAt` is when this visit last changed; charts saved before it existed fall back to the patient's. */
+export interface Visit { id: string; date: string; updatedAt?: string; payload: AssessmentPayloadV14 }
 export interface Patient { id: string; name: string; age: string; updatedAt: string; visits: Visit[] }
 
 const KEY = 'theranet-fm:patient:';
@@ -34,7 +36,7 @@ export function readPatient(raw: unknown): Patient | null {
     const empty = emptyPayloadV14();
     const parts = Object.fromEntries(Object.entries(empty).map(([k, e]) => [k, isObject(e) ? { ...e, ...(isObject(v.payload) && isObject((v.payload as Record<string, unknown>)[k]) ? ((v.payload as Record<string, unknown>)[k] as object) : {}) } : e]));
     const payload = { ...v.payload, ...parts } as unknown as AssessmentPayloadV14;
-    visits.push({ id: v.id, date: v.date, payload: withFm(payload, readFm(payload)) });
+    visits.push({ id: v.id, date: v.date, ...(typeof v.updatedAt === 'string' ? { updatedAt: v.updatedAt } : {}), payload: withFm(payload, readFm(payload)) });
   }
   return visits.length
     ? { id: raw.id, name: raw.name, age: typeof raw.age === 'string' ? raw.age : '', updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '', visits }
@@ -103,20 +105,32 @@ function withoutPain(cc: AssessmentPayloadV14['chiefComplaint']): AssessmentPayl
   };
 }
 
-/** The next visit: the complaint and history come forward by the app's own rule; pain scores and findings start empty. */
-export function nextVisit(p: Patient): Visit {
-  const last = inOrder(p.visits).at(-1)!;
+/** A visit that follows `from`: the complaint and history come forward by the app's own rule; pain scores and findings start empty. */
+function visitAfter(from: Visit, date: string): Visit {
   const payload = emptyPayloadV14('', 'followup');
-  payload.history = structuredClone(last.payload.history);
-  payload.chiefComplaint = withoutPain(carryChiefComplaint(last.payload.chiefComplaint, today()));
+  payload.history = structuredClone(from.payload.history);
+  payload.chiefComplaint = withoutPain(carryChiefComplaint(from.payload.chiefComplaint, date));
   // Facts of the case that FM keeps itself: internal rows and which head segment. Their scores are asked again.
-  const segments = (readFm(last.payload)?.segments ?? [])
+  const segments = (readFm(from.payload)?.segments ?? [])
     .filter((s) => s.role === 'Int' || /^CP\d$/.test(s.segment))
     .map(({ vrs: _score, ...keep }) => keep);
-  return { id: newId(), date: today(), payload: segments.length ? withFm(payload, { version: '1.0', segments }) : payload };
+  return { id: newId(), date, updatedAt: new Date().toISOString(), payload: segments.length ? withFm(payload, { version: '1.0', segments }) : payload };
+}
+export const nextVisit = (p: Patient): Visit => visitAfter(inOrder(p.visits).at(-1)!, today());
+
+/**
+ * A visit from an old chart. It takes facts only from a visit before it, never from a later one. A patient whose
+ * only visit is still blank gets that visit moved to the date instead, so "New visit" then carries on from it.
+ */
+export function addEarlier(p: Patient, date: string): { patient: Patient; visit: string } {
+  const [only] = p.visits;
+  if (p.visits.length === 1 && !visitHasData(only)) return { patient: { ...p, visits: [{ ...only, date, updatedAt: new Date().toISOString() }] }, visit: only.id };
+  const before = inOrder(p.visits).filter((v) => v.date <= date).at(-1);
+  const visit = before ? visitAfter(before, date) : { id: newId(), date, updatedAt: new Date().toISOString(), payload: emptyPayloadV14() };
+  return { patient: { ...p, visits: [...p.visits, visit] }, visit: visit.id };
 }
 
-export const visitHasData = (v: Visit) => hasFmData(v.payload) || Boolean(v.payload.chiefComplaint.complaintAreas?.length);
+export const visitHasData = (v: Visit) => hasFmData(v.payload) || Boolean(v.payload.chiefComplaint.complaintAreas?.length) || fmHistoryRows(v.payload.history).length > 0;
 
 export function backupFile(patients: readonly Patient[]): Blob {
   return new Blob([JSON.stringify({ app: 'theranet-fm', version: 1, savedAt: new Date().toISOString(), patients })], { type: 'application/json' });
@@ -130,9 +144,36 @@ export function readBackup(text: string): Patient[] {
   if (patients.includes(null)) throw new Error('That backup is damaged, so nothing was restored.');
   return patients as Patient[];
 }
-/** Adds a backup to what is here. Where both have a patient, the one changed last is kept. */
-export function mergeBackup(here: readonly Patient[], from: readonly Patient[]): Patient[] {
+/**
+ * Adds a backup to what is here, visit by visit. Nothing here is ever removed; when both have the same visit, the one
+ * changed last is kept. A visit deleted here comes back if the backup has it: restoring is also how a mistake is undone.
+ */
+export function mergeBackup(here: readonly Patient[], from: readonly Patient[]): { patients: Patient[]; newPatients: number; newVisits: number; updated: number } {
   const all = new Map(here.map((p) => [p.id, p]));
-  for (const p of from) if (!all.has(p.id) || all.get(p.id)!.updatedAt < p.updatedAt) all.set(p.id, p);
-  return [...all.values()];
+  const count = { newPatients: 0, newVisits: 0, updated: 0 };
+  for (const theirs of from) {
+    const mine = all.get(theirs.id);
+    if (!mine) {
+      all.set(theirs.id, theirs);
+      count.newPatients++;
+      continue;
+    }
+    const at = (p: Patient, v: Visit) => v.updatedAt ?? p.updatedAt;
+    const visits = new Map(mine.visits.map((v) => [v.id, v]));
+    const start = count.newVisits + count.updated;
+    for (const v of theirs.visits) {
+      const old = visits.get(v.id);
+      if (!old) count.newVisits++;
+      else if (at(theirs, v) > at(mine, old) && JSON.stringify([v.date, v.payload]) !== JSON.stringify([old.date, old.payload])) count.updated++;
+      else continue;
+      visits.set(v.id, v);
+    }
+    const newer = theirs.updatedAt > mine.updatedAt ? theirs : mine;
+    if (newer === mine && count.newVisits + count.updated === start) continue;
+    // Older copies have no time of their own on a visit: write it down now, before the patient's time moves on.
+    const own = new Map(mine.visits.map((v) => [v.id, at(mine, v)]));
+    const stamped = [...visits.values()].map((v) => (v.updatedAt ? v : { ...v, updatedAt: mine.visits.includes(v) ? own.get(v.id)! : theirs.updatedAt }));
+    all.set(mine.id, { ...newer, visits: stamped });
+  }
+  return { patients: [...all.values()], ...count };
 }

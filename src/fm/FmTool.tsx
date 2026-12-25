@@ -38,6 +38,25 @@ function Confirm({ label, ask, yes, onYes }: { label: string; ask: string; yes: 
   );
 }
 
+/** Asks for the date before it adds a visit from an old chart. */
+function EarlierVisit({ onAdd }: { onAdd: (date: string) => void }) {
+  const [open, setOpen] = useState(false);
+  if (!open) return <button type="button" className={pill} onClick={() => setOpen(true)}>+ Earlier visit</button>;
+  return (
+    <form className="flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--teal-light)] p-3 text-sm" onSubmit={(e) => {
+      e.preventDefault();
+      onAdd(String(new FormData(e.currentTarget).get('date')));
+      setOpen(false);
+    }}>
+      <label className="flex items-center gap-2 font-semibold">Date on the old chart
+        <input name="date" type="date" required autoFocus max={store.today()} className="min-h-11 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 font-normal" />
+      </label>
+      <button type="submit" className={primary}>Add visit</button>
+      <button type="button" className={pill} onClick={() => setOpen(false)}>Cancel</button>
+    </form>
+  );
+}
+
 const Notice = ({ children }: { children: ReactNode }) => (
   <p role="alert" className="rounded-xl border border-[var(--rust)] bg-[var(--rust-light)] px-4 py-3 text-sm text-[var(--rust-text)]">{children}</p>
 );
@@ -100,7 +119,11 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
   const visitId = visit?.id;
   const onChange = useCallback(
     (update: (prev: AssessmentPayloadV14) => AssessmentPayloadV14) => {
-      if (patientId && visitId) change(patientId, (p) => ({ ...p, visits: p.visits.map((v) => (v.id === visitId ? { ...v, payload: update(v.payload) } : v)) }));
+      if (patientId && visitId) change(patientId, (p) => ({ ...p, visits: p.visits.map((v) => {
+        if (v.id !== visitId) return v;
+        const payload = update(v.payload);
+        return payload === v.payload ? v : { ...v, payload, updatedAt: new Date().toISOString() };
+      }) }));
     },
     [change, patientId, visitId]
   );
@@ -153,8 +176,12 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
     if (!file) return;
     try {
       const from = store.readBackup(await file.text());
-      setPatients((all) => store.mergeBackup(all ?? [], from));
-      setMessage(`Restored ${from.length} patient${from.length === 1 ? '' : 's'}. Where a patient was already here, the newer copy was kept.`);
+      const { patients: now, newPatients, newVisits, updated } = store.mergeBackup(patients ?? [], from);
+      setPatients(now);
+      const some = (n: number, what: string) => (n ? `${n} ${what}${n === 1 ? '' : 's'}` : '');
+      const added = [some(newPatients, 'new patient'), some(newVisits, 'new visit')].filter(Boolean).join(' and ');
+      const parts = [added && `Added ${added}.`, updated && `${some(updated, 'visit')} replaced by the newer copy in the backup.`].filter(Boolean);
+      setMessage(parts.length ? `${parts.join(' ')} Nothing else was changed.` : 'Everything in that backup is already here.');
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'That file could not be read.');
     }
@@ -189,9 +216,14 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
               change(patient.id, (p) => ({ ...p, visits: [...p.visits, next] }));
               setOpen({ patient: patient.id, visit: next.id });
             }}>+ New visit</button>
+            <EarlierVisit key={patient.id} onAdd={(date) => {
+              const next = store.addEarlier(patient, date);
+              change(patient.id, () => next.patient);
+              setOpen({ patient: patient.id, visit: next.visit });
+            }} />
             <label className="ml-auto flex items-center gap-2 text-sm text-[var(--muted)]">Visit date
               <input type="date" required value={visit.date} max={store.today()} className="min-h-11 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-[var(--ink)]"
-                onChange={(e) => { const date = e.target.value; if (date) change(patient.id, (p) => ({ ...p, visits: p.visits.map((v) => (v.id === visit.id ? { ...v, date } : v)) })); }} />
+                onChange={(e) => { const date = e.target.value; if (date) change(patient.id, (p) => ({ ...p, visits: p.visits.map((v) => (v.id === visit.id ? { ...v, date, updatedAt: new Date().toISOString() } : v)) })); }} />
             </label>
           </div>
           <AssessmentUndoProvider key={visit.id}>
@@ -258,7 +290,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
           {patients.length > 0 && <span className="text-sm text-[var(--muted)]">{backedUp ? `Last backup ${dmy(backedUp.slice(0, 10))}` : 'No backup yet'}</span>}
         </div>
         <p role="status" className="mt-2 text-sm">{message}</p>
-        <p className="mt-2 text-sm text-[var(--muted)]">The backup file holds patient details and isn’t locked, so keep it somewhere safe.</p>
+        <p className="mt-2 text-sm text-[var(--muted)]">Moving to another device? Restore the backup there: it adds to the charts already on it. The backup file holds patient details and isn’t locked, so keep it somewhere safe.</p>
       </section>
     </div>
   );
