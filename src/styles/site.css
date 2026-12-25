@@ -303,12 +303,6 @@ details[open] > summary::after { content: '–'; }
   .steps .written-note { font-size: 15px; }
 }
 
-@media (max-width: 520px) {
-  .beside { grid-template-columns: minmax(0, 1fr); }
-  .beside img { aspect-ratio: 1.5; object-fit: cover; }
-  .beside figure:last-child img { aspect-ratio: 2.5; object-position: top; }
-}
-
 /* Contact */
 .contact { background: var(--raised); padding-block: clamp(40px, 6vw, 84px); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 7%; align-items: center; }
@@ -398,25 +392,79 @@ details[open] > summary::after { content: '–'; }
   .rts { text-align: center; }
   .rts .more.left { text-align: center; justify-content: center; }
   .gain { gap: 24px; }
-  .gain > div { background: var(--deep, #0f2b2e); border-radius: 16px; padding: 20px; }
-}
-@media (max-width: 520px) {
-  .band { padding-block: 44px; }
-  /* Whole goals only: the crop ends on the line after the third one. */
-  .acl img { aspect-ratio: 1.16; object-fit: cover; object-position: top; }
-  .charts .shot:last-child { display: none; }
-  .booked .phone { height: 400px; margin-bottom: -44px; border-bottom: 0; border-radius: 38px 38px 0 0; }
-}
-@media (max-width: 820px) {
+  .gain > div { background: var(--deep); border-radius: 16px; padding: 20px; }
   .devices { margin-inline: -2%; }
 }
+.from { display: none; }
+
+/* Phones. Most visitors arrive here, so pages are kept short and pictures large enough to read. */
 @media (max-width: 700px) {
-  /* Each problem sits above its answer. */
-  .gaps, .gaps tbody, .gaps tr, .gaps td { display: block; width: auto; }
-  .gaps thead tr { display: block; }
-  .gaps th { display: block; width: auto; padding: 0 0 14px; }
+  .band { padding-block: 44px; }
+  .say { margin-bottom: 26px; }
+  .say > p:not(.act, .for), .sub { font-size: 18px; line-height: 1.5; }
+  .say blockquote { font-size: 18px; margin-top: 14px; }
+  .say p.by { font-size: 16px !important; }
+  .brand { min-height: 44px; }
+
+  /* Side by side pictures and cards: swipe across, with the next one showing at the edge. */
+  .swipe { --gutter: max(5vw, 16px); display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; align-items: start; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { scroll-snap-align: start; margin: 0; max-width: none; }
+  .gain.swipe, .guard.swipe { align-items: stretch; }
+  .gain.swipe { grid-auto-columns: 78%; }
+  .beside.swipe { margin-top: 20px; }
+  .beside img, .beside figure:last-child img { aspect-ratio: 1.24; object-fit: contain; background: #fff; }
+
+  .hero { padding-bottom: 0; }
+  .hero-grid { gap: 28px; }
+  .devices { width: min(330px, 88%); height: 430px; margin-inline: auto; overflow: hidden; }
+
+  /* Why TheraNet: each problem with its answer straight under it. */
+  .gaps, .gaps tbody, .gaps tr, .gaps td, .gaps th { display: block; width: auto; }
+  .gaps th { padding: 0 0 10px; font-size: 18px; }
   .gaps th:last-child { display: none; }
-  .gaps tr + tr { margin-top: 12px; }
-  .gaps td, .gaps td:first-child { border: 0; padding: 12px 18px; background: #0b2427; border-radius: 14px 14px 0 0; }
-  .gaps td:last-child, .gaps tr:last-child td:last-child { background: #17474b; border-radius: 0 0 14px 14px; }
+  .gaps tr:is(tbody *) { border-top: 1px solid #2c5458; padding: 11px 0; }
+  .gaps td:is(:first-child, :last-child), .gaps tr:last-child td:last-child { border: 0; border-radius: 0; background: none; padding: 0; line-height: 1.45; }
+  .gaps td:first-child { font-size: 15px; }
+  .gaps td:last-child { font-size: 17px; }
+
+  .versus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+  .versus > div { padding: 16px 14px; }
+  .versus h3 { font-size: 17px; }
+  .versus ul { gap: 8px; margin-top: 10px; }
+  .versus li { font-size: 15px; line-height: 1.35; padding-left: 20px; }
+  .versus li::before { left: 0; }
+  /* Whole goals only: the crop ends on the line after the third one. */
+  .acl img { aspect-ratio: 1.16; object-fit: cover; object-position: top; }
+  .phone { height: 400px; }
+  .booked { gap: 22px; }
+  .faq details { padding: 6px 0; }
+  .faq summary { align-items: center; min-height: 48px; }
+  .faq details[open] p { margin: 0 0 12px; }
+  .booked .phone { height: 374px; margin-bottom: -44px; border-bottom: 0; border-radius: 38px 38px 0 0; }
+  .guard dt { font-size: 17px; }
+  .guard dd { font-size: 16px; }
+  .guard dl > div { padding: 12px 0; }
+  .assure { gap: 6px 24px; margin-top: 24px; font-size: 16px; }
+
+  /* Pricing: the group's title already says which plan a feature starts on, so its ticks are left out. */
+  .pricing thead { position: static; }
+  .pricing .feature td { display: none; }
+  .pricing tbody th { padding: 0; }
+  .pricing .feature th { border-bottom: 1px solid var(--line); }
+  .pricing tbody th.group { padding-top: 28px; }
+  .pricing tbody summary { display: flex; align-items: center; min-height: 48px; }
+  .pricing tbody summary::after { margin-left: auto; padding-left: 12px; font-size: 20px; }
+  .pricing tbody tr:not(.feature) summary { min-height: 44px; }
+  .pricing details[open] p { padding-bottom: 14px; margin-top: 0; }
+  .from { display: inline; color: var(--teal); font-size: 15px; margin-left: 10px; }
+  .steps { margin-top: 24px; }
+  .steps img { aspect-ratio: auto; }
+
+  .contact-grid { gap: 30px; }
+  .bubble { min-height: 0; padding-bottom: 28px; }
+  .three { gap: 10px; }
+  .three .mod { padding: 16px 18px; }
+  .three h3 { font-size: 20px; }
+  footer nav a { padding-block: 11px; }
 }

@@ -4,7 +4,7 @@ import Page from '../layouts/Page.astro';
 import chart from '../assets/chart-close.webp';
 import day from '../assets/day.webp';
 import due from '../assets/due.webp';
-import tap from '../assets/tap-phone.webp';
+import progress from '../assets/progress-step.webp';
 import { FEATURES, LIMITS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
 import { signUpLink } from '../site';
 
@@ -17,7 +17,7 @@ const groups: { title: string; rows: Row[] }[] = [
 const steps = [
   { src: day, title: 'Book the visit', text: 'See your whole day. From Solo, patients can book online too.', alt: 'Day schedule with Meera Nair at 9:30 AM' },
   { src: chart, title: 'Assess by tapping', text: 'The body chart and the note fill in as you go.', alt: 'Body chart with the right shoulder shaded', note: 'Pain and stiffness began gradually 3\u00a0months ago.' },
-  { src: tap, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
+  { src: progress, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
   { src: due, title: 'Collect what’s due', text: 'Sessions used and money owed stay up to date.', alt: 'Package visit with a button to collect ₹4,000' },
 ];
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(100 - (p.yearly / p.monthly) * 100)));
@@ -65,8 +65,8 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
           <tbody role="rowgroup">
             <tr role="row"><th class="group" colspan="5" scope="rowgroup" role="rowheader">{g.title}</th></tr>
             {g.rows.map((r) => (
-              <tr role="row">
-                <th scope="row" role="rowheader"><details><summary>{r.name}{' '}{r.soon && <em class="soon">Coming soon</em>}</summary><p>{r.about}</p></details></th>
+              <tr role="row" class={r.values.every((v) => typeof v === 'boolean') ? 'feature' : undefined}>
+                <th scope="row" role="rowheader"><details><summary>{r.name}{' '}{r.soon && <em class="soon">Coming soon</em>}{g.rows === SOON && <span class="from">From {PLANS[r.values.indexOf(true)].name}</span>}</summary><p>{r.about}</p></details></th>
                 {r.values.map((v) => (typeof v === 'string' ? <td role="cell">{v}</td> : <td role="cell" class={v ? 'yes' : 'no'}><span role="img" aria-label={v ? 'Included' : 'Not included'}>{v ? '✓' : '–'}</span></td>))}
               </tr>
             ))}

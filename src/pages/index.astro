@@ -135,7 +135,7 @@ const progress = [
     <div class="wrap">
       <div class="say"><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
       <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
-      <div class="beside">
+      <div class="beside swipe">
         <figure><figcaption>Range of motion</figcaption><Shot src={romWide} phone={rom} alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /></figure>
         <figure><figcaption>Special tests</figcaption><Shot src={testsWide} phone={tests} alt="Hawkins-Kennedy positive on the right, Empty can and Drop arm negative" /></figure>
       </div>
@@ -160,7 +160,7 @@ const progress = [
   <section class="band raised">
     <div class="wrap">
       <div class="say"><h2>Show patients how far they’ve come</h2><p>The same tests, six weeks apart.</p></div>
-      <div class="gain">
+      <div class="gain swipe">
         {progress.map((p) => (
           <div>
             <h3>{p.name}</h3>
@@ -190,8 +190,10 @@ const progress = [
   <section class="band">
     <div class="wrap">
       <div class="say"><h2>Free FM chart</h2><p>Grade the points, find the pattern, plan the sequence. No account needed.</p></div>
+      <div class="fm-pics swipe">
       <Shot class="fm-grid" src={fmGrid} phone={fmGridPhone} alt="Palpation grid for scapula, shoulder and elbow with graded and treated points on both sides" />
       <Shot class="fm-seq" src={fmSeq} phone={fmSeqPhone} alt="Detected pattern, an anterior sequence on the right, with points in treatment order" />
+      </div>
       <p class="act center"><a class="btn" href="/fm/">Open the FM chart</a></p>
     </div>
   </section>
@@ -210,7 +212,7 @@ const progress = [
     <div class="wrap">
       <div class="say"><h2>Know how your clinic is doing</h2><p>New patients, repeat visits, packages and revenue, month by month.</p></div>
       <div class="tiles">{tiles.map((t) => <Shot {...t} />)}</div>
-      <div class="duo charts">
+      <div class="duo charts swipe">
         <Shot src={revenue} phone={revenuePhone} alt="Bar chart of monthly revenue, rising and falling through the year, ₹2,35,200 in November" />
         <Shot src={visits} phone={visitsPhone} alt="Bar chart of monthly patient visits, rising and falling through the year, 320 in November" />
       </div>
@@ -220,7 +222,7 @@ const progress = [
   <section class="band raised">
     <div class="wrap">
       <div class="say"><h2>Attendance and leave, tied to your bookings</h2><p>Approve a therapist’s leave, and online booking stops offering those times. On Practice Pro.</p></div>
-      <div class="duo">
+      <div class="duo swipe">
         <div><h3>Who’s at work today</h3><p>Arrivals, late starts and absences at a glance.</p><Shot src={attendance} phone={attendancePhone} alt="Today’s attendance: four people in, one of them late, and one on sick leave" /></div>
         <div><h3>Leave, requested and approved</h3><p>Your team asks, you approve, and balances update.</p><Shot src={leave} phone={leavePhone} alt="Leave for December: approved days, requests to approve and days left" /></div>
       </div>
@@ -230,7 +232,7 @@ const progress = [
   <section class="band deep" id="security">
     <div class="wrap">
       <div class="say"><h2>Your patients’ records, protected</h2><p>Protection is built into the database itself, not only the screens.</p></div>
-      <div class="guard">
+      <div class="guard swipe">
         {[['How it is protected', protection], ['Who can access what', access]].map(([title, rows]) => (
           <div><h3>{title}</h3><dl>{(rows as string[][]).map(([name, what]) => <div><dt>{name}</dt><dd>{what}</dd></div>)}</dl></div>
         ))}
