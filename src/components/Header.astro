@@ -34,7 +34,7 @@ const here = (href: string) => (Astro.url.pathname.replace(/\/?$/, '/') === href
       btn.focus();
     }
   });
-  matchMedia('(min-width: 821px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(min-width: 921px)').addEventListener('change', () => setOpen(false));
 
   // Underline the section being read. A link's section runs until the next linked one starts.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.links a[href*="#"]')];

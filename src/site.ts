@@ -42,9 +42,9 @@ export const LEGAL_UPDATED = '25 December 2026';
 if (SITE.launched && [...Object.values(CONTACT), ...Object.values(LEGAL)].includes(null))
   throw new Error('Fill in CONTACT and LEGAL in src/site.ts before launch.');
 
+/** Two parts of the homepage, by who is reading, then the two pages people look for. */
 export const NAV = [
-  { href: '/#features', label: 'Features' },
-  { href: '/#home-visits', label: 'Home visits' },
+  { href: '/#therapists', label: 'For therapists' },
   { href: '/#clinics', label: 'For clinics' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/contact/', label: 'Contact' },
