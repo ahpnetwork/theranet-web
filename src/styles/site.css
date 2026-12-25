@@ -207,7 +207,7 @@ details[open] > summary::after { content: '–'; }
 .faq summary { display: flex; justify-content: space-between; gap: 16px; font: 600 19px var(--head); letter-spacing: -0.01em; }
 .faq p { color: var(--soft); margin-top: 8px; }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .pricing thead th { padding: 18px 10px 20px; }
   .pricing thead h2 { font-size: 16px; white-space: nowrap; }
   .pricing .tip { width: 25%; }
