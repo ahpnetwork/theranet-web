@@ -13,6 +13,7 @@ export interface Patient { id: string; name: string; age: string; updatedAt: str
 
 const KEY = 'theranet-fm:patient:';
 const BACKUP_KEY = 'theranet-fm:last-backup';
+const NAMES_KEY = 'theranet-fm:print-names';
 const newId = () => crypto.randomUUID();
 
 /** Today on this device, YYYY-MM-DD. */
@@ -60,6 +61,16 @@ export function loadAll(): { patients: Patient[]; unreadable: number } {
 /** Throws when the browser refuses (storage full or blocked). */
 export const save = (p: Patient) => localStorage.setItem(keyOf(p.id), JSON.stringify(p));
 export const remove = (id: string) => localStorage.removeItem(keyOf(id));
+
+/** Printed at the top of every chart, when filled in. */
+export interface PrintNames { therapist: string; clinic: string }
+export function printNames(): PrintNames {
+  let raw: unknown;
+  try { raw = JSON.parse(localStorage.getItem(NAMES_KEY) ?? 'null'); } catch { raw = null; }
+  const text = (k: keyof PrintNames) => (isObject(raw) && typeof raw[k] === 'string' ? raw[k] : '');
+  return { therapist: text('therapist'), clinic: text('clinic') };
+}
+export const savePrintNames = (n: PrintNames) => localStorage.setItem(NAMES_KEY, JSON.stringify(n));
 
 export const lastBackup = () => localStorage.getItem(BACKUP_KEY);
 export const markBackup = () => localStorage.setItem(BACKUP_KEY, new Date().toISOString());

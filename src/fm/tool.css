@@ -1,4 +1,26 @@
 /* On top of the app's own styles (app/app.css). */
 :focus-visible { outline: 3px solid #c26a3f; outline-offset: 2px; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
-@page { margin: 14mm; }
+@page { margin: 12mm; }
+
+/* The printed grid: 20 points across A4, light shades, grade always written. */
+.pv-print { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 14px; font-size: 10.5px; line-height: 1.15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pv-print th, .pv-print td { border: 0.5pt solid #9aa3a3; padding: 2px 1px; text-align: center; font-weight: 400; }
+.pv-print thead th { font-weight: 600; background: #f3f5f5; }
+.pv-print .seg { width: 17%; }
+.pv-print th.seg, .pv-print th[scope='row'] { text-align: left; padding-inline: 5px; }
+.pv-print th[scope='row'] { font-size: 9.5px; }
+.pv-print th[scope='row'] b { font-size: 11px; }
+.pv-print .visit { text-align: left; padding: 4px 5px; font-weight: 600; background: #e9f0ef; }
+.pv-print tr { break-inside: avoid; }
+.pv-print td { height: 28px; }
+.pv-print td b { white-space: nowrap; letter-spacing: -0.03em; }
+.pv-print td small { display: block; font-size: 9px; }
+.pv-print .cf { background: #f7f3f9; }
+.pv-print .heavy { border-left: 1.5pt solid #333; }
+.pv-print .group { border-left: 1pt solid #777; }
+.pv-print td.g1 { background: #eef1f2; }
+.pv-print td.g2 { background: #fdf3c9; }
+.pv-print td.g3 { background: #fde68a; }
+.pv-print td.g4 { background: #fbdcdc; }
+.pv-print td.g5 { background: #f5b9b9; }

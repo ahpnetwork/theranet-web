@@ -51,6 +51,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
   /** What is on disk, by patient, so only real changes are written. */
   const saved = useRef(new Map<string, Patient>());
   const density = useDensity();
+  const [names, setNames] = useState<store.PrintNames>({ therapist: '', clinic: '' });
 
   useEffect(() => {
     try {
@@ -58,6 +59,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
       saved.current = new Map(found.map((p) => [p.id, p]));
       setPatients(found);
       setBackedUp(store.lastBackup());
+      setNames(store.printNames());
       if (unreadable) setProblem(`${unreadable} saved patient${unreadable === 1 ? '' : 's'} could not be opened. Nothing was deleted.`);
     } catch {
       setPatients([]);
@@ -102,6 +104,22 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
     },
     [change, patientId, visitId]
   );
+
+  // Browsers offer the page title as the PDF's file name.
+  const fileName = patient && visit ? `FM chart - ${patient.name.replace(/[\\/:*?"<>|]+/g, ' ').trim()} - ${dmy(visit.date)}` : '';
+  useEffect(() => {
+    if (!fileName) return;
+    const usual = document.title;
+    const before = () => { document.title = fileName; };
+    const after = () => { document.title = usual; };
+    addEventListener('beforeprint', before);
+    addEventListener('afterprint', after);
+    return () => { after(); removeEventListener('beforeprint', before); removeEventListener('afterprint', after); };
+  }, [fileName]);
+  function changeNames(next: store.PrintNames) {
+    setNames(next);
+    try { store.savePrintNames(next); } catch { /* storage is blocked: the names still print this time */ }
+  }
 
   if (!patients) return <p className="py-20 text-center text-[var(--muted)]">Opening your charts…</p>;
 
@@ -154,6 +172,13 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
             <h1 className="font-display min-w-0 text-xl font-semibold break-words">{patient.name}{patient.age && <span className="font-normal text-[var(--muted)]">, {patient.age}</span>}</h1>
             <button type="button" className={`${pill} ml-auto`} onClick={() => print()}>Print or save PDF</button>
           </div>
+          <details className="text-sm">
+            <summary className="flex min-h-11 w-fit cursor-pointer items-center font-semibold text-[var(--teal)] tab:ml-auto">{names.therapist || names.clinic ? `Prints as: ${[names.therapist, names.clinic].filter(Boolean).join(', ')}` : 'Add your name to the print'}</summary>
+            <div className="mt-1 grid gap-3 tab:ml-auto tab:max-w-xl tab:grid-cols-2">
+              <label className="font-semibold">Therapist<input value={names.therapist} maxLength={80} autoComplete="off" className={input} onChange={(e) => changeNames({ ...names, therapist: e.target.value })} /></label>
+              <label className="font-semibold">Clinic<input value={names.clinic} maxLength={80} autoComplete="off" className={input} onChange={(e) => changeNames({ ...names, clinic: e.target.value })} /></label>
+            </div>
+          </details>
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Visits">
             {visits.map((v) => (
               <button key={v.id} type="button" aria-pressed={v.id === visit.id} onClick={() => setOpen({ patient: patient.id, visit: v.id })}
@@ -180,7 +205,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
             <Confirm label="Delete patient" ask={`Delete ${patient.name} and every visit? This can’t be undone.`} yes="Delete patient" onYes={() => removePatient(patient.id)} />
           </div>
         </div>
-        <PrintSheet patient={patient} visit={visit} />
+        <PrintSheet patient={patient} visit={visit} earlier={earlier} names={names} />
       </>
     );
   }
