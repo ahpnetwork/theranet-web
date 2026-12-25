@@ -5,7 +5,7 @@ import chart from '../assets/chart-close.webp';
 import due from '../assets/due.webp';
 import tap from '../assets/tap-phone.webp';
 import { FEATURES, LIMITS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
-import { APP_REMEMBERS_PLAN, LINKS, signUpLink } from '../site';
+import { signUpLink } from '../site';
 
 const groups: { title: string; rows: Row[] }[] = [
   { title: 'Limits', rows: LIMITS },
@@ -17,8 +17,6 @@ const steps = [
   { src: chart, title: 'The body chart fills itself in', alt: 'Body chart with pain, numbness and stiffness shaded' },
   { src: due, title: 'Track sessions and dues', alt: 'Package visit with the amount to collect' },
 ];
-const buttonHref = (i: number) =>
-  !i ? LINKS.signUp : APP_REMEMBERS_PLAN ? signUpLink(PLANS[i].code) : `/contact/?plan=${encodeURIComponent(PLANS[i].name)}`;
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(100 - (p.yearly / p.monthly) * 100)));
 ---
 
@@ -39,8 +37,9 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
           <article>
             <h2>{p.name}</h2>
             <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
+            <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
             <p class="who">{p.who}<br /><b>{p.limits}</b></p>
-            <a class="btn small" href={buttonHref(i)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
+            <a class="btn small" href={signUpLink(p.code)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
           </article>
         ))}
       </div>
@@ -54,7 +53,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
                 <h2>{p.name}</h2><p class="who">{p.who}</p>
                 <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
                 <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
-                <a class="btn small" href={buttonHref(i)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
+                <a class="btn small" href={signUpLink(p.code)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
               </th>
             ))}
           </tr>
@@ -71,6 +70,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
           </tbody>
         ))}
       </table>
+      <p class="more">Not sure which one? <a href="/contact/">Talk to us</a></p>
     </div>
   </section>
 

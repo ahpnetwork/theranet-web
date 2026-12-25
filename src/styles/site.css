@@ -239,6 +239,7 @@ details[open] > summary::after { content: '–'; }
   .cards article { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; padding: 20px; border-radius: 16px; background: #1a2a2b; }
   .cards .price { margin: 0; font-size: 26px; }
   .cards .price small { display: inline; }
+  .cards .bill { grid-column: 1 / -1; margin: 0; text-align: right; }
   .cards .who, .cards .btn { grid-column: 1 / -1; min-height: 0; margin: 0; }
   .cards .who { font-size: 16px; }
   .cards .btn { text-align: center; margin-top: 8px; }

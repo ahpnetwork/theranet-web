@@ -37,21 +37,12 @@ const topics = [
 </Page>
 
 <script>
-  import { PLANS } from '../plans';
-
   const root = document.querySelector<HTMLElement>('#contact')!;
   const bubble = root.querySelector<HTMLElement>('.bubble')!;
   const status = root.querySelector<HTMLElement>('.status')!;
   const subject = root.querySelector<HTMLElement>('.subject')!;
   const send = root.querySelector<HTMLAnchorElement>('[data-send]')!;
-  // A plan chosen on the pricing page is already filled in.
-  const asked = new URLSearchParams(location.search).get('plan');
-  const plan = PLANS.find((p) => p.yearly && p.name === asked)?.name;
-
-  const message = () => {
-    const text = root.querySelector<HTMLInputElement>('input:checked')!.value;
-    return plan ? text.replace('Solo / Practice / Practice Pro', plan) : text;
-  };
+  const message = () => root.querySelector<HTMLInputElement>('input:checked')!.value;
   const show = () => {
     const label = root.querySelector('input:checked + span')!.textContent;
     bubble.textContent = message().trim();

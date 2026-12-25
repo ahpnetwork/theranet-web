@@ -9,13 +9,8 @@ export const SITE = {
 };
 
 const APP = 'https://thera-net-three.vercel.app';
-/** The app does not read these yet, so for now they open its sign-in page. */
+/** Opens the app's sign-up page. The app remembers the plan and asks us to switch it on. */
 export const signUpLink = (plan: string) => `${APP}/?signup=1&plan=${plan}`;
-/**
- * Set to true once the app remembers the plan in the link. Until then a paid plan's button opens the contact page with
- * the plan filled in, so the choice is not lost.
- */
-export const APP_REMEMBERS_PLAN = false;
 export const LINKS = { signUp: signUpLink('lite'), signIn: `${APP}/` };
 
 export const CONTACT = { email: 'theranetconnect@gmail.com' };
