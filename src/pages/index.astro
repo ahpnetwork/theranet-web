@@ -174,7 +174,7 @@ const progress = [
       <div class="say"><h2>A plan for how you practise</h2><p>Prices when billed yearly.</p></div>
       <ul class="plans">
         {PLANS.map((p) => (
-          <li><h3>{p.name}</h3><p class="price">{p.yearly ? <>{rupees(p.yearly)} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></li>
+          <li><a href="/pricing/"><h3>{p.name}</h3><p class="price">{p.yearly ? <>{rupees(p.yearly)} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></a></li>
         ))}
       </ul>
       <p class="more"><a href="/pricing/">Compare plans</a></p>

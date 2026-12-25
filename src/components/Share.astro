@@ -1,0 +1,20 @@
+---
+/** The title, description and picture shown when a link is shared, and the page's one true address. */
+import { SITE } from '../site';
+const { title, description } = Astro.props as { title: string; description: string };
+const address = SITE.url + Astro.url.pathname;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={address} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={address} />
+<meta property="og:image" content={`${SITE.url}/share.png`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TheraNet: your patient’s story in one chart, beside a body chart with symptoms and history shaded in" />
+<meta name="twitter:card" content="summary_large_image" />

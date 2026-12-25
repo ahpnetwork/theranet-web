@@ -42,7 +42,7 @@ const Notice = ({ children }: { children: ReactNode }) => (
   <p role="alert" className="rounded-xl border border-[var(--rust)] bg-[var(--rust-light)] px-4 py-3 text-sm text-[var(--rust-text)]">{children}</p>
 );
 
-export default function FmTool() {
+export default function FmTool({ picture }: { picture?: { wide: string; narrow: string } }) {
   const [patients, setPatients] = useState<Patient[] | null>(null);
   const [open, setOpen] = useState<{ patient: string; visit: string } | null>(null);
   const [problem, setProblem] = useState('');
@@ -190,7 +190,7 @@ export default function FmTool() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="pt-4 text-center tab:pt-8">
         <h1 className="font-display text-3xl font-semibold tracking-tight tab:text-4xl">Free FM chart</h1>
-        <p className="mt-3 text-lg text-[var(--muted)]">Grade the points, plan the sequence, re-check. No account needed.</p>
+        <p className="mt-3 text-lg text-[var(--muted)]">Grade the points, plan the sequence, <span className="whitespace-nowrap">re-check</span>. No account needed.</p>
       </div>
       {problem && <Notice>{problem}</Notice>}
       <form className={card} onSubmit={(e) => { e.preventDefault(); add(e.currentTarget); }}>
@@ -200,6 +200,13 @@ export default function FmTool() {
           <button type="submit" className={primary}>Start chart</button>
         </div>
       </form>
+      {/* A first look at the chart, until there is a patient to open. */}
+      {patients.length === 0 && picture && (
+        <picture>
+          <source media="(max-width: 743px)" srcSet={picture.narrow} />
+          <img src={picture.wide} width={1996} height={372} alt="The palpation grid, with graded and treated points on three segments" className="w-full rounded-2xl border border-[var(--border)]" />
+        </picture>
+      )}
       {patients.length > 0 && (
         <section aria-label="Your patients" className={card}>
           <h2 className="font-display text-lg font-semibold">Your patients</h2>

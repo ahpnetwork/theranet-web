@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
+import Share from '../components/Share.astro';
 import { LINKS, NAV, SITE } from '../site';
 const { title = SITE.title, description = SITE.description } = Astro.props;
 ---
@@ -15,8 +16,7 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <Share title={title} description={description} />
     <meta name="theme-color" content="#0c1516" />
     {!SITE.launched && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" />
