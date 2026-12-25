@@ -64,7 +64,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
             <tr role="row"><th class="group" colspan="5" scope="rowgroup" role="rowheader">{g.title}</th></tr>
             {g.rows.map((r) => (
               <tr role="row">
-                <th scope="row" role="rowheader"><details><summary>{r.name}{r.soon && <em class="soon">Coming soon</em>}</summary><p>{r.about}</p></details></th>
+                <th scope="row" role="rowheader"><details><summary>{r.name}{' '}{r.soon && <em class="soon">Coming soon</em>}</summary><p>{r.about}</p></details></th>
                 {r.values.map((v) => (typeof v === 'string' ? <td role="cell">{v}</td> : <td role="cell" class={v ? 'yes' : 'no'}><span role="img" aria-label={v ? 'Included' : 'Not included'}>{v ? '✓' : '–'}</span></td>))}
               </tr>
             ))}

@@ -230,7 +230,7 @@ details[open] > summary::after { content: '–'; }
   .pricing thead th:nth-child(2) .bill { min-height: 59px; }
   .pricing th .long { position: absolute; clip-path: inset(50%); }
   .pricing tbody th, .pricing tbody td { font-size: 16px; }
-  .soon { display: block; width: fit-content; margin: 0; }
+  .soon { display: inline-block; margin: 0 6px 0 0; }
 }
 /* Phones: short cards to choose from, then the same table with each feature above its four answers. */
 @media (max-width: 700px) {
