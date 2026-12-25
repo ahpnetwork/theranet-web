@@ -13,7 +13,6 @@ import schedule from '../assets/schedule.webp';
 import schedulePhone from '../assets/schedule-phone.webp';
 import visits from '../assets/visits.webp';
 import visitsPhone from '../assets/visits-phone.webp';
-import due from '../assets/due.webp';
 import fmGrid from '../assets/fm-grid.webp';
 import fmGridPhone from '../assets/fm-grid-phone.webp';
 import fmSeq from '../assets/fm-seq.webp';
@@ -24,7 +23,6 @@ import note from '../assets/note.webp';
 import offline from '../assets/offline.webp';
 import report from '../assets/report.webp';
 import reportPhone from '../assets/report-phone.webp';
-import session from '../assets/session.webp';
 import tap from '../assets/tap.webp';
 import tapPhone from '../assets/tap-phone.webp';
 import tileAvg from '../assets/tile-avg.webp';
@@ -43,6 +41,13 @@ const tiles = [
   { src: tileRepeat, phone: tileRepeatPhone, alt: 'Repeat visits within 30 days: 86%' },
   { src: tilePacks, phone: tilePacksPhone, alt: 'Packages started: 12' },
   { src: tileAvg, phone: tileAvgPhone, alt: 'Average charge per session: ₹735' },
+];
+/** Matches the app's database rules for each role. Check them before changing a word here. */
+const access = [
+  ['Clinic admin', 'Everything, including settings and who gets a login.'],
+  ['Therapist', 'The clinic’s patients and notes. They can change only their own visits and notes.'],
+  ['Front desk', 'Schedule, visits and payments. They can open and print completed notes, not write them.'],
+  ['Other clinics', 'No access. They can’t see your patients, and you can’t see theirs.'],
 ];
 const strength = [['9.4 kg', 'Right'], ['11.2 kg', 'Left'], ['84%', 'Symmetry']];
 /** Bars are a share of the other side, except SPADI, which is out of 100. */
@@ -138,16 +143,6 @@ const progress = [
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="say"><h2>Log one visit. The rest follows.</h2><p>The session count and balance update for you.</p></div>
-      <div class="chain">
-        <div><h3>Session 4 of 10</h3><Shot src={session} alt="Visit card showing session 4 of 10 in a package" /></div>
-        <div><h3>₹4,000 still due</h3><Shot src={due} alt="Package visit with a button to collect ₹4,000" /></div>
-      </div>
-    </div>
-  </section>
-
   <section class="band deep">
     <div class="wrap">
       <div class="say"><h2>Know how your clinic is doing</h2><p>New patients, repeat visits, packages and revenue, month by month.</p></div>
@@ -169,15 +164,13 @@ const progress = [
     </div>
   </section>
 
-  <section class="band deep">
+  <section class="band deep" id="security">
     <div class="wrap">
-      <div class="say"><h2>Your records stay yours</h2></div>
-      <div class="facts-row">
-        <div><h3>Kept in India</h3><p>Your clinic’s database is in Mumbai.</p></div>
-        <div><h3>Seen by the right people</h3><p>You choose who gets a login. Front desk staff can’t read clinical notes.</p></div>
-        <div><h3>Yours to take</h3><p>Download your patients, notes and bills any time.</p></div>
-      </div>
-      <p class="more"><a href="/privacy/">How we protect your data</a></p>
+      <div class="say"><h2>Your patients’ records, protected</h2><p>Every record is locked to your clinic inside the database itself, with row-level security. A request from anyone outside your clinic is refused.</p></div>
+      <h3 class="who-title">Who can access what</h3>
+      <dl class="access">{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl>
+      <p class="assure"><span>Database in Mumbai, India</span><span>Encrypted connections</span><span>Your data to download, any time</span></p>
+      <p class="more"><a href="/privacy/">Read how we protect your data</a></p>
     </div>
   </section>
 

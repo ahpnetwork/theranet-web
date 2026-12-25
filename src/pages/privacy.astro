@@ -6,7 +6,7 @@ import { CONTACT, LEGAL } from '../site';
 const short = [
   'Patient records belong to the clinic. We store them so the clinic can use TheraNet.',
   'We don’t sell data, show ads or use tracking cookies.',
-  'Only people a clinic adds can open its records. Front desk staff can’t read clinical notes.',
+  'Only people a clinic adds can open its records, and what each can do depends on their role.',
   'A clinic can download its data, or delete it, at any time.',
 ];
 const services = [
@@ -53,7 +53,7 @@ const services = [
   <p>We don’t use patient records for advertising or to train AI. We open a clinic’s records only when the clinic asks for help, when we must fix a fault or keep the service safe, or when the law requires it.</p>
 
   <h2>Who can see it</h2>
-  <p>Each clinic’s records are kept apart from every other clinic’s. The clinic’s admin chooses who gets a login and what role they have. We share data only with the services below, or when the law requires it.</p>
+  <p>Each clinic’s records are kept apart from every other clinic’s. The clinic’s admin chooses who gets a login and what role they have. Therapists can read the clinic’s patients and notes. Front desk staff work with the schedule, visits and payments, and can open and print completed notes. We share data only with the services below, or when the law requires it.</p>
   <table>
       <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">What it handles</th></tr></thead>
       <tbody>{services.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td><span class="handles">Handles: </span>{c}</td></tr>)}</tbody>
@@ -68,7 +68,7 @@ const services = [
   <p>The <a href="/fm/">FM chart</a> on this website works without an account. What you enter is saved only in your browser, on your device. It is never sent to us, so we can’t see it, restore it or delete it for you. It isn’t separately encrypted, and neither are the backup files you download, so use a screen lock and keep backups somewhere safe. You are responsible for the patient details you enter. To remove them, delete the patient in the chart.</p>
 
   <h2>How we protect it</h2>
-  <p>Data travels over encrypted connections. The server checks every person’s clinic and role before showing a record. No system is perfectly safe. If a breach affects your clinic’s data, we will tell you without delay, with what happened and what to do, and report it to the authorities as the law requires.</p>
+  <p>Data travels over encrypted connections. The rules on who can see what are enforced in the database itself (row-level security), not only on screen. It checks each person’s clinic and role on every request, and refuses anyone from outside the clinic. No system is perfectly safe. If a breach affects your clinic’s data, we will tell you without delay, with what happened and what to do, and report it to the authorities as the law requires.</p>
 
   <h2>How long we keep it</h2>
   <p>We keep a clinic’s records for as long as the clinic uses TheraNet, including on the free plan. An admin can delete all patient data, or the whole clinic, in Settings. This removes it from our live database straight away and can’t be undone. Your own login and uploaded images, such as a logo, may remain: write to us and we’ll delete them. Any backup copies held by our database service go on its normal schedule.</p>
