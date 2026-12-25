@@ -2,7 +2,8 @@
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
 import chart from '../assets/chart-close.webp';
-import report from '../assets/report-top.webp';
+import day from '../assets/day.webp';
+import due from '../assets/due.webp';
 import tap from '../assets/tap-phone.webp';
 import { FEATURES, LIMITS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
 import { signUpLink } from '../site';
@@ -12,11 +13,12 @@ const groups: { title: string; rows: Row[] }[] = [
   ...FEATURES.map((rows, i) => ({ title: i ? `Added with ${PLANS[i].name}` : 'In every plan', rows })),
   { title: 'Coming soon', rows: SOON },
 ];
-/** One patient, from the assessment to the report. */
+/** One patient's visit, from booking to payment. */
 const steps = [
-  { src: tap, title: 'Tap in what you find', text: 'Range, strength, special tests and pain, for both sides.', alt: 'Shoulder flexion and abduction entered by tapping' },
-  { src: chart, title: 'The chart and note fill in', text: 'Your findings shade the body chart and write the clinical note.', alt: 'Body chart with the right shoulder shaded', note: 'Flexion R\u00a0145°, L\u00a0170° (25°\u00a0difference)' },
-  { src: report, title: 'Print or share the report', text: 'Ready for the patient, surgeon or insurer. From Solo.', alt: 'Report with key findings and a small body chart' },
+  { src: day, title: 'Book the visit', text: 'See your whole day. From Solo, patients can book online too.', alt: 'Day schedule with Meera Nair at 9:30 AM' },
+  { src: chart, title: 'Assess by tapping', text: 'The body chart and the note fill in as you go.', alt: 'Body chart with the right shoulder shaded', note: 'Flexion R\u00a0145°, L\u00a0170° (25°\u00a0difference)' },
+  { src: tap, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
+  { src: due, title: 'Collect what’s due', text: 'Sessions used and money owed stay up to date.', alt: 'Package visit with a button to collect ₹4,000' },
 ];
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(100 - (p.yearly / p.monthly) * 100)));
 ---
@@ -78,6 +80,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
   <section class="band raised">
     <div class="wrap">
       <h2>How it works</h2>
+      <p class="sub">One patient’s visit, from booking to payment.</p>
       <ol class="steps">{steps.map((s) => <li><div class="pic"><Shot src={s.src} alt={s.alt} />{s.note && <p class="written-note"><b>Objective</b>{s.note}</p>}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
       <p class="start"><a class="btn" href={signUpLink('lite')}>Start free</a><span>Sign up and begin on Starter. If you chose a paid plan, we’ll send our UPI details and switch it on.</span></p>
     </div>
