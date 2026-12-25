@@ -421,11 +421,14 @@ details[open] > summary::after { content: '–'; }
   .beside img, .beside figure:last-child img { aspect-ratio: 1.24; object-fit: contain; background: #fff; }
 
   /* The bar above already has Start free, so the hero is only the headline and the picture. */
-  .hero { padding-block: 26px 40px; text-align: center; }
-  .hero :is(.sub, .act, .free) { display: none; }
-  .hero .for { margin-bottom: 10px; }
-  .hero-grid { gap: 24px; }
-  .devices { width: min(100%, 440px); margin-inline: auto; }
+  .hero { padding-block: 22px 36px; text-align: center; }
+  .hero :is(.act, .free) { display: none; }
+  .hero .for { margin-bottom: 10px; font-size: min(16px, 4.05vw); }
+  .hero h1 { font-size: min(38px, 10.1vw); }
+  .hero .sub { margin: 12px auto 0; font-size: min(17px, 4.3vw); }
+  .bar .btn { white-space: nowrap; }
+  .hero-grid { gap: 22px; }
+  .devices { width: min(100%, 440px, 47svh); margin-inline: auto; }
 
   /* Why TheraNet: each problem with its answer straight under it. */
   .gaps, .gaps tbody, .gaps tr, .gaps td { display: block; width: auto; }
