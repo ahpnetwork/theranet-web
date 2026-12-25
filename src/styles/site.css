@@ -395,7 +395,7 @@ details[open] > summary::after { content: '–'; }
   .gain > div { background: var(--deep); border-radius: 16px; padding: 20px; }
   .devices { margin-inline: -2%; }
 }
-.from { display: none; }
+.from, .full-note, .fold > summary { display: none; }
 
 /* Phones. Most visitors arrive here, so pages are kept short and pictures large enough to read. */
 @media (max-width: 700px) {
@@ -415,14 +415,19 @@ details[open] > summary::after { content: '–'; }
   .beside.swipe { margin-top: 20px; }
   .beside img, .beside figure:last-child img { aspect-ratio: 1.24; object-fit: contain; background: #fff; }
 
-  .hero { padding-bottom: 0; }
-  .hero-grid { gap: 28px; }
-  .devices { width: min(330px, 88%); height: 430px; margin-inline: auto; overflow: hidden; }
+  /* The bar above already has Start free, so the hero is only the headline and the picture. */
+  .hero { padding-block: 26px 40px; text-align: center; }
+  .hero :is(.sub, .act, .free) { display: none; }
+  .hero .for { margin-bottom: 10px; }
+  .hero-grid { gap: 24px; }
+  .devices { width: min(100%, 440px); margin-inline: auto; }
 
   /* Why TheraNet: each problem with its answer straight under it. */
-  .gaps, .gaps tbody, .gaps tr, .gaps td, .gaps th { display: block; width: auto; }
-  .gaps th { padding: 0 0 10px; font-size: 18px; }
-  .gaps th:last-child { display: none; }
+  .gaps, .gaps tbody, .gaps tr, .gaps td { display: block; width: auto; }
+  .gaps thead { display: none; }
+  .fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-block: 1px solid #2c5458; font: 600 18px var(--head); }
+  .fold[open] > summary { border-bottom: 0; }
+  .full-note { display: block; margin-top: 18px; }
   .gaps tr:is(tbody *) { border-top: 1px solid #2c5458; padding: 11px 0; }
   .gaps td:is(:first-child, :last-child), .gaps tr:last-child td:last-child { border: 0; border-radius: 0; background: none; padding: 0; line-height: 1.45; }
   .gaps td:first-child { font-size: 15px; }

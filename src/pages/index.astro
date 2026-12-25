@@ -104,10 +104,23 @@ const progress = [
         <blockquote>“I tried other software, and it didn’t fit the way I work. The assessments and workflows weren’t made for physiotherapy, so I built TheraNet around a physiotherapist’s day.”</blockquote>
         <p class="by">Beyond Mechanics Physiotherapy, Kondapur</p>
       </div>
+      {/* Folded on phones, always open on larger screens. Without the script it is simply open. */}
+      <details class="fold" open>
+      <summary>Where other tools may fall short</summary>
       <table class="gaps">
         <thead><tr><th scope="col">Where other tools may fall short</th><th scope="col">With TheraNet</th></tr></thead>
         <tbody>{gaps.map(([pain, answer]) => <tr><td>{pain}</td><td>{answer}</td></tr>)}</tbody>
       </table>
+      </details>
+      <script is:inline>
+        (() => {
+          const fold = document.querySelector('.fold');
+          const phone = matchMedia('(max-width: 700px)');
+          const set = () => (fold.open = !phone.matches);
+          set();
+          phone.addEventListener('change', set);
+        })();
+      </script>
     </div>
   </section>
 
@@ -177,6 +190,7 @@ const progress = [
     <div class="wrap">
       <div class="say"><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
       <Shot class="report" src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" />
+      <p class="more full-note"><a href={reportPhone.src} target="_blank" rel="noopener">Open the note full size</a></p>
     </div>
   </section>
 

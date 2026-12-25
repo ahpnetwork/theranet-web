@@ -5,14 +5,14 @@
  */
 import { Image, getImage } from 'astro:assets';
 import devices from '../assets/hero-devices.webp';
-import phone from '../assets/hero-phone.webp';
-const phoneUrl = (await getImage({ src: phone, format: 'webp', width: 720 })).src;
+import tablet from '../assets/hero-tablet.webp';
+const tabletUrl = (await getImage({ src: tablet, format: 'webp', width: 1080 })).src;
 ---
 
 <div class="devices">
   <picture>
-    {/* On a phone the laptop would be too small to read, so only the phone shows. */}
-    <source media="(max-width: 600px)" srcset={phoneUrl} width={phone.width} height={phone.height} />
+    {/* On a phone the laptop would be too small to read, so a tablet takes its place. */}
+    <source media="(max-width: 600px)" srcset={tabletUrl} width={tablet.width} height={tablet.height} />
   <Image src={devices} widths={[420, 760, 1200, 2000]} sizes="(max-width: 820px) 96vw, 690px" loading="eager" fetchpriority="high"
     alt="TheraNet on a laptop, showing ₹2,35,200 revenue and 320 visits in November with charts for the year, and on a phone, showing the Workspace: a patient who has arrived, the next appointments for other therapists, and today’s visits" />
   </picture>
