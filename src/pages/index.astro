@@ -48,6 +48,13 @@ const tiles = [
   { src: tilePacks, phone: tilePacksPhone, alt: 'Packages started: 12' },
   { src: tileAvg, phone: tileAvgPhone, alt: 'Average charge per session: ₹735' },
 ];
+/** Checked in the app's migrations and Supabase's security pages. Encryption at rest covers the server, not offline copies on a device. */
+const protection = [
+  ['Row-level security (RLS)', 'The database checks every request and returns only your own clinic’s records.'],
+  ['Encryption', 'AES-256 for records stored in our database, and TLS whenever they travel.'],
+  ['Role-based access', 'Each login can do only what its role allows, enforced by the database.'],
+  ['Change history', 'Edits to patients, visits and notes are logged, with who made them and when.'],
+];
 /** Matches the app's database rules for each role. Check them before changing a word here. */
 const access = [
   ['Clinic admin', 'Everything, including settings and who gets a login.'],
@@ -184,17 +191,20 @@ const progress = [
       <div class="say"><h2>Attendance and leave, tied to your bookings</h2><p>Approve a therapist’s leave, and online booking stops offering those times. On Practice Pro.</p></div>
       <div class="duo">
         <div><h3>Who’s at work today</h3><p>Arrivals, late starts and absences at a glance.</p><Shot src={attendance} phone={attendancePhone} alt="Today’s attendance: four people in, one of them late, and one on sick leave" /></div>
-        <div><h3>Who’s on leave this month</h3><p>Your team asks, you approve, and balances update.</p><Shot src={leave} phone={leavePhone} alt="Team leave for December, with a request waiting for approval" /></div>
+        <div><h3>Leave, requested and approved</h3><p>Your team asks, you approve, and balances update.</p><Shot src={leave} phone={leavePhone} alt="Leave for December: approved days, requests to approve and days left" /></div>
       </div>
     </div>
   </section>
 
   <section class="band deep" id="security">
     <div class="wrap">
-      <div class="say"><h2>Your patients’ records, protected</h2><p>Every record is locked to your clinic inside the database itself, with row-level security. A request from anyone outside your clinic is refused.</p></div>
-      <h3 class="who-title">Who can access what</h3>
-      <dl class="access">{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl>
-      <p class="assure"><span>Database in Mumbai, India</span><span>Encrypted connections</span><span>Your data to download, any time</span></p>
+      <div class="say"><h2>Your patients’ records, protected</h2><p>Protection is built into the database itself, not only the screens.</p></div>
+      <div class="guard">
+        {[['How it is protected', protection], ['Who can access what', access]].map(([title, rows]) => (
+          <div><h3>{title}</h3><dl>{(rows as string[][]).map(([name, what]) => <div><dt>{name}</dt><dd>{what}</dd></div>)}</dl></div>
+        ))}
+      </div>
+      <p class="assure"><span>Database in Mumbai, India</span><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your data to download, any time</span></p>
       <p class="more"><a href="/privacy/">Read how we protect your data</a></p>
     </div>
   </section>
