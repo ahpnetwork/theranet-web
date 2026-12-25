@@ -15,4 +15,4 @@ The marketing site for TheraNet, built with [Astro](https://astro.build) as plai
 - **App screens** in `src/assets/` are real captures of the app with an invented clinic and patients. Keep their real colours. Files ending in `-phone` are versions for small screens.
 - **The body chart** is a blank chart plus one transparent layer per colour, which fade in one by one.
 
-Before launch: fill in `CONTACT` and set `launched: true` in `src/site.ts` (until then search engines are told to stay away), and point `signUp` at a direct sign-up link once the app has one.
+Before launch: fill in `CONTACT` and `LEGAL`, have a lawyer check the privacy and terms pages, and set `launched: true` in `src/site.ts` (until then search engines are told to stay away), and point `signUp` at a direct sign-up link once the app has one.

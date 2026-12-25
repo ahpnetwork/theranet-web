@@ -1,0 +1,5 @@
+---
+/** A detail from src/site.ts, or a visible gap while it is missing. */
+const { value, need } = Astro.props as { value: string | null; need: string };
+---
+{value ?? <mark>To be added: {need}</mark>}

@@ -1,0 +1,76 @@
+---
+import Fill from '../components/Fill.astro';
+import Legal from '../layouts/Legal.astro';
+import { CONTACT, LEGAL } from '../site';
+
+const short = [
+  'Your clinic’s data is yours. You can take it with you.',
+  'Starter is free for good. Paid plans are paid monthly or yearly.',
+  'TheraNet helps you record and organise. Clinical decisions stay with you.',
+  'You’re responsible for having your patients’ permission and keeping logins private.',
+];
+---
+
+<Legal title="Terms" description="The agreement for using TheraNet: accounts, plans, your data and what each of us is responsible for." short={short}>
+  <h2>This agreement</h2>
+  <p>These terms are between you and <Fill value={LEGAL.owner} need="name of the person or company" />, who runs TheraNet. By creating an account you agree to them. If you sign up for a clinic, you confirm that you may do so on its behalf.</p>
+
+  <h2>Who can use it</h2>
+  <p>TheraNet is for physiotherapists, physiotherapy students and clinics. You must be 18 or over. If you treat patients, you must hold whatever registration or supervision the law asks of you.</p>
+
+  <h2>Your account</h2>
+  <ul>
+    <li>Give each person their own login. Don’t share passwords.</li>
+    <li>Remove people when they leave.</li>
+    <li>Tell us quickly if you think someone else has got in.</li>
+  </ul>
+
+  <h2>Your patients’ records</h2>
+  <p>The records you enter belong to your clinic. You decide what to collect and why, and we store it for you as described in our <a href="/privacy/">privacy page</a>. You are responsible for:</p>
+  <ul>
+    <li>telling patients how you use their details and getting any permission you need</li>
+    <li>keeping records accurate, and for as long as the law requires</li>
+    <li>answering patients who ask to see, correct or delete their record</li>
+    <li>checking that patients are happy to be messaged</li>
+  </ul>
+  <p>We use your records only to provide TheraNet to you, keep them confidential, and tell you without delay if a breach affects them.</p>
+
+  <h2>Clinical decisions</h2>
+  <p>TheraNet is a record-keeping tool. Its suggested wording, scores, comparisons, warnings and charts are aids based on what you enter. They don’t diagnose or replace your judgement. Check every note and report before you rely on it or share it. TheraNet is not for emergencies.</p>
+
+  <h2>Plans and payment</h2>
+  <ul>
+    <li>Limits and prices are on the <a href="/pricing/">pricing page</a>. <Fill value={LEGAL.gst} need="whether prices include GST" /></li>
+    <li>Paid plans start once we have agreed payment and switched them on.</li>
+    <li>The yearly launch price is for clinics that join by 30 June 2027. You keep it while you renew on time.</li>
+    <li>Every clinic after your first is half price.</li>
+    <li>If a payment is late, new visits, bills and patients may be paused until it is paid. You can still see your existing records.</li>
+    <li>We’ll give you at least 30 days’ notice before a price change affects you.</li>
+  </ul>
+  <h3>Refunds</h3>
+  <p><Fill value={LEGAL.refunds} need="refund rule" /></p>
+
+  <h2>Changing plan or leaving</h2>
+  <p>You can move to a smaller plan or stop at any time. Moving to a smaller plan deletes nothing, but you can’t add more people than it allows. Download a backup before you leave. Therapist pay is not part of the backup, so save payslips separately. You can then delete your clinic in Settings.</p>
+
+  <h2>Fair use</h2>
+  <p>Please don’t try to reach another clinic’s data, copy or resell the app, overload it, or use it for anything illegal. We may pause an account that puts others at risk. Unless it’s urgent, we’ll contact you first and give you the chance to download your data.</p>
+
+  <h2>Features being tested</h2>
+  <p>Anything marked “Coming soon” or offered as a test may change or be withdrawn. Please choose a plan for what it does today.</p>
+
+  <h2>Keeping it running</h2>
+  <p>We work to keep TheraNet available and your data safe, but can’t promise it will never stop or have a fault. Records made offline exist only on that device until it syncs, so go online regularly. We recommend downloading a backup from time to time.</p>
+
+  <h2>Responsibility</h2>
+  <p>As far as the law allows, our total responsibility to you for any claim is limited to what you paid us in the 12 months before it. We aren’t responsible for lost income or for clinical decisions. Nothing here limits responsibility that the law doesn’t allow us to limit.</p>
+
+  <h2>Ownership</h2>
+  <p>Your data is yours. The TheraNet app, name and design are ours. If you send us an idea, we may use it without payment.</p>
+
+  <h2>Changes to these terms</h2>
+  <p>We’ll tell clinic admins at least 30 days before an important change applies. If you don’t agree, you can stop using TheraNet and take your data with you.</p>
+
+  <h2>Law and contact</h2>
+  <p>Indian law applies, and the courts in <Fill value={LEGAL.courts} need="city" /> hear any dispute. Please talk to us first at <Fill value={CONTACT.email} need="email" />.</p>
+</Legal>

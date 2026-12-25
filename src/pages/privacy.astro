@@ -1,0 +1,88 @@
+---
+import Fill from '../components/Fill.astro';
+import Legal from '../layouts/Legal.astro';
+import { CONTACT, LEGAL } from '../site';
+
+const short = [
+  'Patient records belong to the clinic. We store them so the clinic can use TheraNet.',
+  'We don’t sell data, show ads or use tracking cookies.',
+  'Only people a clinic adds can open its records. Front desk staff can’t read clinical notes.',
+  'A clinic can download its data, or delete it, at any time.',
+];
+const services = [
+  ['Supabase', 'Database, sign-in and file storage', 'Everything a clinic saves'],
+  ['Vercel', 'Delivers the app to your device', 'Technical details such as your internet address'],
+  ['Brevo', 'Sends emails', 'Staff email addresses. Appointment emails to therapists include patient names'],
+  ['Google', 'Google sign-in, if you choose it, and fonts in the app', 'Your name and email for sign-in, and your internet address'],
+  ['Apple, Google, Mozilla or Microsoft', 'Notifications, if you turn them on', 'The notification, which can include a patient’s name unless you hide names'],
+  ['Meta (WhatsApp)', 'Automatic messages, only if a clinic connects its own WhatsApp Business account', 'The patient’s phone number and the message'],
+  ['Cloudflare', 'Pictures for home exercise programs', 'Exercise pictures a clinic uploads'],
+];
+---
+
+<Legal title="Privacy" description="What TheraNet stores, who can see it, which services we use and how to have data deleted." short={short}>
+  <h2>Who we are</h2>
+  <p>TheraNet is run by <Fill value={LEGAL.owner} need="name of the person or company" />, <Fill value={LEGAL.address} need="address" />. This page covers this website and the TheraNet app.</p>
+
+  <h2>If you are a patient</h2>
+  <p>Your clinic decides what to record about you and why. We hold it on the clinic’s behalf and follow its instructions. To see, correct or delete your record, please ask your clinic first. If it can’t help, write to us and we’ll pass on your request.</p>
+
+  <h2>What we store</h2>
+  <h3>For clinics and their staff</h3>
+  <ul>
+    <li>Name, email, phone, role and professional registration number</li>
+    <li>Clinic name, address, logo, signature and UPI details</li>
+    <li>Working hours, attendance, leave and pay, if the clinic uses them</li>
+  </ul>
+  <h3>For patients, entered by the clinic</h3>
+  <ul>
+    <li>Name, age or date of birth, sex, phone, email and address</li>
+    <li>Health details: history, assessments, the body chart, test results, treatment notes and outcome scores</li>
+    <li>Appointments, visits, bills and payments</li>
+    <li>Feedback, and what a patient types into a clinic’s booking page</li>
+  </ul>
+  <p>We don’t collect card numbers. UPI payments go straight to the clinic.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To run the app: saving, syncing, printing and sending what the clinic asks for</li>
+    <li>To help when someone contacts us</li>
+    <li>To find and fix faults. Error reports have phone numbers, emails and record details removed as far as possible</li>
+    <li>To meet a legal duty</li>
+  </ul>
+  <p>We don’t use patient records for advertising or to train AI. We open a clinic’s records only when the clinic asks for help, when we must fix a fault or keep the service safe, or when the law requires it.</p>
+
+  <h2>Who can see it</h2>
+  <p>Each clinic’s records are kept apart from every other clinic’s. The clinic’s admin chooses who gets a login and what role they have. We share data only with the services below, or when the law requires it.</p>
+  <table>
+      <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">What it handles</th></tr></thead>
+      <tbody>{services.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td><span class="handles">Handles: </span>{c}</td></tr>)}</tbody>
+    </table>
+  <p>When staff share something from their own WhatsApp, it goes through their WhatsApp account, not through us.</p>
+  <p>Our main database is in <Fill value={LEGAL.dataLocation} need="country" />. Some of these services may handle data in other countries.</p>
+
+  <h2>Records on your device</h2>
+  <p>TheraNet works offline by keeping a copy of the records on each signed-in phone, tablet or computer. That copy is not separately encrypted, so please use a screen lock and don’t stay signed in on a shared device. Signing out removes it.</p>
+
+  <h2>How we protect it</h2>
+  <p>Data travels over encrypted connections. The server checks every person’s clinic and role before showing a record. No system is perfectly safe. If a breach affects your clinic’s data, we will tell you without delay, with what happened and what to do, and report it to the authorities as the law requires.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep a clinic’s records for as long as the clinic uses TheraNet, including on the free plan. An admin can delete all patient data, or the whole clinic, in Settings. This removes it from our live database straight away and can’t be undone. Your own login and uploaded images, such as a logo, may remain: write to us and we’ll delete them. Any backup copies held by our database service go on its normal schedule.</p>
+  <p>Clinics may have to keep patient records for a number of years by law. Download a backup before you delete.</p>
+
+  <h2>Children</h2>
+  <p>TheraNet accounts are for adults. A clinic that treats a child is responsible for any permission it needs from a parent or guardian.</p>
+
+  <h2>This website</h2>
+  <p>This site has no tracking cookies or analytics. The company that hosts it may keep short technical logs. If you message us, we keep the conversation so we can help you.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us for a copy of your data, to correct or delete it, or to withdraw a permission you gave. For patient records, we act through the clinic.</p>
+
+  <h2>Questions and complaints</h2>
+  <p>Write to <Fill value={LEGAL.grievance} need="name of the person who handles complaints" /> at <Fill value={CONTACT.email} need="email" />. We’ll reply within 30 days. If you’re not satisfied, you may be able to complain to the Data Protection Board of India.</p>
+
+  <h2>Changes</h2>
+  <p>If we make an important change, we’ll tell clinic admins by email or in the app before it applies.</p>
+</Legal>

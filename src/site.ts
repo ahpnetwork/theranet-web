@@ -20,7 +20,27 @@ export const CONTACT: { whatsapp: string | null; email: string | null; reply: st
   /** Such as "Within one working day". */
   reply: null,
 };
-if (SITE.launched && Object.values(CONTACT).includes(null)) throw new Error('Fill in CONTACT in src/site.ts before launch.');
+
+/** For the privacy and terms pages. Also needed before launch, after a lawyer has checked both pages. */
+export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 'gst' | 'refunds' | 'courts', string | null> = {
+  /** The person or company that runs TheraNet. */
+  owner: null,
+  address: null,
+  /** Name of the person who handles privacy complaints. */
+  grievance: null,
+  /** Country of the Supabase project, such as "India". */
+  dataLocation: null,
+  /** A full sentence, such as "Prices include GST." */
+  gst: null,
+  /** A full sentence or two on refunds. */
+  refunds: null,
+  /** City whose courts hear disputes. */
+  courts: null,
+};
+export const LEGAL_UPDATED = '25 December 2026';
+
+if (SITE.launched && [...Object.values(CONTACT), ...Object.values(LEGAL)].includes(null))
+  throw new Error('Fill in CONTACT and LEGAL in src/site.ts before launch.');
 
 export const NAV = [
   { href: '/#features', label: 'Features' },
