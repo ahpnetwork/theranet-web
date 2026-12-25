@@ -16,7 +16,8 @@ export const signUpLink = (plan: string, billing?: 'yearly' | 'monthly') =>
   `${APP}/?signup=1&plan=${plan}${billing ? `&billing=${billing}` : ''}`;
 export const LINKS = { signUp: signUpLink('lite'), signIn: `${APP}/` };
 
-export const CONTACT = { email: 'support@theranet.in' };
+/** `privacy` is for data requests and complaints, on the privacy page. Both forward to the owner's inbox. */
+export const CONTACT = { email: 'support@theranet.in', privacy: 'privacy@theranet.in' };
 
 /**
  * For the privacy and terms pages. The site will not build with `launched: true` while one is missing, and a lawyer

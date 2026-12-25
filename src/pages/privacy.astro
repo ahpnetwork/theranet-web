@@ -25,7 +25,7 @@ const services = [
   <p>TheraNet is run by <Fill value={LEGAL.owner} need="name of the person or company" />, <Fill value={LEGAL.address} need="address" />. This page covers this website and the TheraNet app.</p>
 
   <h2>If you are a patient</h2>
-  <p>Your clinic decides what to record about you and why. We hold it on the clinic’s behalf and follow its instructions. To see, correct or delete your record, please ask your clinic first. If it can’t help, write to us and we’ll pass on your request.</p>
+  <p>Your clinic decides what to record about you and why. We hold it on the clinic’s behalf and follow its instructions. To see, correct or delete your record, please ask your clinic first. If it can’t help, write to <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a> and we’ll pass on your request.</p>
 
   <h2>What we store</h2>
   <h3>For clinics and their staff</h3>
@@ -77,7 +77,7 @@ const services = [
     <li><strong>One patient without clinical notes.</strong> Deleting the patient also removes their copies in the change history. Their invoices are kept as the clinic’s financial record.</li>
     <li><strong>One patient with clinical notes.</strong> They can be hidden, but not deleted on their own. Their data is removed when the clinic deletes all patient data or the whole clinic.</li>
   </ul>
-  <p>Your own login and uploaded images may remain after a deletion. Write to us if you want them removed. Backup copies held by our database service are not erased at once; they go on its normal schedule.</p>
+  <p>Your own login and uploaded images may remain after a deletion. Write to <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a> if you want them removed. Backup copies held by our database service are not erased at once; they go on its normal schedule.</p>
   <p>Clinics may have to keep patient records for a number of years by law. Download a backup before you delete.</p>
 
   <h2>Children</h2>
@@ -87,10 +87,10 @@ const services = [
   <p>Apart from what you save in the FM chart, this site stores nothing on your device. It has no tracking cookies or analytics. The company that hosts it may keep short technical logs. If you message us, we keep the conversation so we can help you.</p>
 
   <h2>Your choices</h2>
-  <p>You can ask us for a copy of your data, to correct or delete it, or to withdraw a permission you gave. For patient records, we act through the clinic.</p>
+  <p>You can ask us for a copy of your data, to correct or delete it, or to withdraw a permission you gave: write to <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a>. For patient records, we act through the clinic.</p>
 
   <h2>Questions and complaints</h2>
-  <p>Write to <Fill value={LEGAL.grievance} need="name of the person who handles complaints" /> at <Fill value={CONTACT.email} need="email" />. We’ll reply within 30 days. If you’re not satisfied, you may be able to complain to the Data Protection Board of India.</p>
+  <p>Write to <Fill value={LEGAL.grievance} need="name of the person who handles complaints" /> at <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a>. We’ll reply within 30 days. If you’re not satisfied, you may be able to complain to the Data Protection Board of India.</p>
 
   <h2>Changes</h2>
   <p>If we make an important change, we’ll tell clinic admins by email or in the app before it applies.</p>

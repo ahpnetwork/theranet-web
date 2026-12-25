@@ -75,5 +75,5 @@ const short = [
   <p>We’ll tell clinic admins at least 30 days before an important change applies. If you don’t agree, you can stop using TheraNet and take your data with you.</p>
 
   <h2>Law and contact</h2>
-  <p>Indian law applies, and the courts in <Fill value={LEGAL.courts} need="city" /> hear any dispute. Please talk to us first at <Fill value={CONTACT.email} need="email" />.</p>
+  <p>Indian law applies, and the courts in <Fill value={LEGAL.courts} need="city" /> hear any dispute. Please talk to us first at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
 </Legal>
