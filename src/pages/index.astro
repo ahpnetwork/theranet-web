@@ -67,6 +67,14 @@ const readings: [string, string[]][] = [
   ['Kept in TheraNet', ['Beside range, tests and pain', 'Symmetry worked out for you', 'Every visit in one record']],
 ];
 /** Bars are a share of the other side, except SPADI, which is out of 100. */
+/** The answer in each row must stay true of the app. */
+const gaps = [
+  ['Forms made for doctors, not for examining movement', 'Body chart, range, strength and special tests'],
+  ['Writing the same story at every visit', 'History and complaint carry forward to the follow-up'],
+  ['Typing long notes after each patient', 'Your taps become clinical sentences and tables'],
+  ['Packages counted by hand', 'Sessions used and money due follow each visit'],
+  ['Losing work on a weak connection', 'Visits save on your device and sync later'],
+];
 const progress = [
   { name: 'Shoulder flexion', from: '95°', to: '145°', was: 55.9, now: 85.3, note: 'Today, of 170° on the other side' },
   { name: 'External rotator strength', from: '4.1', to: '7.3 kg', was: 44.6, now: 79.3, note: 'Today, of 9.2 kg on the other side' },
@@ -78,12 +86,32 @@ const progress = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="for">For physiotherapists</p>
-        <h1><span class="keep">Your patient’s</span> <span class="keep">clinical picture</span> <span class="keep">in one chart</span></h1>
-        <p class="sub">Symptoms, history and findings fill in on the body chart as you assess.</p>
+        <p class="for">Assessment and clinic software</p>
+        <h1>Built around how physiotherapists actually work</h1>
+        <p class="sub">Assessment, notes, bookings, billing and your team, for physiotherapists and clinics.</p>
         <p class="act"><a class="btn" href={LINKS.signUp}>Start free</a><a href="/pricing/">See pricing</a></p>
+        <p class="free">Free for good, up to 50 visits a month.</p>
       </div>
-      <BodyMap />
+      <figure class="chart">
+        <BodyMap />
+        <figcaption>Your patient’s clinical picture in one chart</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap say why">
+      <h2>Built by a practising physiotherapist</h2>
+      <blockquote>“I tried other software, and it didn’t fit the way I work. The assessments and workflows weren’t made for physiotherapy, so I built TheraNet around a physiotherapist’s day.”</blockquote>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="say"><h2>Where other tools may fall short</h2></div>
+      <ul class="gaps">
+        {gaps.map(([pain, answer]) => <li><p>{pain}</p><p><b>{answer}</b></p></li>)}
+      </ul>
     </div>
   </section>
 
