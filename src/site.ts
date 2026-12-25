@@ -9,8 +9,9 @@ export const SITE = {
 };
 
 const APP = 'https://thera-net-three.vercel.app';
-/** Opens the app's sign-up page. The app remembers the plan and asks us to switch it on. */
-export const signUpLink = (plan: string) => `${APP}/?signup=1&plan=${plan}`;
+/** Opens the app's sign-up page. The app remembers the plan, and how they want to pay, and asks us to switch it on. */
+export const signUpLink = (plan: string, billing?: 'yearly' | 'monthly') =>
+  `${APP}/?signup=1&plan=${plan}${billing ? `&billing=${billing}` : ''}`;
 export const LINKS = { signUp: signUpLink('lite'), signIn: `${APP}/` };
 
 export const CONTACT = { email: 'theranetconnect@gmail.com' };

@@ -39,7 +39,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
             <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
             <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
             <p class="who">{p.who}<br /><b>{p.limits}</b></p>
-            <a class="btn small" href={signUpLink(p.code)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
+            <a class="btn small" href={signUpLink(p.code, i ? 'yearly' : undefined)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
           </article>
         ))}
       </div>
@@ -53,7 +53,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
                 <h2>{p.name}</h2><p class="who">{p.who}</p>
                 <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
                 <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
-                <a class="btn small" href={signUpLink(p.code)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
+                <a class="btn small" href={signUpLink(p.code, i ? 'yearly' : undefined)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
               </th>
             ))}
           </tr>
@@ -90,3 +90,15 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
     </div>
   </section>
 </Page>
+
+<script>
+  // The plan buttons carry the Yearly / Monthly choice to the app.
+  const month = document.querySelector<HTMLInputElement>('#p-month')!;
+  const send = () => {
+    const billing = month.checked ? 'monthly' : 'yearly';
+    document.querySelectorAll<HTMLAnchorElement>('a[href*="billing="]').forEach((a) => (a.href = a.href.replace(/billing=\w+/, `billing=${billing}`)));
+  };
+  document.querySelector('.period')!.addEventListener('change', send);
+  // The browser may bring back an earlier choice after this runs.
+  addEventListener('pageshow', send);
+</script>
