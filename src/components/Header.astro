@@ -2,18 +2,19 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/icon.png';
 import { LINKS, NAV, SITE } from '../site';
+const here = (href: string) => (Astro.url.pathname.replace(/\/?$/, '/') === href ? 'page' : undefined);
 ---
 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/"><Image src={icon} alt="" width={34} height={34} loading="eager" />{SITE.name}</a>
-    <nav class="links" aria-label="Main">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <nav class="links" aria-label="Main">{NAV.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}</nav>
     <a class="sign-in" href={LINKS.signIn}>Sign in</a>
     <a class="btn small" href={LINKS.signUp}>Start free</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
   </div>
   <nav class="menu" id="menu" aria-label="Menu" hidden>
-    {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+    {NAV.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
     <a href={LINKS.signIn}>Sign in</a>
   </nav>
 </header>
@@ -36,7 +37,7 @@ import { LINKS, NAV, SITE } from '../site';
   matchMedia('(min-width: 821px)').addEventListener('change', () => setOpen(false));
 
   // Underline the section being read. A link's section runs until the next linked one starts.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.links a')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.links a[href*="#"]')];
   const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash));
   const mark = () => {
     const line = innerHeight * 0.4;

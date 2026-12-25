@@ -12,17 +12,20 @@ const APP = 'https://thera-net-three.vercel.app';
 /** The app has no direct sign-up link yet: both open its sign-in page. */
 export const LINKS = { signUp: APP, signIn: APP };
 
-export const NAV = [
-  { href: '#features', label: 'Features' },
-  { href: '#home-visits', label: 'Home visits' },
-  { href: '#clinics', label: 'For clinics' },
-  { href: '#plans', label: 'Pricing' },
-];
+/** Fill these in before launch: the site will not build with `launched: true` while one is missing. */
+export const CONTACT: { whatsapp: string | null; email: string | null; reply: string | null } = {
+  /** Digits only, with the country code, such as 919876543210. */
+  whatsapp: null,
+  email: null,
+  /** Such as "Within one working day". */
+  reply: null,
+};
+if (SITE.launched && Object.values(CONTACT).includes(null)) throw new Error('Fill in CONTACT in src/site.ts before launch.');
 
-/** Monthly price in rupees when billed yearly. null = free. */
-export const PLANS = [
-  { name: 'Starter', price: null, who: 'Students, and freelancers with a few patients' },
-  { name: 'Solo', price: 299, who: 'Freelancers, home care and one-person clinics' },
-  { name: 'Practice', price: 999, who: 'Clinics with 2 to 5 therapists' },
-  { name: 'Practice Pro', price: 1599, who: 'Clinics with a manager, or 6 to 10 therapists' },
+export const NAV = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#home-visits', label: 'Home visits' },
+  { href: '/#clinics', label: 'For clinics' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/contact/', label: 'Contact' },
 ];

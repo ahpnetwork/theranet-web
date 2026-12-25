@@ -1,0 +1,74 @@
+---
+import Page from '../layouts/Page.astro';
+import { CONTACT } from '../site';
+
+const topics = [
+  { label: 'Move to a paid plan', text: 'Hello TheraNet, I’d like to move to a paid plan.\n\nClinic name:\nPlan: Solo / Practice / Practice Pro\nPay: yearly / monthly' },
+  { label: 'Set up my clinic', text: 'Hello TheraNet, I’d like help setting up my clinic.\n\nClinic name:\nNumber of therapists:' },
+  { label: 'Bring in my old records', text: 'Hello TheraNet, I’d like to bring in my past visits from Excel.\n\nClinic name:\nRoughly how many visits:' },
+  { label: 'Get help with a problem', text: 'Hello TheraNet, something isn’t working.\n\nClinic name:\nWhat I was doing:\nPhone, tablet or computer:' },
+  { label: 'Ask something else', text: 'Hello TheraNet, I have a question.\n\n' },
+];
+const facts = [
+  ['WhatsApp', CONTACT.whatsapp && `+${CONTACT.whatsapp}`],
+  ['Email', CONTACT.email],
+  ['Reply time', CONTACT.reply],
+];
+---
+
+<Page title="Contact | TheraNet" description="Talk to us on WhatsApp or by email about plans, setting up your clinic or bringing in old records.">
+  <section class="contact" id="contact" data-whatsapp={CONTACT.whatsapp} data-email={CONTACT.email}>
+    <div class="wrap contact-grid">
+      <div>
+        <h1>Talk to us</h1>
+        <p class="sub">Pick what you need. We’ll write the message for you.</p>
+        <fieldset class="topics">
+          <legend>I want to</legend>
+          {topics.map((t, i) => <label><input type="radio" name="topic" value={t.text} checked={i === 0} /><span>{t.label}</span></label>)}
+        </fieldset>
+        <p class="act"><button class="btn" type="button" data-send="whatsapp">Send on WhatsApp</button><button class="btn ghost" type="button" data-send="email">Send by email</button></p>
+        <p class="status" role="status"></p>
+        <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v ?? 'To be added'}</dd></>)}</dl>
+      </div>
+      <div class="chat">
+        <p class="chat-top"><b>TheraNet</b>WhatsApp</p>
+        <div class="chat-body"><p class="bubble" aria-live="polite">{topics[0].text}</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="care"><div class="wrap"><p><b>Please don’t send patient details.</b> If a record looks wrong, tell us the patient ID only.</p></div></section>
+</Page>
+
+<script>
+  import { PLANS } from '../plans';
+
+  const root = document.querySelector<HTMLElement>('#contact')!;
+  const bubble = root.querySelector<HTMLElement>('.bubble')!;
+  const status = root.querySelector<HTMLElement>('.status')!;
+  // A plan chosen on the pricing page is already filled in.
+  const asked = new URLSearchParams(location.search).get('plan');
+  const plan = PLANS.find((p) => p.yearly && p.name === asked)?.name;
+
+  const message = () => {
+    const text = root.querySelector<HTMLInputElement>('input:checked')!.value;
+    return plan ? text.replace('Solo / Practice / Practice Pro', plan) : text;
+  };
+  const show = () => {
+    bubble.textContent = message().trim();
+    status.textContent = '';
+  };
+  root.addEventListener('change', show);
+  // The browser may bring back an earlier choice after this runs.
+  addEventListener('pageshow', show);
+  show();
+
+  root.addEventListener('click', (e) => {
+    const kind = (e.target as HTMLElement).closest<HTMLElement>('[data-send]')?.dataset.send;
+    if (!kind) return;
+    const { whatsapp, email } = root.dataset;
+    const text = encodeURIComponent(message());
+    if (kind === 'whatsapp' && whatsapp) window.open(`https://wa.me/${whatsapp}?text=${text}`, '_blank', 'noopener');
+    else if (kind === 'email' && email) location.href = `mailto:${email}?subject=${encodeURIComponent('TheraNet')}&body=${text}`;
+    else status.textContent = `Preview only: our ${kind === 'email' ? 'email address' : 'WhatsApp number'} isn’t added yet.`;
+  });
+</script>

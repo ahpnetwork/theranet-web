@@ -31,7 +31,8 @@ import tilePacks from '../assets/tile-packs.webp';
 import tilePacksPhone from '../assets/tile-packs-phone.webp';
 import tileRepeat from '../assets/tile-repeat.webp';
 import tileRepeatPhone from '../assets/tile-repeat-phone.webp';
-import { LINKS, PLANS } from '../site';
+import { PLANS, rupees } from '../plans';
+import { LINKS } from '../site';
 
 const tiles = [
   { src: tileNew, phone: tileNewPhone, alt: 'New patients: 44, up 7%' },
@@ -55,7 +56,7 @@ const progress = [
         <p class="for">For physiotherapists</p>
         <h1>See your whole patient at a glance</h1>
         <p class="sub">Every ache, injury, surgery and finding in one picture. It fills in as you assess.</p>
-        <p class="act"><a class="btn" href={LINKS.signUp}>Start free</a><a href="#plans">See pricing</a></p>
+        <p class="act"><a class="btn" href={LINKS.signUp}>Start free</a><a href="/pricing/">See pricing</a></p>
       </div>
       <BodyMap />
     </div>
@@ -160,9 +161,10 @@ const progress = [
       <div class="say"><h2>A plan for how you practise</h2><p>Prices when billed yearly.</p></div>
       <ul class="plans">
         {PLANS.map((p) => (
-          <li><h3>{p.name}</h3><p class="price">{p.price ? <>₹{p.price.toLocaleString('en-IN')} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></li>
+          <li><h3>{p.name}</h3><p class="price">{p.yearly ? <>{rupees(p.yearly)} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></li>
         ))}
       </ul>
+      <p class="more"><a href="/pricing/">Compare plans</a></p>
     </div>
   </section>
 
