@@ -41,7 +41,7 @@ index b7ef3b0..b6e3fe5 100644
        <h1>Turn on what your clinic needs</h1>
 diff --git a/src/pages/physiotherapy-assessment-form.astro b/src/pages/physiotherapy-assessment-form.astro
 new file mode 100644
-index 0000000..ac35165
+index 0000000..15f7cde
 --- /dev/null
 +++ b/src/pages/physiotherapy-assessment-form.astro
 @@ -0,0 +1,127 @@
@@ -160,10 +160,10 @@ index 0000000..ac35165
 +  @media (max-width: 600px) { .sheet { padding: 20px 16px; } .split-form, .split-form.even, .sheet .two { grid-template-columns: minmax(0, 1fr); } }
 +  @page { size: A4; margin: 11mm; }
 +  @media print {
-+    html, body { background: #fff; }
++    html, body { background: #fff; color-scheme: light; }
 +    /* Taller lines, so there is room to write by hand and both pages are full. */
-+    .sheet .lines p, .sheet .scale { min-height: 33px; }
-+    .sheet th, .sheet td { height: 27px; }
++    .sheet .lines p, .sheet .scale { min-height: 31px; }
++    .sheet th, .sheet td { height: 25px; }
 +    .sheet .ticks { line-height: 1.85; }
 +    .site-header, .form-top, .form-use, body > footer, .skip { display: none !important; }
 +    .sheets { display: block; width: auto; margin: 0; }
