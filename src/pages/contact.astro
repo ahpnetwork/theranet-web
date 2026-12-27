@@ -2,65 +2,47 @@
 import Page from '../layouts/Page.astro';
 import { CONTACT } from '../site';
 
+/** Each choice starts the email, so the reply doesn't have to ask for the basics. */
 const topics = [
   { label: 'Ask a question', text: 'Hello TheraNet, I have a question.\n\n' },
-  { label: 'Set up my clinic', text: 'Hello TheraNet, I’d like help setting up my clinic.\n\nClinic name:\nNumber of therapists:' },
-  { label: 'Bring in my old records', text: 'Hello TheraNet, I’d like to bring in my past visits from Excel.\n\nClinic name:\nRoughly how many visits:' },
-  { label: 'Get help with a problem', text: 'Hello TheraNet, something isn’t working.\n\nClinic name:\nWhat I was doing:\nPhone, tablet or computer:' },
-  { label: 'Move to a paid plan', text: 'Hello TheraNet, I’d like to move to a paid plan.\n\nClinic name:\nPlan: Solo / Practice / Practice Pro\nPay: yearly / monthly' },
+  { label: 'Set up my clinic', text: 'Hello TheraNet, I’d like help setting up my clinic.\n\nClinic name:\nNumber of therapists:\nPlan: Starter / Solo / Practice / Practice Pro\nPast visits to bring in from Excel: yes / no\n' },
+  { label: 'Get help', text: 'Hello TheraNet, something isn’t working.\n\nClinic name:\nWhat I was doing:\nPhone, tablet or computer:\n' },
 ];
+const mail = (t: (typeof topics)[number]) => `mailto:${CONTACT.email}?subject=${encodeURIComponent(`TheraNet: ${t.label}`)}&body=${encodeURIComponent(t.text)}`;
 ---
 
-<Page title="Contact | TheraNet" description="Email us about plans, setting up your clinic or bringing in old records.">
-  <section class="contact" id="contact" data-email={CONTACT.email}>
-    <div class="wrap contact-grid">
-      <div>
-        <h1>Talk to us</h1>
-        <p class="sub">Pick what you need. We’ll write the message for you.</p>
-        <fieldset class="topics">
-          <legend>I want to</legend>
-          {topics.map((t, i) => <label><input type="radio" name="topic" value={t.text} checked={i === 0} /><span>{t.label}</span></label>)}
-        </fieldset>
-        <p class="act"><a class="btn" data-send href={`mailto:${CONTACT.email}`}>Open in email</a><button class="btn ghost" type="button" data-copy>Copy message</button></p>
-        <p class="status" role="status"></p>
-        <p class="facts">Or write to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
-      </div>
-      <div class="mail">
-        <p class="mail-top"><b>New message</b></p>
-        <p class="mail-line"><span>To</span>{CONTACT.email}</p>
-        <p class="mail-line"><span>Subject</span><span class="subject">TheraNet: {topics[0].label}</span></p>
-        <p class="bubble" aria-live="polite">{topics[0].text}</p>
-      </div>
+<Page title="Contact | TheraNet" description="Email us with a question, for help setting up your clinic, or when something isn’t working.">
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h1>Talk to us</h1>
+      <p class="sub">Questions, setting up your clinic, or something not working. We usually reply within one working day.</p>
+      <p class="address"><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><button type="button" data-copy={CONTACT.email} aria-label="Copy email address">Copy</button></p>
+      <fieldset class="topics">
+        <legend>Or start with a ready-made message</legend>
+        {topics.map((t, i) => <label><input type="radio" name="topic" value={mail(t)} checked={i === 0} /><span>{t.label}</span></label>)}
+      </fieldset>
+      <p class="act"><a class="btn" data-send href={mail(topics[0])}>Open in email</a></p>
+      <p class="care"><b>Please don’t send patient details.</b> If a record looks wrong, tell us the patient ID only.</p>
     </div>
   </section>
-  <section class="care"><div class="wrap"><p><b>Please don’t send patient details.</b> If a record looks wrong, tell us the patient ID only.</p></div></section>
 </Page>
 
 <script>
   const root = document.querySelector<HTMLElement>('#contact')!;
-  const bubble = root.querySelector<HTMLElement>('.bubble')!;
-  const status = root.querySelector<HTMLElement>('.status')!;
-  const subject = root.querySelector<HTMLElement>('.subject')!;
   const send = root.querySelector<HTMLAnchorElement>('[data-send]')!;
-  const message = () => root.querySelector<HTMLInputElement>('input:checked')!.value;
-  const show = () => {
-    const label = root.querySelector('input:checked + span')!.textContent;
-    bubble.textContent = message().trim();
-    subject.textContent = `TheraNet: ${label}`;
-    send.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent(subject.textContent)}&body=${encodeURIComponent(message())}`;
-    status.textContent = '';
-  };
+  const show = () => (send.href = root.querySelector<HTMLInputElement>('input:checked')!.value);
   root.addEventListener('change', show);
   // The browser may bring back an earlier choice after this runs.
   addEventListener('pageshow', show);
-  show();
 
-  root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+  const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+  copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(message());
-      status.textContent = `Copied. Paste it into an email to ${root.dataset.email}.`;
+      await navigator.clipboard.writeText(copy.dataset.copy!);
+      copy.textContent = 'Copied';
     } catch {
-      status.textContent = 'Copying is blocked here. Select the message and copy it.';
+      copy.textContent = 'Can’t copy';
     }
+    setTimeout(() => (copy.textContent = 'Copy'), 2500);
   });
 </script>
