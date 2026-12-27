@@ -7,9 +7,9 @@ export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
  */
 export const PLANS = [
   { name: 'Starter', code: 'lite', yearly: 0, monthly: 0, limits: '1 therapist, 50 visits a month', who: 'Students, and freelancers with a few patients' },
-  { name: 'Solo', code: 'solo', yearly: 299, monthly: 399, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
-  { name: 'Practice', code: 'clinic', yearly: 999, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
-  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1599, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there. Control and profit in view, at any team size' },
+  { name: 'Solo', code: 'solo', yearly: 299, monthly: 429, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
+  { name: 'Practice', code: 'clinic', yearly: 899, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
+  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1499, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there. Control and profit in view, at any team size' },
 ];
 
 /** One value per plan, smallest plan first. true and false show as a tick and a dash. */
@@ -64,6 +64,7 @@ export const SOON: Row[] = [
 export const QUESTIONS = [
   ['Is Starter really free for good?', 'Yes. If you need more than 50 visits a month, move to Solo.'],
   ['How do I pay?', 'Choose a plan and create your account. We’ll show you how to pay by UPI, and email you the details. You’re on Starter until your payment reaches us, then we switch your plan on.'],
+  ['Can I use TheraNet in another country?', 'Yes. Start free, and choose your currency for your own bills. Our prices are in Indian rupees, so for a paid plan, email us and we’ll agree how you can pay.'],
   ['Can I get a refund?', 'Yes, in full, if you ask within 14 days of your first payment. After that, any unused part becomes credit towards a TheraNet plan.'],
   ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price. One login opens them all, and each clinic keeps its own plan, patients and records.'],
   ['Can I move to a smaller plan?', 'Yes. Nothing is deleted, but you can’t add more people than it allows.'],

@@ -20,10 +20,10 @@ const steps = [
   { src: progress, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
   { src: bill, title: 'Bill and get paid', text: 'Collect the payment, give a numbered bill, or send a WhatsApp reminder. Bills are from Solo.', alt: 'Unpaid ₹800 visit with its options: give bill, send WhatsApp reminder, set follow-up, edit visit, split revenue and delete' },
 ];
-const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(100 - (p.yearly / p.monthly) * 100)));
+const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(100 - (p.yearly / p.monthly) * 100)));
 ---
 
-<Page title="Physiotherapy software price: free, or from ₹299 a month | TheraNet" description="Free for good up to 50 visits a month. Paid plans for physiotherapists and clinics from ₹299 a month.">
+<Page title="Physiotherapy software pricing: free up to 50 visits a month | TheraNet" description="Free for good up to 50 visits a month. Paid plans for physiotherapists and clinics from ₹299 a month.">
   <section class="pricing">
     <div class="wrap">
       <div class="pricing-head">

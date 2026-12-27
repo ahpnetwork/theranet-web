@@ -3,11 +3,11 @@ export const SITE = {
   name: 'TheraNet',
   /** The website's own address, without a slash at the end. Change it when the domain is connected. */
   url: 'https://theranet.in',
-  title: 'Physiotherapy clinic software and EMR for India | TheraNet',
+  title: 'Physiotherapy clinic software and EMR | TheraNet',
   description:
     'Assessments, notes, appointments, billing and home visits in one physiotherapy app. Works offline. Free for good, up to 50 visits a month.',
   /** Keeps search engines away until the site is ready to launch. */
-  launched: false,
+  launched: true,
 };
 
 const APP = 'https://thera-net-three.vercel.app';

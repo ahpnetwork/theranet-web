@@ -264,7 +264,7 @@ details[open] > summary::after { content: '–'; }
   .pricing thead th { padding: 18px 10px 20px; }
   .pricing thead h2 { font-size: 16px; white-space: nowrap; }
   .pricing .tip { width: 25%; }
-  .pricing .who { font-size: 14px; min-height: 120px; }
+  .pricing .who { font-size: 14px; min-height: 80px; }
   .pricing .price { font-size: 26px; }
   .pricing .price small { display: block; }
   .pricing thead .bill { font-size: 13px; line-height: 1.4; min-height: 37px; }
@@ -513,3 +513,4 @@ details[open] > summary::after { content: '–'; }
 
   footer nav a { padding-block: 11px; }
 }
+@media (min-width: 701px) and (max-width: 1000px) { .pricing .who { min-height: 120px; } }
