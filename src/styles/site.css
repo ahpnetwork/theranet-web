@@ -28,7 +28,7 @@ img, picture { display: block; width: 100%; height: auto; }
 .site-header { position: sticky; top: 0; z-index: 10; background: rgb(12 21 22 / 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: 22px; height: 68px; font-size: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
-.brand img { width: 34px; }
+.brand img { width: 158px; height: auto; }
 .links { display: flex; gap: 6px; margin-inline: auto; }
 .links a, .sign-in { white-space: nowrap; text-decoration: none; color: var(--soft); padding: 10px 14px; border-radius: 8px; }
 .links a:hover, .sign-in:hover, .links a[aria-current] { color: var(--ink); }
