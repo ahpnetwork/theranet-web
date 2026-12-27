@@ -4,6 +4,8 @@
   "name": "theranet-web",
   "compatibility_date": "2026-12-01",
   "main": "src/worker.ts",
+  // Settings saved in the Cloudflare dashboard stay when the site is published.
+  "keep_vars": true,
   "observability": { "enabled": true },
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" }
 }
