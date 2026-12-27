@@ -363,17 +363,15 @@ details[open] > summary::after { content: '–'; }
 .every b { color: var(--ink); font-weight: 600; }
 .mods { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
 .mods.later { margin-top: 0; }
-.mod { background: var(--raised); border-radius: 18px; padding: 28px 28px 0; overflow: hidden; display: grid; gap: 24px; align-content: space-between; }
+.mod { background: var(--raised); border-radius: 18px; padding: 28px; display: grid; gap: 24px; align-content: space-between; }
 .deep .mod { background: #143a3e; }
 .mod h3 { font-size: 23px; letter-spacing: -0.02em; line-height: 1.2; }
 .mod p { color: var(--soft); margin-top: 8px; }
 .deep .mod p { color: #b7cbc9; }
 .mod .plan, .deep .mod .plan { color: var(--teal); font-weight: 600; font-size: 16px; margin-top: 12px; }
 .mod .plan a { float: right; color: inherit; }
-/* One close-up per module, running off the bottom of its card: a tablet, or a phone where the patient uses it. */
-.clip { height: 236px; overflow: hidden; border: 7px solid #061517; border-bottom: 0; border-radius: 20px 20px 0 0; background: #fff; }
-.clip .shot { border-radius: 0; }
-.clip.on-phone { width: min(100%, 290px); margin-inline: auto; border-radius: 28px 28px 0 0; }
+/* One complete picture per module, the same shape for all. */
+.mod .shot { border-radius: 14px; }
 .planned { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px 56px; }
 .planned h2 { font-size: 30px; letter-spacing: -0.02em; }
 .planned ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; color: var(--soft); }
@@ -384,9 +382,7 @@ details[open] > summary::after { content: '–'; }
   .planned { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
 }
 @media (max-width: 700px) {
-  .mod { padding: 22px 20px 0; }
-  /* Zoomed in, so a tablet screen stays readable. */
-  .clip:not(.on-phone) .shot { width: 165%; }
+  .mod { padding: 22px 20px 20px; }
 }
 @media (max-width: 560px) {
   .planned ul { width: 100%; gap: 0; display: grid; }
@@ -397,8 +393,6 @@ details[open] > summary::after { content: '–'; }
 /* Three cards: the last takes the full row, with its words beside its picture. */
 @media (min-width: 701px) {
   .later .mod:last-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 48px; }
-  .later .mod:last-child .words { padding-bottom: 28px; }
-  .later .mod:last-child .clip { height: 280px; align-self: end; }
 }
 
 /* Tablets: rows stay side by side, with pictures large enough to read. */
@@ -410,8 +404,6 @@ details[open] > summary::after { content: '–'; }
   .gain { gap: 26px; }
   .change { font-size: 38px; white-space: nowrap; }
   .beside, .duo { align-items: start; }
-  .clip:not(.on-phone) .shot { width: 150%; }
-  .later .mod:last-child .clip .shot { width: 100%; }
   .brand { min-height: 44px; }
 }
 

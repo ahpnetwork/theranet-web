@@ -2,25 +2,31 @@
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
 import booking from '../assets/mod-booking.webp';
+import bookingPhone from '../assets/mod-booking-phone.webp';
 import exercises from '../assets/mod-exercises.webp';
+import exercisesPhone from '../assets/mod-exercises-phone.webp';
 import fm from '../assets/mod-fm.webp';
 import inpatient from '../assets/mod-inpatient.webp';
+import inpatientPhone from '../assets/mod-inpatient-phone.webp';
 import share from '../assets/mod-share.webp';
+import sharePhone from '../assets/mod-share-phone.webp';
 import sports from '../assets/mod-sports.webp';
+import sportsPhone from '../assets/mod-sports-phone.webp';
 import team from '../assets/mod-team.webp';
+import teamPhone from '../assets/mod-team-phone.webp';
 import { LINKS } from '../site';
 
 /** The same modules as the app's own list, `CLINIC_MODULES` in its `src/domain/modules.ts`. */
 const ready = [
-  { img: booking, alt: 'Booking page with days and free times', phone: true, name: 'Online booking', line: 'Add your booking link to Google Maps or your website. Requests come to the app, and you confirm.', plan: 'From Solo' },
-  { img: team, alt: 'The team’s leave calendar for December', name: 'Leave, attendance and expenses', line: 'Approve leave, see who’s in, and know your profit each month.', plan: 'On Practice Pro' },
-  { img: share, alt: 'November’s settlement with a partner hospital, with ₹72,660 still to pay', name: 'Hospital revenue share', line: 'Your partner’s share of every visit, settled month by month.', plan: 'From Solo' },
-  { img: fm, alt: 'Palpation grid with graded and treated points', name: 'FM inside your notes', line: 'Grade points, find the pattern and re-check after treatment.', plan: 'From Solo', link: ['/fm/', 'Try the free FM chart'] },
+  { img: booking, small: bookingPhone, alt: 'Booking page with days and free times', name: 'Online booking', line: 'Add your booking link to Google Maps or your website. Requests come to the app, and you confirm.', plan: 'From Solo' },
+  { img: team, small: teamPhone, alt: 'The team’s leave calendar for December', name: 'Leave, attendance and expenses', line: 'Approve leave, see who’s in, and know your profit each month.', plan: 'On Practice Pro' },
+  { img: share, small: sharePhone, alt: 'November’s settlement with a partner hospital, with ₹72,660 still to pay', name: 'Hospital revenue share', line: 'Your partner’s share of every visit, settled month by month.', plan: 'From Solo' },
+  { img: fm, alt: 'Palpation grid with graded and treated points', small: undefined, name: 'FM inside your notes', line: 'Grade points, find the pattern and re-check after treatment.', plan: 'From Solo', link: ['/fm/', 'Try the free FM chart'] },
 ];
 const soon = [
-  { img: exercises, alt: 'A patient’s home program: day 13 of 28, two of four exercises done', phone: true, name: 'Exercises', line: 'Home programs on the patient’s own phone, with timers and daily progress.', plan: 'On every plan, with limits on Starter' },
-  { img: sports, alt: 'ACL pathway at 40 weeks, with phases done and return to sport goals met', name: 'Return to sport testing', line: 'ACL rehab phase by phase, with clear goals and a report for the athlete.', plan: 'From Solo' },
-  { img: inpatient, alt: 'Admitted patients by ward and bed, with rounds still to do', name: 'Inpatient', line: 'Patients by ward and bed, daily rounds and one bill at discharge.', plan: 'From Practice' },
+  { img: exercises, small: exercisesPhone, alt: 'A patient’s home program: day 13 of 28, two of four exercises done', name: 'Exercises', line: 'Home programs on the patient’s own phone, with timers and daily progress.', plan: 'On every plan, with limits on Starter' },
+  { img: sports, small: sportsPhone, alt: 'ACL pathway at 40 weeks, with phases done and return to sport goals met', name: 'Return to sport testing', line: 'ACL rehab phase by phase, with clear goals and a report for the athlete.', plan: 'From Solo' },
+  { img: inpatient, small: inpatientPhone, alt: 'Admitted patients by ward and bed, with rounds still to do', name: 'Inpatient', line: 'Patients by ward and bed, daily rounds and one bill at discharge.', plan: 'From Practice' },
 ];
 const planned = [['Neuro', 'Neurological rehab'], ['Cardio', 'Heart and lung rehab'], ['S&C', 'Strength and conditioning']];
 ---
@@ -35,7 +41,7 @@ const planned = [['Neuro', 'Neurological rehab'], ['Cardio', 'Heart and lung reh
         {ready.map((m) => (
           <article class="mod">
             <div class="words"><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}{m.link && <a href={m.link[0]}>{m.link[1]}</a>}</p></div>
-            <div class:list={['clip', m.phone && 'on-phone']}><Shot src={m.img} alt={m.alt} /></div>
+            <Shot src={m.img} phone={m.small} half alt={m.alt} />
           </article>
         ))}
       </div>
@@ -49,7 +55,7 @@ const planned = [['Neuro', 'Neurological rehab'], ['Cardio', 'Heart and lung reh
         {soon.map((m) => (
           <article class="mod">
             <div class="words"><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}</p></div>
-            <div class:list={['clip', m.phone && 'on-phone']}><Shot src={m.img} alt={m.alt} /></div>
+            <Shot src={m.img} phone={m.small} half alt={m.alt} />
           </article>
         ))}
       </div>
