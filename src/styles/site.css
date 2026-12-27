@@ -229,7 +229,7 @@ details[open] > summary::after { content: '–'; }
 .pricing thead th:nth-child(5), .cards article:nth-child(4) { background: #17474b; }
 .pricing thead h2, .cards h2 { font-size: 21px; letter-spacing: -0.01em; }
 .pricing .tip { width: 27%; vertical-align: bottom; color: var(--soft); font-size: 16px; padding: 0 20px 14px 0; }
-.pricing .who { font-size: 16px; line-height: 1.4; min-height: 68px; margin-top: 6px; }
+.pricing .who { font-size: 16px; line-height: 1.4; min-height: 90px; margin-top: 6px; }
 .pricing .price { font-size: 31px; white-space: nowrap; margin: 14px 0 0; }
 .soon { color: var(--clay); font-size: 14px; font-style: normal; margin-left: 8px; white-space: nowrap; }
 .period small { font-size: 14px; font-weight: 500; }
@@ -264,7 +264,7 @@ details[open] > summary::after { content: '–'; }
   .pricing thead th { padding: 18px 10px 20px; }
   .pricing thead h2 { font-size: 16px; white-space: nowrap; }
   .pricing .tip { width: 25%; }
-  .pricing .who { font-size: 14px; min-height: 80px; }
+  .pricing .who { font-size: 14px; min-height: 120px; }
   .pricing .price { font-size: 26px; }
   .pricing .price small { display: block; }
   .pricing thead .bill { font-size: 13px; line-height: 1.4; min-height: 37px; }
@@ -373,7 +373,6 @@ details[open] > summary::after { content: '–'; }
 /* One close-up per module, running off the bottom of its card: a tablet, or a phone where the patient uses it. */
 .clip { height: 236px; overflow: hidden; border: 7px solid #061517; border-bottom: 0; border-radius: 20px 20px 0 0; background: #fff; }
 .clip .shot { border-radius: 0; }
-.clip.whole { height: auto; border-bottom: 7px solid #061517; border-radius: 20px; margin-bottom: 28px; }
 .clip.on-phone { width: min(100%, 290px); margin-inline: auto; border-radius: 28px 28px 0 0; }
 .planned { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px 56px; }
 .planned h2 { font-size: 30px; letter-spacing: -0.02em; }
@@ -387,7 +386,7 @@ details[open] > summary::after { content: '–'; }
 @media (max-width: 700px) {
   .mod { padding: 22px 20px 0; }
   /* Zoomed in, so a tablet screen stays readable. */
-  .clip:not(.on-phone, .whole) .shot { width: 165%; }
+  .clip:not(.on-phone) .shot { width: 165%; }
 }
 @media (max-width: 560px) {
   .planned ul { width: 100%; gap: 0; display: grid; }
@@ -411,7 +410,7 @@ details[open] > summary::after { content: '–'; }
   .gain { gap: 26px; }
   .change { font-size: 38px; white-space: nowrap; }
   .beside, .duo { align-items: start; }
-  .clip:not(.on-phone, .whole) .shot { width: 150%; }
+  .clip:not(.on-phone) .shot { width: 150%; }
   .later .mod:last-child .clip .shot { width: 100%; }
   .brand { min-height: 44px; }
 }

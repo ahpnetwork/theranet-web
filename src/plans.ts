@@ -9,7 +9,7 @@ export const PLANS = [
   { name: 'Starter', code: 'lite', yearly: 0, monthly: 0, limits: '1 therapist, 50 visits a month', who: 'Students, and freelancers with a few patients' },
   { name: 'Solo', code: 'solo', yearly: 299, monthly: 399, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
   { name: 'Practice', code: 'clinic', yearly: 999, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
-  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1599, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there' },
+  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1599, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there. Control and profit in view, at any team size' },
 ];
 
 /** One value per plan, smallest plan first. true and false show as a tick and a dash. */

@@ -15,7 +15,7 @@ const ready = [
   { img: booking, alt: 'Booking page with days and free times', phone: true, name: 'Online booking', line: 'Add your booking link to Google Maps or your website. Requests come to the app, and you confirm.', plan: 'From Solo' },
   { img: team, alt: 'The team’s leave calendar for December', name: 'Leave, attendance and expenses', line: 'Approve leave, see who’s in, and know your profit each month.', plan: 'On Practice Pro' },
   { img: share, alt: 'November’s settlement with a partner hospital, with ₹72,660 still to pay', name: 'Hospital revenue share', line: 'Your partner’s share of every visit, settled month by month.', plan: 'From Solo' },
-  { img: fm, alt: 'Palpation grid with graded and treated points', name: 'FM inside your notes', line: 'Grade points, find the pattern and re-check after treatment.', plan: 'From Solo', link: ['/fm/', 'Try the free FM chart'], whole: true },
+  { img: fm, alt: 'Palpation grid with graded and treated points', name: 'FM inside your notes', line: 'Grade points, find the pattern and re-check after treatment.', plan: 'From Solo', link: ['/fm/', 'Try the free FM chart'] },
 ];
 const soon = [
   { img: exercises, alt: 'A patient’s home program: day 13 of 28, two of four exercises done', phone: true, name: 'Exercises', line: 'Home programs on the patient’s own phone, with timers and daily progress.', plan: 'On every plan, with limits on Starter' },
@@ -35,7 +35,7 @@ const planned = [['Neuro', 'Neurological rehab'], ['Cardio', 'Heart and lung reh
         {ready.map((m) => (
           <article class="mod">
             <div class="words"><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}{m.link && <a href={m.link[0]}>{m.link[1]}</a>}</p></div>
-            <div class:list={['clip', m.phone && 'on-phone', m.whole && 'whole']}><Shot src={m.img} alt={m.alt} /></div>
+            <div class:list={['clip', m.phone && 'on-phone']}><Shot src={m.img} alt={m.alt} /></div>
           </article>
         ))}
       </div>
