@@ -1,0 +1,104 @@
+diff --git a/src/layouts/Page.astro b/src/layouts/Page.astro
+index e9dab44..bb98084 100644
+--- a/src/layouts/Page.astro
++++ b/src/layouts/Page.astro
+@@ -34,7 +34,7 @@ const about = {
+     <main id="main"><slot /></main>
+     <footer>
+       <div class="wrap">
+-        <p><b>{SITE.name}</b>, physiotherapy clinic software and EMR for India. App screens are real; the clinic and patients shown are invented.</p>
++        <p><b>{SITE.name}</b>, physiotherapy clinic software and EMR. App screens are real; the clinic and patients shown are invented.</p>
+         <nav aria-label="Footer">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a href="/fm/">Free FM chart</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={LINKS.signIn}>Sign in</a></nav>
+       </div>
+     </footer>
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index f8b1255..e3fac9e 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -204,7 +204,7 @@ const progress = [
+         <div class="how"><h3>How it is protected</h3><dl>{protection.map(([name, what, short]) => <div><dt>{name}</dt><dd><span class="long">{what}</span><span class="short-text">{short}</span></dd></div>)}</dl></div>
+         <details class="fold" open><summary><h3>Who can access what</h3></summary><dl>{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl></details>
+       </div>
+-      <p class="assure"><span>Database in Mumbai, India</span><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your patient records to download, any time</span></p>
++      <p class="assure"><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your patient records to download, any time</span></p>
+       <p class="more"><a href="/privacy/">Read how we protect your data</a></p>
+     </div>
+   </section>
+diff --git a/src/pages/pricing.astro b/src/pages/pricing.astro
+index 19c5a72..2298ef3 100644
+--- a/src/pages/pricing.astro
++++ b/src/pages/pricing.astro
+@@ -20,10 +20,10 @@ const steps = [
+   { src: progress, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
+   { src: bill, title: 'Bill and get paid', text: 'Collect the payment, give a numbered bill, or send a WhatsApp reminder. Bills are from Solo.', alt: 'Unpaid ₹800 visit with its options: give bill, send WhatsApp reminder, set follow-up, edit visit, split revenue and delete' },
+ ];
+-const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(100 - (p.yearly / p.monthly) * 100)));
++const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(100 - (p.yearly / p.monthly) * 100)));
+ ---
+ 
+-<Page title="Physiotherapy software price: free, or from ₹299 a month | TheraNet" description="Free for good up to 50 visits a month. Paid plans for physiotherapists and clinics from ₹299 a month.">
++<Page title="Physiotherapy software pricing: free up to 50 visits a month | TheraNet" description="Free for good up to 50 visits a month. Paid plans for physiotherapists and clinics from ₹299 a month.">
+   <section class="pricing">
+     <div class="wrap">
+       <div class="pricing-head">
+diff --git a/src/plans.ts b/src/plans.ts
+index 90b31ee..4173a30 100644
+--- a/src/plans.ts
++++ b/src/plans.ts
+@@ -7,9 +7,9 @@ export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
+  */
+ export const PLANS = [
+   { name: 'Starter', code: 'lite', yearly: 0, monthly: 0, limits: '1 therapist, 50 visits a month', who: 'Students, and freelancers with a few patients' },
+-  { name: 'Solo', code: 'solo', yearly: 299, monthly: 399, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
+-  { name: 'Practice', code: 'clinic', yearly: 999, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
+-  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1599, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there. Control and profit in view, at any team size' },
++  { name: 'Solo', code: 'solo', yearly: 299, monthly: 429, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
++  { name: 'Practice', code: 'clinic', yearly: 899, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
++  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1499, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there. Control and profit in view, at any team size' },
+ ];
+ 
+ /** One value per plan, smallest plan first. true and false show as a tick and a dash. */
+@@ -64,6 +64,7 @@ export const SOON: Row[] = [
+ export const QUESTIONS = [
+   ['Is Starter really free for good?', 'Yes. If you need more than 50 visits a month, move to Solo.'],
+   ['How do I pay?', 'Choose a plan and create your account. We’ll show you how to pay by UPI, and email you the details. You’re on Starter until your payment reaches us, then we switch your plan on.'],
++  ['Can I use TheraNet in another country?', 'Yes. Start free, and choose your currency for your own bills. Our prices are in Indian rupees, so for a paid plan, email us and we’ll agree how you can pay.'],
+   ['Can I get a refund?', 'Yes, in full, if you ask within 14 days of your first payment. After that, any unused part becomes credit towards a TheraNet plan.'],
+   ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price. One login opens them all, and each clinic keeps its own plan, patients and records.'],
+   ['Can I move to a smaller plan?', 'Yes. Nothing is deleted, but you can’t add more people than it allows.'],
+diff --git a/src/site.ts b/src/site.ts
+index 6007b37..7a825e3 100644
+--- a/src/site.ts
++++ b/src/site.ts
+@@ -3,11 +3,11 @@ export const SITE = {
+   name: 'TheraNet',
+   /** The website's own address, without a slash at the end. Change it when the domain is connected. */
+   url: 'https://theranet.in',
+-  title: 'Physiotherapy clinic software and EMR for India | TheraNet',
++  title: 'Physiotherapy clinic software and EMR | TheraNet',
+   description:
+     'Assessments, notes, appointments, billing and home visits in one physiotherapy app. Works offline. Free for good, up to 50 visits a month.',
+   /** Keeps search engines away until the site is ready to launch. */
+-  launched: false,
++  launched: true,
+ };
+ 
+ const APP = 'https://thera-net-three.vercel.app';
+diff --git a/src/styles/site.css b/src/styles/site.css
+index 20f82d0..c5006af 100644
+--- a/src/styles/site.css
++++ b/src/styles/site.css
+@@ -264,7 +264,7 @@ details[open] > summary::after { content: '–'; }
+   .pricing thead th { padding: 18px 10px 20px; }
+   .pricing thead h2 { font-size: 16px; white-space: nowrap; }
+   .pricing .tip { width: 25%; }
+-  .pricing .who { font-size: 14px; min-height: 120px; }
++  .pricing .who { font-size: 14px; min-height: 80px; }
+   .pricing .price { font-size: 26px; }
+   .pricing .price small { display: block; }
+   .pricing thead .bill { font-size: 13px; line-height: 1.4; min-height: 37px; }
+@@ -513,3 +513,4 @@ details[open] > summary::after { content: '–'; }
+ 
+   footer nav a { padding-block: 11px; }
+ }
++@media (min-width: 701px) and (max-width: 1000px) { .pricing .who { min-height: 120px; } }
