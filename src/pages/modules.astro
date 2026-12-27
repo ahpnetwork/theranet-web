@@ -1,67 +1,70 @@
 ---
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
-import attendance from '../assets/attendance-close.webp';
-import booking from '../assets/booking-close.webp';
-import fm from '../assets/fm-grid-phone.webp';
-import rts from '../assets/rts.webp';
-import rtsPhone from '../assets/rts-phone.webp';
-import share from '../assets/share.webp';
+import booking from '../assets/mod-booking.webp';
+import exercises from '../assets/mod-exercises.webp';
+import fm from '../assets/mod-fm.webp';
+import inpatient from '../assets/mod-inpatient.webp';
+import share from '../assets/mod-share.webp';
+import sports from '../assets/mod-sports.webp';
+import team from '../assets/mod-team.webp';
+import { LINKS } from '../site';
 
-const now = [
-  { img: fm, alt: 'Palpation grid with graded and treated points', name: 'FM inside your notes', line: 'Grade points, find the pattern and log what you treated.', plan: 'From Solo' },
-  { img: booking, alt: 'Clinic booking page with days and free times', name: 'Online booking', line: 'Patients pick a free time from your link. You confirm it.', plan: 'From Solo' },
-  { img: share, alt: 'Monthly settlement with a partner hospital', name: 'Hospital revenue share', line: 'Each side’s share worked out, with a monthly settlement.', plan: 'From Solo' },
-  { img: attendance, alt: 'Team attendance for today', name: 'Team and expenses', line: 'Attendance, leave, clinic expenses and monthly profit.', plan: 'On Practice Pro' },
+/** The same modules as the app's own list, `CLINIC_MODULES` in its `src/domain/modules.ts`. */
+const ready = [
+  { img: booking, alt: 'Booking page with days and free times', phone: true, name: 'Online booking', line: 'Patients pick a free time from your link. You confirm it.', plan: 'From Solo' },
+  { img: team, alt: 'The team’s leave calendar for December', name: 'HR and expenses', line: 'Attendance, leave and clinic expenses, with your profit each month.', plan: 'On Practice Pro' },
+  { img: share, alt: 'November’s settlement with a partner hospital, with ₹72,660 still to pay', name: 'Hospital revenue share', line: 'Your partner’s share of every visit, settled month by month.', plan: 'From Solo' },
+  { img: fm, alt: 'Palpation grid with graded and treated points', name: 'FM inside your notes', line: 'Grade points, find the pattern and re-check after treatment.', plan: 'From Solo', link: ['/fm/', 'Try the free FM chart'], whole: true },
 ];
 const soon = [
-  { name: 'Exercises', line: 'Your own exercise library and home programs for patients.', plan: 'On every plan, with limits on Starter' },
-  { name: 'Inpatient', line: 'Admissions, ward rounds and one bill at discharge.', plan: 'From Practice' },
+  { img: exercises, alt: 'A patient’s home program: day 13 of 28, two of four exercises done', phone: true, name: 'Exercises', line: 'Home programs on the patient’s own phone, with timers and daily progress.', plan: 'On every plan, with limits on Starter' },
+  { img: sports, alt: 'ACL pathway at 40 weeks, with phases done and return to sport goals met', name: 'Return to sport testing', line: 'ACL rehab phase by phase, with clear goals and a report for the athlete.', plan: 'From Solo' },
+  { img: inpatient, alt: 'Admitted patients by ward and bed, with rounds still to do', name: 'Inpatient', line: 'Patients by ward and bed, daily rounds and one bill at discharge.', plan: 'From Practice' },
 ];
-const planned = [
-  { name: 'Neuro', line: 'Assessment and progress for neurological rehab.' },
-  { name: 'Cardio', line: 'Assessment and progress for heart and lung rehab.' },
-  { name: 'S&C', line: 'Strength and conditioning, from testing to training.' },
-];
+const planned = [['Neuro', 'Neurological rehab'], ['Cardio', 'Heart and lung rehab'], ['S&C', 'Strength and conditioning']];
 ---
 
-<Page title="Modules | TheraNet" description="Add what your clinic needs: FM, online booking, hospital revenue share, team tools, and return to sport testing coming soon.">
+<Page title="Modules | TheraNet" description="Turn on what your clinic needs, at no extra cost: online booking, HR and expenses, hospital revenue share and FM. Exercises, return to sport testing and inpatient are coming soon.">
   <section class="modules">
     <div class="wrap">
-      <h1>Add only what you need</h1>
-      <p class="sub">Every plan starts with the full assessment. Modules add the rest.</p>
-      <div class="mods first">
-        {now.map((m) => (
-          <article class="mod"><Shot src={m.img} alt={m.alt} /><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}</p></article>
+      <h1>Turn on what your clinic needs</h1>
+      <p class="sub">Modules come with your plan, at no extra cost.</p>
+      <p class="every"><b>Always included:</b> assessments, schedule, packages and payments, revenue charts, and offline use.</p>
+      <div class="mods swipe">
+        {ready.map((m) => (
+          <article class="mod">
+            <div class="words"><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}{m.link && <a href={m.link[0]}>{m.link[1]}</a>}</p></div>
+            <div class:list={['clip', m.phone && 'on-phone', m.whole && 'whole']}><Shot src={m.img} alt={m.alt} /></div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
   <section class="band deep">
-    <div class="wrap modules-part">
-      <div class="rts acl">
-        <div>
-          <p class="tag">Coming soon</p>
-          <h2>Return to sport testing</h2>
-          <p class="sub">Strength, hops and confidence, checked against clear goals at every phase. Starting with ACL.</p>
-          <p class="plan">From Solo</p>
-        </div>
-        <Shot src={rts} phone={rtsPhone} alt="ACL pathway at 40 weeks with five of its return to sport goals met, including quad strength at 94% of the other leg" />
-      </div>
-      <div class="mods also">
-        {soon.map((m) => <article class="mod"><p class="tag">Coming soon</p><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}</p></article>)}
+    <div class="wrap">
+      <div class="say"><h2>Coming soon</h2><p>Built, and being tested before we open them to every clinic.</p></div>
+      <div class="mods later swipe">
+        {soon.map((m) => (
+          <article class="mod">
+            <div class="words"><h3>{m.name}</h3><p>{m.line}</p><p class="plan">{m.plan}</p></div>
+            <div class:list={['clip', m.phone && 'on-phone']}><Shot src={m.img} alt={m.alt} /></div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap modules-part">
-      <div class="say"><h2>Planned next</h2></div>
-      <div class="mods three">
-        {planned.map((m) => <article class="mod"><h3>{m.name}</h3><p>{m.line}</p></article>)}
-      </div>
-      <p class="more">Which one do you need first? <a href="/contact/">Tell us</a></p>
+    <div class="wrap planned">
+      <h2>Planned next</h2>
+      <ul>{planned.map(([name, what]) => <li><b>{name}</b>{what}</li>)}</ul>
+      <p class="more">Which do you need first? <a href="/contact/">Tell us</a></p>
     </div>
+  </section>
+
+  <section class="band deep last">
+    <div class="wrap say"><h2>Start free, add modules as you grow</h2><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p><p class="more"><a href="/pricing/">Compare plans</a></p></div>
   </section>
 </Page>
