@@ -4,10 +4,6 @@ import BodyMap from '../components/BodyMap.astro';
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
 import booking from '../assets/booking.webp';
-import attendance from '../assets/attendance.webp';
-import attendancePhone from '../assets/attendance-phone.webp';
-import leave from '../assets/leave.webp';
-import leavePhone from '../assets/leave-phone.webp';
 import profit from '../assets/profit.webp';
 import profitPhone from '../assets/profit-phone.webp';
 import referrals from '../assets/referrals.webp';
@@ -201,17 +197,7 @@ const progress = [
     </div>
   </section>
 
-  <section class="band raised">
-    <div class="wrap">
-      <div class="say"><h2>Attendance and leave, tied to your bookings</h2><p>Approve a therapist’s leave, and online booking stops offering those times. On Practice Pro.</p></div>
-      <div class="duo swipe">
-        <div><h3>Who’s at work today</h3><p>Arrivals, late starts and absences at a glance.</p><Shot src={attendance} phone={attendancePhone} half alt="Today’s attendance: four people in, one of them late, and one on sick leave" /></div>
-        <div><h3>Leave, requested and approved</h3><p>Your team asks, you approve, and balances update.</p><Shot src={leave} phone={leavePhone} half alt="Leave for December: approved days, requests to approve and days left" /></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band deep" id="security">
+  <section class="band raised" id="security">
     <div class="wrap">
       <div class="say"><h2>Your patients’ records, protected</h2><p>Protection is built into the database itself, not only the screens.</p></div>
       <div class="guard">
@@ -236,7 +222,7 @@ const progress = [
   </section>
 
   <section class="band deep last">
-    <div class="wrap say"><h2>Start with your next patient</h2><p>Free for good, up to 50 visits a month. Download your patient records any time.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
+    <div class="wrap say"><h2>Start with your next patient</h2><p>Bring in your past visits from Excel, or start fresh. Free for good, up to 50 visits a month.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
   </section>
 
   <script is:inline>

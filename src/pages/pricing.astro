@@ -82,7 +82,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.round(
       <h2>How it works</h2>
       <p class="sub">A visit, from booking to bill.</p>
       <ol class="steps">{steps.map((s) => <li><div class="pic"><Shot src={s.src} alt={s.alt} />{s.note && <p class="written-note"><b>Chief complaint</b>{s.note}</p>}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
-      <p class="start"><a class="btn" href={signUpLink('lite')}>Start free</a><span>Sign up and begin on Starter. If you chose a paid plan, we’ll send our UPI details and switch it on.</span></p>
+      <p class="start"><a class="btn" href={signUpLink('lite')}>Start free</a><span>Sign up and begin on Starter. If you chose a paid plan, pay by UPI and we’ll switch it on.</span></p>
     </div>
   </section>
 

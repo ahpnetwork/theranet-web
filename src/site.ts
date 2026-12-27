@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://theranet.in',
   title: 'TheraNet: physiotherapy assessment and clinic software',
   description:
-    'Physiotherapy assessments, notes, home visits and payments in one app. The body chart and the note fill in as you assess. Free for good up to 50 visits a month.',
+    'One app for physiotherapists and clinics: assessments, notes, bookings, billing and your team, on phone, tablet or computer. Free for up to 50 visits a month.',
   /** Keeps search engines away until the site is ready to launch. */
   launched: false,
 };
