@@ -19,7 +19,7 @@ import { LINKS, SITE } from '../../site';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Share title={`Free FM chart | ${SITE.name}`} description="A free chart for Fascial Manipulation: segments, history, movement tests, palpation grid, sequence and re-check. No account needed." />
+    <Share title={`Free Fascial Manipulation chart for physiotherapists | ${SITE.name}`} description="A free chart for Fascial Manipulation: segments, history, movement tests, palpation grid, sequence and re-check. No account needed." />
     <meta name="theme-color" content="#ffffff" />
     {!SITE.launched && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" />
@@ -33,6 +33,10 @@ import { LINKS, SITE } from '../../site';
       </div>
     </header>
     <main class="mx-auto min-h-[calc(100vh-4rem)] max-w-6xl px-4 py-5"><FmTool client:only="react" picture={{ wide: grid.src, narrow: gridPhone.src }}><p slot="fallback" class="py-20 text-center">Opening your charts…</p></FmTool></main>
+    <section class="mx-auto max-w-3xl px-4 pt-8 text-[var(--muted)] print:hidden">
+      <h2 class="font-display text-lg font-semibold text-[var(--ink)]">A free Fascial Manipulation chart for physiotherapists</h2>
+      <p class="mt-2">Record the segments, earlier injuries and movement tests. Grade each point on the palpation grid for both sides, and the chart shows the patterns it finds. Plan the order you treat in, re-check after treatment, then print the chart or save it as a PDF.</p>
+    </section>
     <footer class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-8 text-sm text-[var(--muted)] print:hidden">
       <p class="mr-auto">The chart records your findings. Clinical decisions stay with you.</p>
       <a class="py-3 underline" href="/privacy/">Privacy</a><a class="py-3 underline" href="/terms/">Terms</a><a class="py-3 underline" href="/contact/">Contact</a>

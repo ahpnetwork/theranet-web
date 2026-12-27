@@ -9,6 +9,11 @@ import Header from '../components/Header.astro';
 import Share from '../components/Share.astro';
 import { LINKS, NAV, SITE } from '../site';
 const { title = SITE.title, description = SITE.description } = Astro.props;
+/** Tells search engines what TheraNet is. Only facts that are on the page. */
+const about = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: SITE.name, url: `${SITE.url}/`, description: SITE.description,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
 ---
 
 <!doctype html>
@@ -17,6 +22,7 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Share title={title} description={description} />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(about)} />}
     <meta name="theme-color" content="#0c1516" />
     {!SITE.launched && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" />
@@ -28,7 +34,7 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">
-        <p><b>{SITE.name}</b>, for physiotherapists. App screens are real; the clinic and patients shown are invented.</p>
+        <p><b>{SITE.name}</b>, physiotherapy clinic software and EMR for India. App screens are real; the clinic and patients shown are invented.</p>
         <nav aria-label="Footer">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a href="/fm/">Free FM chart</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={LINKS.signIn}>Sign in</a></nav>
       </div>
     </footer>
