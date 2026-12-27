@@ -11,14 +11,18 @@ interface Env {
   DEPLOY_HOOK?: string;
 }
 
+/** What went wrong, in words that are safe to show: never the address of the hook. */
+class Problem extends Error {}
+
 async function comparePrices(env: Env): Promise<string> {
   const [app, site] = await Promise.all([fetch(PLAN_LIST_URL, { signal: AbortSignal.timeout(10_000) }), env.ASSETS.fetch('https://theranet.in/prices.json')]);
-  if (!app.ok || !site.ok) throw new Error(`Could not compare prices: app ${app.status}, site ${site.status}`);
+  if (!app.ok || !site.ok) throw new Problem(`Could not compare prices: app ${app.status}, site ${site.status}`);
   const now = JSON.stringify(readPlanNumbers(await app.json(), indiaToday()));
   if (now === JSON.stringify(await site.json())) return 'same';
-  if (!env.DEPLOY_HOOK) throw new Error('Prices changed in the app, but DEPLOY_HOOK is not set, so the site was not rebuilt.');
-  const build = await fetch(env.DEPLOY_HOOK, { method: 'POST' });
-  if (!build.ok) throw new Error(`Prices changed, but the build did not start: ${build.status}`);
+  if (!env.DEPLOY_HOOK) throw new Problem('Prices changed in the app, but DEPLOY_HOOK is not set, so the site was not rebuilt.');
+  const build = await fetch(env.DEPLOY_HOOK.trim(), { method: 'POST' }).catch(() => null);
+  if (!build) throw new Problem('Prices changed, but DEPLOY_HOOK is not a working web address.');
+  if (!build.ok) throw new Problem(`Prices changed, but the build did not start: ${build.status}`);
   return 'rebuilding';
 }
 
@@ -31,13 +35,14 @@ export default {
     const key = 'https://theranet.in/price-check';
     const recent = await cache.match(key);
     if (recent) return recent;
-    let result = 'problem';
+    let result: string;
     try {
       result = await comparePrices(env);
     } catch (e) {
       console.error(e instanceof Error ? e.message : String(e));
+      result = e instanceof Problem ? e.message : 'The price list could not be read.';
     }
-    const answer = new Response(result, { headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'public, max-age=0, s-maxage=600' } });
+    const answer = new Response(result, { headers: { 'Content-Type': 'text/plain', 'Cache-Control': `public, max-age=0, s-maxage=${result === 'same' || result === 'rebuilding' ? 600 : 60}` } });
     await cache.put(key, answer.clone());
     return answer;
   },
