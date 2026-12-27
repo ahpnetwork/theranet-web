@@ -64,7 +64,7 @@ export const SOON: Row[] = [
 export const QUESTIONS = [
   ['Is Starter really free for good?', 'Yes. If you need more than 50 visits a month, move to Solo.'],
   ['How do I pay?', 'Choose a plan and create your account. We’ll show you how to pay by UPI, and email you the details. You’re on Starter until your payment reaches us, then we switch your plan on.'],
-  ['Can I get a refund?', 'Yes, in full, if you ask within 7 days of your first payment. After that, your plan runs to the end of the period you paid for.'],
+  ['Can I get a refund?', 'Yes, in full, if you ask within 14 days of your first payment. After that, any unused part becomes credit towards a TheraNet plan.'],
   ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price. One login opens them all, and each clinic keeps its own plan, patients and records.'],
   ['Can I move to a smaller plan?', 'Yes. Nothing is deleted, but you can’t add more people than it allows.'],
   ['How long does the yearly price last?', 'It’s a launch price for clinics that join by 30 June 2027. You keep it while you renew on time.'],

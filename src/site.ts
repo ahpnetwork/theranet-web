@@ -34,11 +34,11 @@ export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 
   /** A full sentence. */
   gst: 'We don’t add GST at the moment.',
   /** A full sentence or two on refunds. */
-  refunds: 'You get a full refund if you ask within 7 days of your first payment. After that, your plan runs to the end of the period you paid for.',
+  refunds: 'You get a full refund if you ask within 14 days of your first payment. After that we don’t pay money back, but if you stop or change plan, the unused part of what you paid becomes credit towards any TheraNet plan.',
   /** City whose courts hear disputes. */
   courts: 'Hyderabad',
 };
-export const LEGAL_UPDATED = '26 December 2026';
+export const LEGAL_UPDATED = '27 December 2026';
 
 if (SITE.launched && Object.values(LEGAL).includes(null)) throw new Error('Fill in LEGAL in src/site.ts before launch.');
 
