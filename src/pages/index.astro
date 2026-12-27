@@ -28,7 +28,7 @@ import tests from '../assets/snip-tests.webp';
 import testsWide from '../assets/snip-tests-wide.webp';
 import story from '../assets/story.webp';
 import storyPhone from '../assets/story-phone.webp';
-import { PLANS, rupees } from '../plans';
+import { FREE_VISITS, NUMBERS, PLANS, rupees } from '../plans';
 import { LINKS } from '../site';
 
 /** Checked in the app's migrations and Supabase's security pages. Encryption at rest covers the server, not offline copies on a device. */
@@ -73,7 +73,7 @@ const progress = [
         <h1>Built around how physiotherapists actually work</h1>
         <p class="sub">Assess, write notes, book, bill and manage your team, on your phone, tablet or computer.</p>
         <p class="act"><a class="btn" href={LINKS.signUp}>Start free</a><a href="/pricing/">See pricing</a></p>
-        <p class="free">Free for good, up to 50 visits a month.</p>
+        <p class="free">Free for good, up to {FREE_VISITS} visits a month.</p>
       </div>
       <HeroScreens />
     </div>
@@ -211,10 +211,10 @@ const progress = [
 
   <section class="band" id="plans">
     <div class="wrap">
-      <div class="say"><h2>A plan for how you practise</h2><p>Prices when billed yearly.</p></div>
+      <div class="say"><h2>A plan for how you practise</h2><p>Prices when billed {NUMBERS.yearlyOffered ? 'yearly' : 'monthly'}.</p></div>
       <ul class="plans">
         {PLANS.map((p) => (
-          <li><a href="/pricing/"><h3>{p.name}</h3><p class="price">{p.yearly ? <>{rupees(p.yearly)} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></a></li>
+          <li><a href="/pricing/"><h3>{p.name}</h3><p class="price">{p.monthly ? <>{rupees(NUMBERS.yearlyOffered ? p.yearly : p.monthly)} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></a></li>
         ))}
       </ul>
       <p class="more"><a href="/pricing/">Compare plans</a></p>
@@ -222,7 +222,7 @@ const progress = [
   </section>
 
   <section class="band deep last">
-    <div class="wrap say"><h2>Start with your next patient</h2><p>Bring in your past visits from Excel, or start fresh. Free for good, up to 50 visits a month.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
+    <div class="wrap say"><h2>Start with your next patient</h2><p>Bring in your past visits from Excel, or start fresh. Free for good, up to {FREE_VISITS} visits a month.</p><p class="act"><a class="btn" href={LINKS.signUp}>Start free</a></p></div>
   </section>
 
   <script is:inline>

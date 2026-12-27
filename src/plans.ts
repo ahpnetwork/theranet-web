@@ -1,29 +1,60 @@
-/** Plans, prices, limits and features. Keep in step with `plans.ts` and `planOffer.ts` in the app. */
-export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
+/** Plans, prices, limits and features. Prices and limits come from the app; the words are written here. */
+import { indiaToday, PLAN_LIST_URL, readPlanNumbers, type PlanCode, type PlanLimits } from './planNumbers';
 
-/**
- * Rupees a month: `yearly` when paid once a year, `monthly` when paid each month. 0 is free. `code` is the app's name
- * for the plan, `limits` the short version for a plan's card on a phone.
- */
+/** Without the app's list the build stops, and the site that is already live stays as it is. */
+async function load() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const answer = await fetch(PLAN_LIST_URL, { signal: AbortSignal.timeout(10_000) });
+      if (!answer.ok) throw new Error(`${PLAN_LIST_URL} answered ${answer.status}`);
+      return readPlanNumbers(await answer.json(), indiaToday());
+    } catch (e) {
+      if (attempt === 4) throw e;
+      await new Promise((r) => setTimeout(r, attempt * 2000));
+    }
+  }
+}
+export const NUMBERS = await load();
+
+export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
+const count = (n: number | null, one: string) => `${n ?? 'unlimited'} ${one}${n === 1 ? '' : 's'}`;
+/** The short version of the limits, for a plan's card on a phone. */
+const inShort = (l: PlanLimits) =>
+  [count(l.therapists, 'therapist'), l.frontDeskLogins !== 0 && count(l.frontDeskLogins, 'front desk login'), l.visitsPerMonth === null ? 'unlimited visits' : `${count(l.visitsPerMonth, 'visit')} a month`].filter(Boolean).join(', ');
+
+/** Rupees a month: `yearly` when paid once a year, `monthly` when paid each month. 0 is free. `code` is the app's name for the plan. */
+const plan = (name: string, code: PlanCode, who: string) => ({ name, code, who, ...NUMBERS.plans[code], limits: inShort(NUMBERS.plans[code].limits) });
+const { lite, clinic } = NUMBERS.plans;
 export const PLANS = [
-  { name: 'Starter', code: 'lite', yearly: 0, monthly: 0, limits: '1 therapist, 50 visits a month', who: 'Students, and freelancers with a few patients' },
-  { name: 'Solo', code: 'solo', yearly: 299, monthly: 429, limits: '1 therapist, 2 front desk logins, unlimited visits', who: 'Freelancers, home care and one-person clinics' },
-  { name: 'Practice', code: 'clinic', yearly: 899, monthly: 1299, limits: '5 therapists, unlimited front desk and visits', who: 'Clinics with 2 to 5 therapists' },
-  { name: 'Practice Pro', code: 'clinic_plus', yearly: 1499, monthly: 2099, limits: '10 therapists, unlimited front desk and visits', who: 'Run your clinic without being there. Control and profit in view, at any team size' },
+  plan('Starter', 'lite', 'Students, and freelancers with a few patients'),
+  plan('Solo', 'solo', 'Freelancers, home care and one-person clinics'),
+  plan('Practice', 'clinic', `Clinics with 2 to ${clinic.limits.therapists} therapists`),
+  plan('Practice Pro', 'clinic_plus', 'Run your clinic without being there. Control and profit in view, at any team size'),
 ];
+
+const YEARLY = NUMBERS.yearlyOffered;
+/** The lowest paid price on offer. */
+export const FROM_PRICE = rupees(YEARLY ? PLANS[1].yearly : PLANS[1].monthly);
+/** Starter's visits, as in "up to 50 visits a month". */
+export const FREE_VISITS = lite.limits.visitsPerMonth;
+export const EXTRA_CLINIC = NUMBERS.extraClinicPercent === 50 ? 'half price' : `${NUMBERS.extraClinicPercent}% of the price`;
+export const LAUNCH_UNTIL = NUMBERS.launchUntil && new Date(NUMBERS.launchUntil).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** One value per plan, smallest plan first. true and false show as a tick and a dash. */
 export interface Row { name: string; about: string; values: (string | boolean)[]; soon?: true }
-const U = 'Unlimited';
 const from = (plan: number, name: string, about: string): Row => ({ name, about, values: PLANS.map((_, i) => i >= plan) });
 
+const limit = (key: keyof PlanLimits, name: string, about: string, soon?: true): Row => ({
+  name, about, soon,
+  values: PLANS.map((p) => { const n = NUMBERS.plans[p.code].limits[key]; return n === null ? 'Unlimited' : n === 0 ? 'None' : String(n); }),
+});
 export const LIMITS: Row[] = [
-  // The login limit is here, not in a row of its own: few clinics reach it, but on Starter and Solo it is one.
-  { name: 'Therapists', about: 'Everyone who treats patients. Logins for owners, managers and therapists: 1 on Starter and Solo, 8 on Practice, 15 on Practice Pro.', values: ['1', '1', '5', '10'] },
-  { name: 'Front desk logins', about: 'Reception staff who book, bill and collect, at no extra cost.', values: ['None', '2', U, U] },
-  { name: 'Visits a month', about: 'Each treatment session you log.', values: ['50', U, U, U] },
-  { name: 'Exercise library', about: 'Exercises you can save for home programs.', values: ['10', U, U, U], soon: true },
-  { name: 'Active home programs', about: 'Programs running at the same time.', values: ['5', U, U, U], soon: true },
+  limit('therapists', 'Therapists', 'Everyone who treats patients. Each one’s login is included.'),
+  limit('officeLogins', 'Office logins', 'For an owner or manager who doesn’t treat patients.'),
+  limit('frontDeskLogins', 'Front desk logins', 'Reception staff who book, bill and collect, at no extra cost.'),
+  limit('visitsPerMonth', 'Visits a month', 'Each treatment session you log.'),
+  limit('exercises', 'Exercise library', 'Exercises you can save for home programs.', true),
+  limit('activeHomePrograms', 'Active home programs', 'Programs running at the same time.', true),
 ];
 
 /** What each plan adds, in the same order as PLANS. */
@@ -62,11 +93,11 @@ export const SOON: Row[] = [
 ];
 
 export const QUESTIONS = [
-  ['Is Starter really free for good?', 'Yes. If you need more than 50 visits a month, move to Solo.'],
+  ['Is Starter really free for good?', `Yes. If you need more than ${FREE_VISITS} visits a month, move to Solo.`],
   ['How do I pay?', 'Choose a plan and create your account. We’ll show you how to pay by UPI, and email you the details. You’re on Starter until your payment reaches us, then we switch your plan on.'],
   ['Can I use TheraNet in another country?', 'Yes. Start free, and choose your currency for your own bills. Our prices are in Indian rupees, so for a paid plan, email us and we’ll agree how you can pay.'],
   ['Can I get a refund?', 'Yes, in full, if you ask within 14 days of your first payment. After that, any unused part becomes credit towards a TheraNet plan.'],
-  ['I have a second clinic. What do I pay?', 'Every clinic after your first is half price. One login opens them all, and each clinic keeps its own plan, patients and records.'],
+  ['I have a second clinic. What do I pay?', `Every clinic after your first is ${EXTRA_CLINIC}. One login opens them all, and each clinic keeps its own plan, patients and records.`],
   ['Can I move to a smaller plan?', 'Yes. Nothing is deleted, but you can’t add more people than it allows.'],
-  ['How long does the yearly price last?', 'It’s a launch price for clinics that join by 30 June 2027. You keep it while you renew on time.'],
+  ...(YEARLY && LAUNCH_UNTIL ? [['How long does the yearly price last?', `It’s a launch price for clinics that join by ${LAUNCH_UNTIL}. You keep it while you renew on time.`]] : []),
 ];

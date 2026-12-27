@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://theranet.in',
   title: 'Physiotherapy clinic software and EMR | TheraNet',
   description:
-    'Assessments, notes, appointments, billing and home visits in one physiotherapy app. Works offline. Free for good, up to 50 visits a month.',
+    'Assessments, notes, appointments, billing and home visits in one physiotherapy app. Works offline, with a plan that stays free for good.',
   /** Keeps search engines away until the site is ready to launch. */
   launched: true,
 };

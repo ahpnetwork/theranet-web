@@ -5,7 +5,7 @@ import bill from '../assets/bill-step.webp';
 import day from '../assets/day.webp';
 import tap from '../assets/note-step.webp';
 import progress from '../assets/progress-step.webp';
-import { FEATURES, LIMITS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
+import { FEATURES, FREE_VISITS, FROM_PRICE, LIMITS, NUMBERS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
 import { signUpLink } from '../site';
 
 const groups: { title: string; rows: Row[] }[] = [
@@ -20,18 +20,19 @@ const steps = [
   { src: progress, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
   { src: bill, title: 'Bill and get paid', text: 'Collect the payment, give a numbered bill, or send a WhatsApp reminder. Bills are from Solo.', alt: 'Unpaid ₹800 visit with its options: give bill, send WhatsApp reminder, set follow-up, edit visit, split revenue and delete' },
 ];
+const yearly = NUMBERS.yearlyOffered;
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(100 - (p.yearly / p.monthly) * 100)));
 ---
 
-<Page title="Physiotherapy software pricing: free up to 50 visits a month | TheraNet" description="Free for good up to 50 visits a month. Paid plans for physiotherapists and clinics from ₹299 a month.">
+<Page title={`Physiotherapy software pricing: free up to ${FREE_VISITS} visits a month | TheraNet`} description={`Free for good up to ${FREE_VISITS} visits a month. Paid plans for physiotherapists and clinics from ${FROM_PRICE} a month.`}>
   <section class="pricing">
     <div class="wrap">
       <div class="pricing-head">
         <div><h1>Plans for solo therapists and clinics</h1><p class="sub">Start free, and move up when your practice grows. Each plan includes everything in the one before.</p></div>
-        <fieldset class="period">
+        <fieldset class="period" hidden={!yearly}>
           <legend class="hide">Show prices</legend>
-          <label><input type="radio" name="period" id="p-year" checked /><span>Yearly <small>save up to {saving}%</small></span></label>
-          <label><input type="radio" name="period" id="p-month" /><span>Monthly</span></label>
+          <label><input type="radio" name="period" id="p-year" checked={yearly} /><span>Yearly <small>save up to {saving}%</small></span></label>
+          <label><input type="radio" name="period" id="p-month" checked={!yearly} /><span>Monthly</span></label>
         </fieldset>
       </div>
 
@@ -39,8 +40,8 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(
         {PLANS.map((p, i) => (
           <article>
             <h2>{p.name}</h2>
-            <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
-            <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
+            <p class="price">{p.monthly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
+            <p class="bill">{p.monthly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
             <p class="who">{p.who}<br /><b>{p.limits}</b></p>
             <a class="btn small" href={signUpLink(p.code, i ? 'yearly' : undefined)}>{i ? `Choose ${p.name}` : 'Start free'}</a>
           </article>
@@ -54,8 +55,8 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(
             {PLANS.map((p, i) => (
               <th scope="col" role="columnheader">
                 <h2>{p.name}</h2><p class="who">{p.who}</p>
-                <p class="price">{p.yearly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
-                <p class="bill">{p.yearly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
+                <p class="price">{p.monthly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
+                <p class="bill">{p.monthly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
                 <a class="btn small" href={signUpLink(p.code, i ? 'yearly' : undefined)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
               </th>
             ))}

@@ -207,6 +207,7 @@ footer nav a { padding-block: 9px; }
 button.btn, .contact .btn { border: 2px solid var(--teal); font: 600 18px 'IBM Plex Sans', system-ui, sans-serif; cursor: pointer; }
 .btn.ghost { background: none; color: var(--ink); }
 .btn.ghost:hover { background: var(--raised); }
+.period[hidden] { display: none; }
 .period label, .topics label { position: relative; cursor: pointer; }
 .period input, .topics input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .period span, .topics span { display: block; border-radius: 99px; padding: 10px 20px; font-size: 16px; font-weight: 600; }
