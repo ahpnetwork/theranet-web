@@ -1,6 +1,6 @@
 /**
  * The plan prices and limits, as the owner sets them in the app's admin panel. The app publishes them at PLAN_LIST_URL.
- * Used twice: when the site is built (`plans.ts`), and by the hourly check that rebuilds it (`worker.ts`).
+ * Used twice: when the site is built (`plans.ts`), and by the check that rebuilds it (`worker.ts`).
  */
 export const PLAN_LIST_URL = 'https://thera-net-three.vercel.app/plans.json';
 

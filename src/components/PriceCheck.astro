@@ -1,0 +1,4 @@
+<script>
+  // Lets the site notice a price change in the app. See `worker.ts`. Nothing on the page waits for it.
+  addEventListener('load', () => void fetch('/price-check').catch(() => {}));
+</script>

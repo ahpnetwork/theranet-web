@@ -1,10 +1,9 @@
 {
-  // Cloudflare serves the built site from dist/. The only server code is the hourly price check.
+  // Cloudflare serves the built site from dist/. The only server code is the price check.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "theranet-web",
   "compatibility_date": "2026-12-01",
   "main": "src/worker.ts",
-  "triggers": { "crons": ["10 * * * *"] },
   "observability": { "enabled": true },
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" }
 }
