@@ -4,8 +4,11 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 @page { margin: 12mm; }
 
 /* The printed grid: 20 points across A4, light shades, grade always written. */
-.pv-print { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 14px; font-size: 10.5px; line-height: 1.15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.pv-print th, .pv-print td { border: 0.5pt solid #9aa3a3; padding: 2px 1px; text-align: center; font-weight: 400; }
+.pv-print { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; margin-top: 14px; font-size: 10.5px; line-height: 1.15; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* Each cell draws its own right and bottom line: Firefox drops shared lines beside shaded cells when it prints. */
+.pv-print th, .pv-print td { border: solid #9aa3a3; border-width: 0 1px 1px 0; background-clip: padding-box; padding: 2px 1px; text-align: center; font-weight: 400; }
+.pv-print .seg, .pv-print .visit, .pv-print th[scope='row'] { border-left-width: 1px; }
+.pv-print thead tr:first-child th { border-top-width: 1px; }
 .pv-print thead th { font-weight: 600; background: #f3f5f5; }
 .pv-print .seg { width: 17%; }
 .pv-print th.seg, .pv-print th[scope='row'] { text-align: left; padding-inline: 5px; }
@@ -17,8 +20,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .pv-print td b { white-space: nowrap; letter-spacing: -0.03em; }
 .pv-print td small { display: block; font-size: 9px; }
 .pv-print .cf { background: #f7f3f9; }
-.pv-print .heavy { border-left: 1.5pt solid #333; }
-.pv-print .group { border-left: 1pt solid #777; }
+.pv-print .heavy { border-left: 2px solid #333; }
+.pv-print .group { border-left: 1px solid #555; }
 .pv-print td.g1 { background: #eef1f2; }
 .pv-print td.g2 { background: #fdf3c9; }
 .pv-print td.g3 { background: #fde68a; }
