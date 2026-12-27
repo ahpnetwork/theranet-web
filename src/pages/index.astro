@@ -126,8 +126,8 @@ const progress = [
       <div class="say"><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
       <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
       <div class="beside swipe">
-        <figure><figcaption>Range of motion</figcaption><Shot src={romWide} phone={rom} alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /></figure>
-        <figure><figcaption>Special tests</figcaption><Shot src={testsWide} phone={tests} alt="Hawkins-Kennedy positive on the right, Empty can and Drop arm negative" /></figure>
+        <figure><figcaption>Range of motion</figcaption><Shot src={romWide} phone={rom} half alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /></figure>
+        <figure><figcaption>Special tests</figcaption><Shot src={testsWide} phone={tests} half alt="Hawkins-Kennedy positive on the right, Empty can and Drop arm negative" /></figure>
       </div>
       <div class="versus">
         {readings.map(([title, points]) => <div><h3>{title}</h3><ul>{points.map((p) => <li>{p}</li>)}</ul></div>)}
@@ -205,8 +205,8 @@ const progress = [
     <div class="wrap">
       <div class="say"><h2>Attendance and leave, tied to your bookings</h2><p>Approve a therapist’s leave, and online booking stops offering those times. On Practice Pro.</p></div>
       <div class="duo swipe">
-        <div><h3>Who’s at work today</h3><p>Arrivals, late starts and absences at a glance.</p><Shot src={attendance} phone={attendancePhone} alt="Today’s attendance: four people in, one of them late, and one on sick leave" /></div>
-        <div><h3>Leave, requested and approved</h3><p>Your team asks, you approve, and balances update.</p><Shot src={leave} phone={leavePhone} alt="Leave for December: approved days, requests to approve and days left" /></div>
+        <div><h3>Who’s at work today</h3><p>Arrivals, late starts and absences at a glance.</p><Shot src={attendance} phone={attendancePhone} half alt="Today’s attendance: four people in, one of them late, and one on sick leave" /></div>
+        <div><h3>Leave, requested and approved</h3><p>Your team asks, you approve, and balances update.</p><Shot src={leave} phone={leavePhone} half alt="Leave for December: approved days, requests to approve and days left" /></div>
       </div>
     </div>
   </section>
