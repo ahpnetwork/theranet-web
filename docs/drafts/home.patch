@@ -507,7 +507,7 @@ index 2bee3e6..9234137 100644
  .asks div { border-top: 1px solid var(--line); padding-block: 18px; }
  .asks dt { font-weight: 600; }
  .asks dd { margin: 6px 0 0; color: var(--soft); }
-+.dues-row { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; }
++.dues-row { grid-template-columns: minmax(0, 1fr) minmax(0, min(520px, 46vw)); align-items: center; gap: 40px; }
 +@media (max-width: 700px) {
 +  .dues-row { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 +  .dues-row > div:first-child { text-align: center; }
