@@ -280,8 +280,8 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
         </section>
       )}
       <section className={card}>
-        <h2 className="font-display text-lg font-semibold">Your charts stay on this device</h2>
-        <p className="mt-2 text-[var(--muted)]">Saved only in this browser, on this device, and never sent anywhere. Clearing it, or a long break in Safari, can delete them, so download a backup often.</p>
+        <h2 className="font-display text-lg font-semibold">Back up your charts</h2>
+        <p className="mt-2 text-[var(--muted)]">Clearing the browser’s data, private browsing, a long break in Safari, or losing or resetting the device deletes them for good, so download a backup often.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" className={pill} disabled={!patients.length} onClick={backup}>Download backup</button>
           <label className={`${pill} inline-flex cursor-pointer items-center focus-within:outline-2`}>Restore a backup
@@ -290,7 +290,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
           {patients.length > 0 && <span className="text-sm text-[var(--muted)]">{backedUp ? `Last backup ${dmy(backedUp.slice(0, 10))}` : 'No backup yet'}</span>}
         </div>
         <p role="status" className="mt-2 text-sm">{message}</p>
-        <p className="mt-2 text-sm text-[var(--muted)]">The backup file holds patient details and isn’t locked. Keep it safe, and restore it to move devices.</p>
+        <p className="mt-2 text-sm text-[var(--muted)]">The backup file holds patient details and isn’t encrypted. Keep it safe, and restore it to move devices.</p>
       </section>
     </div>
   );
