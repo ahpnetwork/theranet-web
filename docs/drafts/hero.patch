@@ -1,0 +1,18 @@
+diff --git a/src/styles/site.css b/src/styles/site.css
+index 2d2098d..66ddffc 100644
+--- a/src/styles/site.css
++++ b/src/styles/site.css
+@@ -578,3 +578,13 @@ details[open] > summary::after { content: '–'; }
+ .mod .plan a { float: none; }
+ @media (max-width: 700px) { .next a { display: flex; width: fit-content; margin: 12px auto 0; } }
+ @media (max-width: 359px) { footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
++/* A tablet held upright: the words first, then the picture, both centred. */
++@media (min-width: 701px) and (max-width: 1000px) and (orientation: portrait) {
++  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; text-align: center; }
++  .hero h1 { font-size: 52px; max-width: 14em; margin-inline: auto; }
++  .hero .sub { margin-inline: auto; }
++  .hero .for { font-size: 18px; }
++  .hero .act { justify-content: center; }
++  .hero .devices { width: min(100%, 720px); margin-inline: auto; }
++}
++.hero .sub { text-wrap: balance; }
