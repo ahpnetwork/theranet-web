@@ -3,9 +3,9 @@ export const SITE = {
   name: 'TheraNet',
   /** The website's own address, without a slash at the end. Change it when the domain is connected. */
   url: 'https://theranet.in',
-  title: 'Physiotherapy clinic software and EMR | TheraNet',
+  title: 'Physiotherapy clinic management software and EMR | TheraNet',
   description:
-    'Assessments, notes, appointments, billing and home visits in one physiotherapy app. Works offline, with a plan that stays free for good.',
+    'Software for physiotherapists and clinics: assessments, session notes, appointments, billing and home visits. Works offline. Free plan available.',
   /** Keeps search engines away until the site is ready to launch. */
   launched: true,
 };

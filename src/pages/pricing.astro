@@ -22,10 +22,12 @@ const steps = [
   { src: bill, title: 'Bill and get paid', text: 'Collect the payment, give a numbered bill, or send a WhatsApp reminder. Bills are from Solo.', alt: 'Unpaid ₹800 visit with its options: give bill, send WhatsApp reminder, set follow-up, edit visit, split revenue and delete' },
 ];
 const yearly = NUMBERS.yearlyOffered;
+const soloUnlimited = NUMBERS.plans.solo.limits.visitsPerMonth === null;
+const description = `Free for good up to ${FREE_VISITS} visits a month, for freelance physiotherapists and students. Solo${soloUnlimited ? ', with unlimited visits,' : ''} is ${FROM_PRICE} a month${yearly ? ' billed yearly' : ''}.`;
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(100 - (p.yearly / p.monthly) * 100)));
 ---
 
-<Page title={`Physiotherapy software pricing: free up to ${FREE_VISITS} visits a month | TheraNet`} description={`Free for good up to ${FREE_VISITS} visits a month. Paid plans for physiotherapists and clinics from ${FROM_PRICE} a month.`}>
+<Page title="Free physiotherapy software for freelancers and students | TheraNet" description={description}>
   <section class="pricing">
     <div class="wrap">
       <div class="pricing-head">
@@ -55,7 +57,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(
             <td class="tip" role="cell">Tap any feature to see what it does.</td>
             {PLANS.map((p, i) => (
               <th scope="col" role="columnheader">
-                <h2>{p.name}</h2><p class="who">{p.who}</p>
+                <h2>{p.name}</h2><p class="who">{p.who}{p.code === 'solo' && soloUnlimited && <><br /><b>Unlimited visits</b></>}</p>
                 <p class="price">{p.monthly ? <><span class="by-year">{rupees(p.yearly)}</span><span class="by-month">{rupees(p.monthly)}</span> <small>a month</small></> : 'Free'}</p>
                 <p class="bill">{p.monthly ? <><span class="by-year">{rupees(p.yearly * 12)} billed yearly</span><span class="by-month">Billed monthly</span></> : 'For good'}</p>
                 <a class="btn small" href={signUpLink(p.code, i ? 'yearly' : undefined)}>{i ? <>Choose<span class="long"> {p.name}</span></> : 'Start free'}</a>
