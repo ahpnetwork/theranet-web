@@ -38,7 +38,7 @@ export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 
   /** City whose courts hear disputes. */
   courts: 'Hyderabad',
 };
-export const LEGAL_UPDATED = '27 December 2026';
+export const LEGAL_UPDATED = '28 December 2026';
 
 if (SITE.launched && Object.values(LEGAL).includes(null)) throw new Error('Fill in LEGAL in src/site.ts before launch.');
 
