@@ -34,8 +34,13 @@ const about = {
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">
-        <p><b>{SITE.name}</b>, physiotherapy clinic software and EMR. App screens are real; the clinic and patients shown are invented.</p>
-        <nav aria-label="Footer">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a href="/fm/">Free FM chart</a><a href="/physiotherapy-billing-software/">Billing</a><a href="/physiotherapy-home-visit-software/">Home visits</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={LINKS.signIn}>Sign in</a></nav>
+        <p class="about"><b>{SITE.name}</b>Physiotherapy clinic software and EMR.</p>
+        <nav aria-label="Footer">
+          <div><h2>Product</h2>{NAV.filter((l) => l.href !== '/contact/').map((l) => <a href={l.href}>{l.label}</a>)}</div>
+          <div><h2>Explore</h2><a href="/fm/">Free FM chart</a><a href="/physiotherapy-billing-software/">Billing</a><a href="/physiotherapy-home-visit-software/">Home visits</a></div>
+          <div><h2>Company</h2><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={LINKS.signIn}>Sign in</a></div>
+        </nav>
+        <p class="note">App screens are real; the clinic and patients shown are invented.</p>
       </div>
     </footer>
   </body>
