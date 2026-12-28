@@ -11,7 +11,7 @@ const large = await getImage({ src, format: 'webp' });
 
 <div class:list={['shot', cls]}>
   <picture>
-    {small && <source media={`(max-width: ${half ? 1000 : 700}px)`} srcset={small.src} width={phone!.width} height={phone!.height} />}
+    {small && <source media={`(max-width: ${half ? 1200 : 700}px)`} srcset={small.src} width={phone!.width} height={phone!.height} />}
     <img src={large.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" />
   </picture>
 </div>

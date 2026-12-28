@@ -34,11 +34,17 @@ import { FREE_VISITS, NUMBERS, PLANS, rupees } from '../plans';
 import { LINKS } from '../site';
 
 /** Checked in the app's migrations and Supabase's security pages. Encryption at rest covers the server, not offline copies on a device. */
+const specs = [
+  ['AES-256', 'Encryption at rest', 'Every record in our database.'],
+  ['TLS 1.2+', 'Encryption in transit', 'Between your device and our servers.'],
+  ['RLS', 'Row-level security', 'The database returns only your own clinic’s records.'],
+  ['SOC 2 Type 2', 'Audited hosting', 'Our database host, Supabase, is audited yearly.'],
+];
 const protection = [
-  ['Clinics kept apart', 'The database checks every request and returns only your own clinic’s records.', 'Only your own clinic’s records'],
-  ['Encryption', 'Records are encrypted in our database and whenever they travel.', 'In our database and on the way'],
   ['Role-based access', 'Each login can do only what its role allows, enforced by the database.', 'Enforced by the database'],
   ['Change history', 'Edits to patients, visits and notes are logged, with who made them and when.', 'Who edited what, and when'],
+  ['Data location', 'The database is in Mumbai, India.', 'Mumbai, India'],
+  ['Your data', 'Download your patient records at any time.', 'Download it any time'],
 ];
 /** Matches the app's database rules for each role. Check them before changing a word here. */
 const access = [
@@ -118,7 +124,7 @@ const progress = [
   <section class="band deep">
     <div class="wrap">
       <div class="say"><p class="for">Measure</p><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
-      <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
+      <Shot class="kg" src={kg} phone={kgPhone} half alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
       <div class="beside swipe">
         <figure><figcaption>Range of motion</figcaption><Shot src={romWide} phone={rom} half alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /></figure>
         <figure><figcaption>Special tests</figcaption><Shot src={testsWide} phone={tests} half alt="Hawkins-Kennedy positive on the right, Empty can and Drop arm negative" /></figure>
@@ -178,7 +184,7 @@ const progress = [
       <div class="say"><p class="for">Review</p><h2>Your clinic’s performance, at a glance</h2><p>Monthly profit, therapist performance and referral sources.</p></div>
       <div class="insights swipe">
         <div><h3>Monthly profit</h3><p>After salaries and overheads. On Practice Pro.</p><Shot src={profit} phone={profitPhone} alt="Monthly profit for November: ₹2,35,200 revenue, less ₹1,09,000 for the team and ₹62,000 of overheads, leaves ₹64,200" /></div>
-        <div><h3>Referral sources</h3><p>Where your new patients come from.</p><Shot src={referrals} phone={referralsPhone} alt="Referral sources: word of mouth 31%, doctor referral 31%, online 19%, hospital referral 10%, walk-in 9%" /></div>
+        <div><h3>Referral sources</h3><p>New patients by source.</p><Shot src={referrals} phone={referralsPhone} alt="Referral sources: word of mouth 31%, doctor referral 31%, online 19%, hospital referral 10%, walk-in 9%" /></div>
         <div class="wide"><h3>Therapist performance</h3><p>Visits, utilisation, repeat visits and earnings. On Practice and above.</p><Shot src={teamNumbers} phone={teamNumbersPhone} alt="Team performance for four therapists: visits a day, utilisation, repeat visits, packages and net share" /></div>
       </div>
     </div>
@@ -186,12 +192,12 @@ const progress = [
 
   <section class="band raised" id="security">
     <div class="wrap">
-      <div class="say"><h2>Your patients’ records, protected</h2><p>Access rules are enforced by the database, not only the app.</p></div>
+      <div class="say"><h2>Your patients’ records, protected</h2><p>Encrypted, separated by clinic, and logged.</p></div>
+      <ul class="specs">{specs.map(([code, name, what]) => <li><b>{code}</b><h3>{name}</h3><p>{what}</p></li>)}</ul>
       <div class="guard">
-        <div class="how"><h3>How it is protected</h3><dl>{protection.map(([name, what, short]) => <div><dt>{name}</dt><dd><span class="long">{what}</span><span class="short-text">{short}</span></dd></div>)}</dl></div>
+        <div class="how"><h3>Access and audit trail</h3><dl>{protection.map(([name, what, short]) => <div><dt>{name}</dt><dd><span class="long">{what}</span><span class="short-text">{short}</span></dd></div>)}</dl></div>
         <details class="fold" open><summary><h3>Who can access what</h3></summary><dl>{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl></details>
       </div>
-      <p class="assure"><span>Database in Mumbai, India</span><span>Hosted on Supabase, audited yearly to SOC 2 Type 2</span><span>Your patient records to download, any time</span></p>
       <p class="more"><a href="/privacy/">Read how we protect your data</a></p>
     </div>
   </section>
