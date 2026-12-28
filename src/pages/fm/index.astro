@@ -37,10 +37,26 @@ const tool = {
       </div>
     </header>
     <main class="mx-auto max-w-6xl px-4 py-5"><FmTool client:only="react" picture={{ wide: grid.src, narrow: gridPhone.src }}><div slot="fallback" class="py-10 text-center"><h1 class="font-display text-3xl font-semibold tracking-tight tab:text-4xl">Free FM chart</h1><p class="mt-3 text-[var(--muted)]">Grade the points, plan the sequence, re-check. No account needed.</p></div></FmTool></main>
-    <footer class="mx-auto max-w-3xl px-4 pt-10 pb-8 text-sm text-[var(--muted)] print:hidden">
-      <p>The chart records your findings. Clinical decisions stay with you.</p>
-      <p class="mt-1">An independent tool, not affiliated with the Fascial Manipulation Association.</p>
-      <nav aria-label="Footer" class="mt-3 flex flex-wrap gap-x-6"><a class="py-3 underline" href="/privacy/">Privacy</a><a class="py-3 underline" href="/terms/">Terms</a><a class="py-3 underline" href="/contact/">Contact</a></nav>
+    <footer class="mx-auto max-w-3xl px-4 pt-10 pb-10 text-sm leading-relaxed text-[var(--muted)] print:hidden">
+      <h2 class="font-display text-base font-semibold text-[var(--ink)]">About this chart</h2>
+      <p class="mt-2">This is an independent tool. It is not affiliated with, endorsed by or approved by the Fascial Manipulation Association.</p>
+      <p class="mt-2">Fascial Manipulation is the method developed by Luigi Stecco. Its names and terms, such as segments, centres of coordination and centres of fusion, are used here only to record findings. The chart doesn’t teach the method and is meant for physiotherapists trained in it.</p>
+      <h3 class="mt-5 font-semibold text-[var(--ink)]">Your data stays on your device</h3>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>There’s no account, no server and no cloud storage. Everything you enter is saved only in this browser, on this device.</li>
+          <li>No copy or backup is kept anywhere else, so no one else can see, recover or delete your records.</li>
+          <li>Clearing the browser’s data, using private browsing, or losing or resetting the device deletes the records for good. To keep a copy, use Download backup and store the file safely. The file isn’t encrypted.</li>
+          <li>This page counts visits without cookies, using Cloudflare Web Analytics. Nothing you enter in the chart is sent.</li>
+        </ul>
+      <h3 class="mt-5 font-semibold text-[var(--ink)]">Terms of use</h3>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>The chart is free to use, with no account.</li>
+          <li>It records your findings and gives no diagnosis or clinical advice. Any pattern or sequence it shows comes only from the points you graded and is an aid to your own reasoning. Clinical decisions stay with you.</li>
+          <li>You’re responsible for the patient details you enter, and for having the patient’s consent to record them.</li>
+          <li>The chart is provided as it is, without any warranty. Its maker isn’t responsible for lost records or for decisions made using it.</li>
+          <li>The chart may change or be withdrawn.</li>
+        </ul>
+      <nav aria-label="Footer" class="mt-4 flex flex-wrap gap-x-6"><a class="py-3 underline" href="/privacy/">Privacy</a><a class="py-3 underline" href="/terms/">Terms</a><a class="py-3 underline" href="/contact/">Contact</a></nav>
     </footer>
     <noscript><p class="p-6 text-center">The chart needs JavaScript turned on.</p></noscript>
   </body>
