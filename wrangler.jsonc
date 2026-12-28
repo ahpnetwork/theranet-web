@@ -7,5 +7,7 @@
   // Settings saved in the Cloudflare dashboard stay when the site is published.
   "keep_vars": true,
   "observability": { "enabled": true },
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
+  // Cloudflare's preview builds for pull requests need this section, even when empty.
+  "previews": {}
 }
