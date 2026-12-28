@@ -23,11 +23,14 @@ const steps = [
 ];
 const yearly = NUMBERS.yearlyOffered;
 const soloUnlimited = NUMBERS.plans.solo.limits.visitsPerMonth === null;
-const description = `Free for good up to ${FREE_VISITS} visits a month, for freelance physiotherapists and students. Solo${soloUnlimited ? ', with unlimited visits,' : ''} is ${FROM_PRICE} a month${yearly ? ' billed yearly' : ''}.`;
+const clinicFrom = rupees(yearly ? PLANS[2].yearly : PLANS[2].monthly);
+const description = `Free for good up to ${FREE_VISITS} visits a month. Solo${soloUnlimited ? ', with unlimited visits,' : ''} is ${FROM_PRICE} a month, and clinic plans for teams start at ${clinicFrom}${yearly ? ', billed yearly' : ''}. Prices in rupees, pay by UPI.`;
+/** Tells search engines the questions and answers below. Only what is on the page. */
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QUESTIONS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(100 - (p.yearly / p.monthly) * 100)));
 ---
 
-<Page title="Free physiotherapy software for freelancers and students | TheraNet" description={description}>
+<Page title="Physiotherapy software pricing: free plan, solo and clinic plans | TheraNet" description={description} schema={faq}>
   <section class="pricing">
     <div class="wrap">
       <div class="pricing-head">

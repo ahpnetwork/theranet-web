@@ -2,7 +2,7 @@
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
 import bill from '../assets/bill-step.webp';
-import { FREE_VISITS, FROM_PRICE } from '../plans';
+import { FREE_VISITS, FROM_PRICE, NUMBERS } from '../plans';
 import { signUpLink } from '../site';
 
 const does = [
@@ -12,7 +12,7 @@ const does = [
   ['Part payments and dues', 'Know who still owes, and send a WhatsApp reminder.'],
 ];
 const questions = [
-  ['Is billing free?', `Packages, part payments, dues and the cash book are on every plan. Numbered bills and receipts are from Solo, ${FROM_PRICE} a month billed yearly.`],
+  ['Is billing free?', `Packages, part payments, dues and the cash book are on every plan. Numbered bills and receipts are from Solo, ${FROM_PRICE} a month${NUMBERS.yearlyOffered ? ' billed yearly' : ''}.`],
   ['Where does the money go?', 'Straight to your own account. TheraNet doesn’t take the payment or a share of it.'],
 ];
 ---
