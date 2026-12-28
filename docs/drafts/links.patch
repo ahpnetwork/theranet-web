@@ -19,7 +19,7 @@ index 79c4543..e5ea957 100644
      </footer>
    </body>
 diff --git a/src/styles/site.css b/src/styles/site.css
-index 2fcb14c..1a927bb 100644
+index 2fcb14c..2d2098d 100644
 --- a/src/styles/site.css
 +++ b/src/styles/site.css
 @@ -152,10 +152,13 @@ img, picture { display: block; width: 100%; height: auto; }
@@ -45,11 +45,11 @@ index 2fcb14c..1a927bb 100644
    .steps img { aspect-ratio: auto; }
  
 +  footer .wrap { grid-template-columns: minmax(0, 1fr); }
-+  footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  footer nav { gap: 20px 12px; }
    footer nav a { padding-block: 11px; }
  }
  @media (min-width: 701px) and (max-width: 1000px) { .pricing .who { min-height: 120px; } }
-@@ -563,3 +568,12 @@ details[open] > summary::after { content: '–'; }
+@@ -563,3 +568,13 @@ details[open] > summary::after { content: '–'; }
    .gain { grid-template-rows: repeat(6, auto); row-gap: 0; }
    .gain > div { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
  }
@@ -62,3 +62,4 @@ index 2fcb14c..1a927bb 100644
 +.mod .plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 +.mod .plan a { float: none; }
 +@media (max-width: 700px) { .next a { display: flex; width: fit-content; margin: 12px auto 0; } }
++@media (max-width: 359px) { footer nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
