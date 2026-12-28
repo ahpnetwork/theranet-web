@@ -82,7 +82,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
       if (unreadable) setProblem(`${unreadable} saved patient${unreadable === 1 ? '' : 's'} could not be opened. Nothing was deleted.`);
     } catch {
       setPatients([]);
-      setProblem('This browser is not letting us save. You can try the chart, but it will be lost when you close this page.');
+      setProblem('This browser is not letting the chart save. You can try the chart, but it will be lost when you close this page.');
     }
     // Another tab saved or deleted a patient: follow it.
     const follow = (e: StorageEvent) => {
@@ -281,7 +281,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
       )}
       <section className={card}>
         <h2 className="font-display text-lg font-semibold">Your charts stay on this device</h2>
-        <p className="mt-2 text-[var(--muted)]">Saved only in this browser, never sent to us. Clearing it, or a long break in Safari, can delete them, so download a backup often.</p>
+        <p className="mt-2 text-[var(--muted)]">Saved only in this browser, on this device, and never sent anywhere. Clearing it, or a long break in Safari, can delete them, so download a backup often.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" className={pill} disabled={!patients.length} onClick={backup}>Download backup</button>
           <label className={`${pill} inline-flex cursor-pointer items-center focus-within:outline-2`}>Restore a backup
