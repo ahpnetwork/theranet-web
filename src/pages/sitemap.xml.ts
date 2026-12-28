@@ -1,6 +1,6 @@
 import { SITE } from '../site';
 
-const pages = ['/', '/modules/', '/pricing/', '/contact/', '/fm/', '/physiotherapy-billing-software/', '/physiotherapy-home-visit-software/', '/privacy/', '/terms/'];
+const pages = ['/', '/modules/', '/pricing/', '/contact/', '/fm/', '/physiotherapy-billing-software/', '/physiotherapy-home-visit-software/', '/privacy/', '/terms/', '/dpa/'];
 
 export const GET = () =>
   new Response(

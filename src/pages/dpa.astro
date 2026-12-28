@@ -1,0 +1,61 @@
+---
+import Fill from '../components/Fill.astro';
+import Legal from '../layouts/Legal.astro';
+import { BACKUP_DAYS, CONTACT, LEGAL } from '../site';
+
+const short = [
+  'Your clinic decides what patient data to keep and why. We store and process it only to run TheraNet for you.',
+  'We never sell patient records, use them for ads or train AI on them.',
+  'If a breach affects your data, we tell your admin within 24 hours of confirming it.',
+  'You can download your data at any time, and we delete it when you delete your clinic.',
+];
+---
+
+<Legal title="Data processing agreement" description="How TheraNet handles the patient records a clinic keeps in it, under India’s Digital Personal Data Protection Act, 2023." short={short}>
+  <p>This agreement is between your clinic (“you”) and <Fill value={LEGAL.owner} need="name of the person or company" />, who runs TheraNet (“we”). It is part of our <a href="/terms/">terms</a> and covers the personal data you keep in TheraNet. It applies when you accept the terms, or 30 days after we tell clinics that joined before it.</p>
+
+  <h2>1. Roles</h2>
+  <p>You decide why and how patient data is collected, so you are the Data Fiduciary under the Digital Personal Data Protection Act, 2023. We store and process it only to provide TheraNet to you, so we are your Data Processor. Until the Act’s main duties begin on 13 May 2027, we also treat health data as sensitive personal data under the Information Technology Act’s 2011 rules.</p>
+
+  <h2>2. What we process</h2>
+  <ul>
+    <li><strong>People:</strong> your patients, and your staff who use TheraNet.</li>
+    <li><strong>Data:</strong> names, contact details, age, sex and date of birth; health conditions, assessments, clinical notes, exercise programs and scores; appointments, visits, bills and payments; staff logins, roles, attendance and pay records.</li>
+    <li><strong>Purpose:</strong> running TheraNet for you, keeping it secure, fixing faults and meeting legal duties.</li>
+    <li><strong>How long:</strong> while your clinic uses TheraNet, then as section 9 says.</li>
+  </ul>
+
+  <h2>3. Your instructions</h2>
+  <p>We process your data only on your instructions. Your use of TheraNet’s features and settings is your instruction. We don’t sell patient records, use them for advertising or use them to train AI. If we think an instruction breaks the law, we’ll tell you.</p>
+
+  <h2>4. Your duties</h2>
+  <p>You give patients the notice the law requires, and get consent where it is needed. You keep records accurate and answer patients’ requests. You give TheraNet access only to staff who need it, and remove people who leave.</p>
+
+  <h2>5. Confidentiality and access</h2>
+  <p>Only the person who runs TheraNet, and anyone we bind to confidentiality, may access your data. We open your records only when you ask for help, to fix a fault, or to meet a legal duty. Each access is logged, and you can ask for the log.</p>
+
+  <h2>6. Security</h2>
+  <ul>
+    <li>Encrypted connections (TLS) and encrypted storage (AES-256)</li>
+    <li>Each clinic’s data kept apart by rules in the database itself</li>
+    <li>Logins and roles controlled by your clinic’s admins</li>
+    <li>Logs of changes and access, kept for one year</li>
+    <li>Backups, so the service can recover from a fault</li>
+    <li>Regular review of database security warnings, with prompt fixes</li>
+  </ul>
+
+  <h2>7. Other services we use</h2>
+  <p>You allow us to use the services listed on our <a href="/privacy/">privacy page</a>, including Supabase, whose database is in Mumbai. Each must protect the data at least as well as this agreement does. We’ll give your admin at least 30 days’ notice before adding a service that stores patient records. If you object, you may leave and download your data first. Some of these services may process data outside India. We won’t send data to any country the Government of India restricts.</p>
+
+  <h2>8. Breaches</h2>
+  <p>If we confirm a breach affecting your data, we’ll tell your admin within 24 hours: what happened, what data and how many people it affects, and what we’re doing about it. We’ll help you tell patients and the Data Protection Board of India, and report to CERT-In where the law requires.</p>
+
+  <h2>9. When you leave</h2>
+  <p>You can download your data at any time. When you delete your clinic, we delete its data from our live database straight away, and backup copies are gone within {BACKUP_DAYS} days. Logs are kept for one year, or longer if a law requires it.</p>
+
+  <h2>10. Help and checks</h2>
+  <p>We’ll help you answer patients’ requests to see, correct or erase their data, mainly through the app’s own tools. If a patient writes to us, we’ll pass the request to you within 7 days. Once a year, or after a breach, you may ask us in writing how we meet this agreement, and we’ll answer within 30 days.</p>
+
+  <h2>11. General</h2>
+  <p>The limits on responsibility in our terms apply to this agreement, except where the law doesn’t allow them. Where this agreement and the terms differ about personal data, this agreement applies. Indian law applies, and the courts in <Fill value={LEGAL.courts} need="city" /> hear any dispute. We’ll give at least 30 days’ notice of any change. Questions: <a href={`mailto:${CONTACT.privacy}`}>{CONTACT.privacy}</a>.</p>
+</Legal>

@@ -39,6 +39,8 @@ export const LEGAL: Record<'owner' | 'address' | 'grievance' | 'dataLocation' | 
   courts: 'Hyderabad',
 };
 export const LEGAL_UPDATED = '28 December 2026';
+/** Days until backup copies of deleted data are gone. Interim default suggested on 28 Dec 2026: check it against the Supabase plan. */
+export const BACKUP_DAYS = 30;
 
 if (SITE.launched && Object.values(LEGAL).includes(null)) throw new Error('Fill in LEGAL in src/site.ts before launch.');
 
