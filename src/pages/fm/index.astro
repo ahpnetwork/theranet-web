@@ -37,27 +37,34 @@ const tool = {
       </div>
     </header>
     <main class="mx-auto max-w-6xl px-4 py-5"><FmTool client:only="react" picture={{ wide: grid.src, narrow: gridPhone.src }}><div slot="fallback" class="py-10 text-center"><h1 class="font-display text-3xl font-semibold tracking-tight tab:text-4xl">Free FM chart</h1><p class="mt-3 text-[var(--muted)]">Grade the points, plan the sequence, re-check. No account needed.</p></div></FmTool></main>
-    <footer class="mx-auto max-w-2xl px-4 pt-10 pb-12 print:hidden">
-      <section aria-labelledby="about-chart" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-base leading-7 text-[var(--ink)] tab:p-8 tab:text-[17px]">
-        <h2 id="about-chart" class="font-display text-xl font-semibold tracking-tight tab:text-2xl">About this chart</h2>
-        <p class="mt-3">This is an independent tool. It is not affiliated with, endorsed by or approved by the Fascial Manipulation Association.</p>
-        <p class="mt-3">Fascial Manipulation is the method developed by Luigi Stecco. Its names and terms, such as segments, centres of coordination and centres of fusion, are used here only to record findings. The chart doesn’t teach the method and is meant for physiotherapists trained in it.</p>
-        <h3 class="font-display mt-8 border-t border-[var(--border)] pt-6 text-lg font-semibold tracking-tight">Your data stays on your device</h3>
-        <ul class="mt-3 list-disc space-y-2 pl-5 marker:text-[var(--teal)]">
-          <li class="pl-1">There’s no account, no server and no cloud storage. Everything you enter is saved only in this browser, on this device.</li>
-          <li class="pl-1">No copy or backup is kept anywhere else, so no one else can see, recover or delete your records. To keep your own copy, use Download backup above.</li>
-          <li class="pl-1">This page counts visits without cookies, using Cloudflare Web Analytics. Nothing you enter in the chart is sent.</li>
-        </ul>
-        <h3 class="font-display mt-8 border-t border-[var(--border)] pt-6 text-lg font-semibold tracking-tight">Terms of use</h3>
-        <ul class="mt-3 list-disc space-y-2 pl-5 marker:text-[var(--teal)]">
-          <li class="pl-1">The chart is free to use.</li>
-          <li class="pl-1">It records your findings and gives no diagnosis or clinical advice. Any pattern or sequence it shows comes only from the points you graded and is an aid to your own reasoning. Clinical decisions stay with you.</li>
-          <li class="pl-1">You’re responsible for the patient details you enter, and for having the patient’s consent to record them.</li>
-          <li class="pl-1">The chart is provided as it is, without any warranty. Its maker isn’t responsible for lost records or for decisions made using it.</li>
-          <li class="pl-1">The chart may change or be withdrawn.</li>
-        </ul>
+    <footer class="mx-auto max-w-[50rem] space-y-6 px-4 pt-6 pb-12 text-base leading-[1.6] text-[var(--ink)] print:hidden">
+      <hr class="mb-10 border-[var(--border)]" />
+      <div class="grid gap-6 tab:grid-cols-2">
+        <section aria-labelledby="about-chart" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+          <h2 id="about-chart" class="font-display text-lg font-semibold">About this chart</h2>
+          <p class="mt-2.5">This is an independent tool. It is not affiliated with, endorsed by or approved by the Fascial Manipulation Association.</p>
+          <p class="mt-3">Fascial Manipulation is the method developed by Luigi Stecco. Its names and terms, such as segments, centres of coordination and centres of fusion, are used here only to record findings. The chart doesn’t teach the method and is meant for physiotherapists trained in it.</p>
+        </section>
+        <section aria-labelledby="chart-data" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+          <h2 id="chart-data" class="font-display text-lg font-semibold">Your data stays on your device</h2>
+          <ul class="mt-2.5 list-disc space-y-2.5 pl-5">
+            <li>There’s no account, no server and no cloud storage. Everything you enter is saved only in this browser, on this device.</li>
+            <li>No copy or backup is kept anywhere else, so no one else can see, recover or delete your records. To keep your own copy, use Download backup above.</li>
+            <li>This page counts visits without cookies, using Cloudflare Web Analytics. Nothing you enter in the chart is sent.</li>
+          </ul>
+        </section>
+      </div>
+      <section aria-labelledby="chart-terms" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
+        <h2 id="chart-terms" class="font-display text-lg font-semibold">Terms of use</h2>
+        <ol class="mt-2.5 max-w-[45rem] list-decimal space-y-2.5 pl-5">
+            <li>The chart is free to use.</li>
+            <li>It records your findings and gives no diagnosis or clinical advice. Any pattern or sequence it shows comes only from the points you graded and is an aid to your own reasoning. Clinical decisions stay with you.</li>
+            <li>You’re responsible for the patient details you enter, and for having the patient’s consent to record them.</li>
+            <li>The chart is provided as it is, without any warranty. Its maker isn’t responsible for lost records or for decisions made using it.</li>
+            <li>The chart may change or be withdrawn.</li>
+        </ol>
       </section>
-      <nav aria-label="Footer" class="mt-4 flex flex-wrap gap-x-6 px-1 text-sm text-[var(--muted)]"><a class="py-3 underline underline-offset-4 hover:text-[var(--teal)]" href="/privacy/">Privacy</a><a class="py-3 underline underline-offset-4 hover:text-[var(--teal)]" href="/terms/">Terms</a><a class="py-3 underline underline-offset-4 hover:text-[var(--teal)]" href="/contact/">Contact</a></nav>
+      <nav aria-label="Footer" class="mt-2 flex flex-wrap justify-center gap-x-6 text-sm text-[var(--muted)]"><a class="py-3 underline underline-offset-4 hover:text-[var(--teal)]" href="/privacy/">Privacy</a><a class="py-3 underline underline-offset-4 hover:text-[var(--teal)]" href="/terms/">Terms</a><a class="py-3 underline underline-offset-4 hover:text-[var(--teal)]" href="/contact/">Contact</a></nav>
     </footer>
     <noscript><p class="p-6 text-center">The chart needs JavaScript turned on.</p></noscript>
   </body>
