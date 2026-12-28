@@ -4,6 +4,7 @@ import HeroScreens from '../components/HeroScreens.astro';
 import BodyMap from '../components/BodyMap.astro';
 import Shot from '../components/Shot.astro';
 import Page from '../layouts/Page.astro';
+import billing from '../assets/billing.webp';
 import booking from '../assets/booking.webp';
 import profit from '../assets/profit.webp';
 import profitPhone from '../assets/profit-phone.webp';
@@ -34,8 +35,8 @@ import { LINKS } from '../site';
 
 /** Checked in the app's migrations and Supabase's security pages. Encryption at rest covers the server, not offline copies on a device. */
 const protection = [
-  ['Row-level security (RLS)', 'The database checks every request and returns only your own clinic’s records.', 'Only your own clinic’s records'],
-  ['Encryption', 'AES-256 for records stored in our database, and TLS whenever they travel.', 'AES-256 in our database, TLS on the way'],
+  ['Clinics kept apart', 'The database checks every request and returns only your own clinic’s records.', 'Only your own clinic’s records'],
+  ['Encryption', 'Records are encrypted in our database and whenever they travel.', 'In our database and on the way'],
   ['Role-based access', 'Each login can do only what its role allows, enforced by the database.', 'Enforced by the database'],
   ['Change history', 'Edits to patients, visits and notes are logged, with who made them and when.', 'Who edited what, and when'],
 ];
@@ -46,15 +47,11 @@ const access = [
   ['Front desk', 'Schedule, visits and payments. They can open and print completed notes, not write them.'],
   ['Other clinics', 'No access. They can’t see your patients, and you can’t see theirs.'],
 ];
-const readings: [string, string[]][] = [
-  ['Kept in a separate app', ['Strength apart from your notes', 'Symmetry worked out by hand', 'No full picture at review']],
-  ['Kept in TheraNet', ['Beside range, tests and pain', 'Symmetry worked out for you', 'Every visit in one record']],
-];
 /** Bars are a share of the other side, except SPADI, which is out of 100. */
 /** The answer in each row must stay true of the app. */
 const gaps = [
-  ['Forms made for doctors, not for examining movement', 'Body chart, range, strength and special tests'],
-  ['Writing the same story at every visit', 'History and complaint carry forward to the follow-up'],
+  ['Forms not designed for movement assessment', 'Body chart, range, strength and special tests'],
+  ['Rewriting the history at every visit', 'History and complaint carry forward to the follow-up'],
   ['Typing long notes after each patient', 'Your taps become clinical sentences and tables'],
   ['Packages counted by hand', 'Sessions used and money due follow each visit'],
   ['Losing work on a weak connection', 'Visits save on your device and sync later'],
@@ -100,14 +97,14 @@ const progress = [
 
   <section class="band" id="therapists">
     <div class="wrap">
-      <div class="say"><p class="for">For therapists</p><h2>Your patient’s clinical picture in one chart</h2><p>Symptoms, history and findings fill in on the body chart as you assess.</p></div>
+      <div class="say"><p class="for">For therapists: assess</p><h2>Your patient’s clinical picture in one chart</h2><p>Symptoms, history and findings fill in on the body chart as you assess.</p></div>
       <div class="chart"><BodyMap /></div>
     </div>
   </section>
 
   <section class="band raised">
     <div class="wrap">
-      <div class="say"><h2>You tap. It writes.</h2><p>The complaint and history, in clear clinical sentences.</p></div>
+      <div class="say"><p class="for">Document</p><h2>You tap. It writes.</h2><p>The complaint and history, in clear clinical sentences.</p></div>
       <div class="pair">
         <Shot src={story} phone={storyPhone} alt="Symptoms, onset, duration and episode chosen by tapping" />
         <div class="written">
@@ -120,25 +117,18 @@ const progress = [
 
   <section class="band deep">
     <div class="wrap">
-      <div class="say"><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
+      <div class="say"><p class="for">Measure</p><h2>Your dynamometer readings, in the patient’s record</h2><p>Enter each trial from any handheld dynamometer. TheraNet compares both sides and tracks the change at every visit.</p></div>
       <Shot src={kg} phone={kgPhone} alt="Deltoid strength: three trials a side, 9.4 against 11.2 kilograms, 84% symmetry, and last visit’s 5.6 kilograms" />
       <div class="beside swipe">
         <figure><figcaption>Range of motion</figcaption><Shot src={romWide} phone={rom} half alt="Shoulder flexion: right 145 degrees, left 170, right 25 degrees less" /></figure>
         <figure><figcaption>Special tests</figcaption><Shot src={testsWide} phone={tests} half alt="Hawkins-Kennedy positive on the right, Empty can and Drop arm negative" /></figure>
       </div>
-      <div class="versus">
-        {readings.map(([title, points]) => <div><h3>{title}</h3><ul>{points.map((p) => <li>{p}</li>)}</ul></div>)}
-      </div>
     </div>
-  </section>
-
-  <section class="next">
-    <p class="wrap"><b>Coming soon:</b> home exercises, return to sport testing and inpatient care. <a href="/modules/">See the modules</a></p>
   </section>
 
   <section class="band raised">
     <div class="wrap">
-      <div class="say"><h2>Show patients how far they’ve come</h2><p>The same tests, six weeks apart.</p></div>
+      <div class="say"><p class="for">Re-assess</p><h2>Progress you can measure</h2><p>Baseline and <span style="white-space: nowrap">re-assessment</span>, six weeks apart.</p></div>
       <div class="gain swipe">
         {progress.map((p) => (
           <div>
@@ -154,32 +144,21 @@ const progress = [
 
   <section class="band">
     <div class="wrap">
-      <div class="say"><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
+      <div class="say"><p class="for">Report</p><h2>Your notes become the report</h2><p>Ready to print for the patient, surgeon or insurer. On Solo and above.</p></div>
       <Shot class="report" src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" />
     </div>
   </section>
 
   <section class="deep offline">
     <div class="wrap split">
-      <div><h2>No signal? Keep going.</h2><p class="sub">Home visits save on your phone and sync when you’re back online.</p><p class="more left"><a href="/physiotherapy-home-visit-software/">Home visit software</a></p></div>
+      <div><p class="for">On the move</p><h2>Home visits, with or without signal</h2><p class="sub">Visits and notes save on your phone and sync when you’re back online.</p><p class="more left"><a href="/physiotherapy-home-visit-software/">Home visit software</a></p></div>
       <div class="phone"><Shot src={offline} alt="Phone showing an offline message above three home visits with addresses" /></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="say"><h2>Free FM chart</h2><p>Grade the points, find the pattern, plan the sequence. No account needed.</p></div>
-      <div class="fm-pics swipe">
-      <Shot class="fm-grid" src={fmGrid} phone={fmGridPhone} alt="Palpation grid for scapula, shoulder and elbow with graded and treated points on both sides" />
-      <Shot class="fm-seq" src={fmSeq} phone={fmSeqPhone} alt="Detected pattern, an anterior sequence on the right, with points in treatment order" />
-      </div>
-      <p class="act center"><a class="btn" href="/fm/">Open the FM chart</a></p>
     </div>
   </section>
 
   <section class="band raised" id="clinics">
     <div class="wrap">
-      <div class="say"><p class="for">For clinics</p><h2>Your whole team’s day, on one screen</h2><p>Add your booking link to Google Maps or your website. Requests come to the app, and you confirm. On Solo and above.</p></div>
+      <div class="say"><p class="for">For clinics: schedule</p><h2>Your whole team’s day, on one screen</h2><p>Every therapist’s schedule side by side, with online booking requests to confirm. Online booking is on Solo and above.</p></div>
       <div class="booked">
         <Shot src={schedule} phone={schedulePhone} alt="Day schedule with a colour for each of four therapists and their appointments" />
         <div class="phone"><Shot src={booking} alt="Clinic booking page on a patient’s phone, showing days and free times" /></div>
@@ -187,20 +166,27 @@ const progress = [
     </div>
   </section>
 
+  <section class="band">
+    <div class="wrap split dues-row">
+      <div><p class="for">Bill</p><h2>Packages, dues and receipts</h2><p class="sub">Sessions used and balance due, on every visit. Numbered receipts on Solo and above.</p><p class="more left"><a href="/physiotherapy-billing-software/">Billing software</a></p></div>
+      <Shot src={billing} alt="Visit on a ₹7,000 package: session 1 of 10, with ₹4,000 still to collect" />
+    </div>
+  </section>
+
   <section class="band deep">
     <div class="wrap">
-      <div class="say"><h2>Know how your clinic is doing</h2><p>What you keep each month, how each therapist is doing, and what brings patients in.</p></div>
+      <div class="say"><p class="for">Review</p><h2>Your clinic’s performance, at a glance</h2><p>Monthly profit, therapist performance and referral sources.</p></div>
       <div class="insights swipe">
-        <div><h3>What you keep</h3><p>Revenue, less pay and overheads. On Practice Pro.</p><Shot src={profit} phone={profitPhone} alt="Monthly profit for November: ₹2,35,200 revenue, less ₹1,09,000 for the team and ₹62,000 of overheads, leaves ₹64,200" /></div>
-        <div><h3>What brings patients in</h3><p>Every referral source, compared.</p><Shot src={referrals} phone={referralsPhone} alt="Referral sources: word of mouth 31%, doctor referral 31%, online 19%, hospital referral 10%, walk-in 9%" /></div>
-        <div class="wide"><h3>How each therapist is doing</h3><p>Visits, hours used, repeat visits and earnings. On Practice and above.</p><Shot src={teamNumbers} phone={teamNumbersPhone} alt="Team performance for four therapists: visits a day, utilisation, repeat visits, packages and net share" /></div>
+        <div><h3>Monthly profit</h3><p>After salaries and overheads. On Practice Pro.</p><Shot src={profit} phone={profitPhone} alt="Monthly profit for November: ₹2,35,200 revenue, less ₹1,09,000 for the team and ₹62,000 of overheads, leaves ₹64,200" /></div>
+        <div><h3>Referral sources</h3><p>Where your new patients come from.</p><Shot src={referrals} phone={referralsPhone} alt="Referral sources: word of mouth 31%, doctor referral 31%, online 19%, hospital referral 10%, walk-in 9%" /></div>
+        <div class="wide"><h3>Therapist performance</h3><p>Visits, utilisation, repeat visits and earnings. On Practice and above.</p><Shot src={teamNumbers} phone={teamNumbersPhone} alt="Team performance for four therapists: visits a day, utilisation, repeat visits, packages and net share" /></div>
       </div>
     </div>
   </section>
 
   <section class="band raised" id="security">
     <div class="wrap">
-      <div class="say"><h2>Your patients’ records, protected</h2><p>Protection is built into the database itself, not only the screens.</p></div>
+      <div class="say"><h2>Your patients’ records, protected</h2><p>Access rules are enforced by the database, not only the app.</p></div>
       <div class="guard">
         <div class="how"><h3>How it is protected</h3><dl>{protection.map(([name, what, short]) => <div><dt>{name}</dt><dd><span class="long">{what}</span><span class="short-text">{short}</span></dd></div>)}</dl></div>
         <details class="fold" open><summary><h3>Who can access what</h3></summary><dl>{access.map(([who, what]) => <div><dt>{who}</dt><dd>{what}</dd></div>)}</dl></details>
@@ -212,7 +198,7 @@ const progress = [
 
   <section class="band" id="plans">
     <div class="wrap">
-      <div class="say"><h2>A plan for how you practise</h2><p>Prices when billed {NUMBERS.yearlyOffered ? 'yearly' : 'monthly'}.</p></div>
+      <div class="say"><h2>A plan for how you practise</h2><p>Monthly prices{NUMBERS.yearlyOffered ? ', billed yearly' : ''}.</p></div>
       <ul class="plans">
         {PLANS.map((p) => (
           <li><a href="/pricing/"><h3>{p.name}</h3><p class="price">{p.monthly ? <>{rupees(NUMBERS.yearlyOffered ? p.yearly : p.monthly)} <small>a month</small></> : 'Free'}</p><p>{p.who}</p></a></li>
@@ -220,6 +206,21 @@ const progress = [
       </ul>
       <p class="more"><a href="/pricing/">Compare plans</a></p>
     </div>
+  </section>
+
+  <section class="band raised">
+    <div class="wrap">
+      <div class="say"><h2>Free FM chart</h2><p>Grade the points, find the pattern, plan the sequence. No account needed.</p></div>
+      <div class="fm-pics swipe">
+      <Shot class="fm-grid" src={fmGrid} phone={fmGridPhone} alt="Palpation grid for scapula, shoulder and elbow with graded and treated points on both sides" />
+      <Shot class="fm-seq" src={fmSeq} phone={fmSeqPhone} alt="Detected pattern, an anterior sequence on the right, with points in treatment order" />
+      </div>
+      <p class="act center"><a class="btn" href="/fm/">Open the FM chart</a></p>
+    </div>
+  </section>
+
+  <section class="next">
+    <p class="wrap"><b>Coming soon:</b> home exercises, return to sport testing and inpatient care. <a href="/modules/">See the modules</a></p>
   </section>
 
   <section class="band deep last">
