@@ -19,7 +19,7 @@ const steps = [
   { src: day, title: 'Book the visit', text: 'See your whole day. From Solo, patients can book online too.', alt: 'Day schedule with Meera Nair at 9:30 AM' },
   { src: tap, title: 'Write the note', text: 'Tap what you find. TheraNet writes the sentences.', alt: 'Pain and stiffness chosen from a list of symptoms', note: 'Right shoulder pain and stiffness for 3\u00a0months.' },
   { src: progress, title: 'See the progress', text: 'Last visit’s result sits beside today’s.', alt: 'Shoulder flexion 145 degrees today, 95 degrees last time' },
-  { src: bill, title: 'Bill and get paid', text: 'Collect the payment, give a numbered bill, or send a WhatsApp reminder. Bills are from Solo.', alt: 'Unpaid ₹800 visit with its options: give bill, send WhatsApp reminder, set follow-up, edit visit, split revenue and delete' },
+  { src: bill, title: 'Bill and get paid', link: '/physiotherapy-billing-software/', text: 'Collect the payment, give a numbered bill, or send a WhatsApp reminder. Bills are from Solo.', alt: 'Unpaid ₹800 visit with its options: give bill, send WhatsApp reminder, set follow-up, edit visit, split revenue and delete' },
 ];
 const yearly = NUMBERS.yearlyOffered;
 const soloUnlimited = NUMBERS.plans.solo.limits.visitsPerMonth === null;
@@ -85,7 +85,7 @@ const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(
     <div class="wrap">
       <h2>How it works</h2>
       <p class="sub">A visit, from booking to bill.</p>
-      <ol class="steps">{steps.map((s) => <li><div class="pic"><Shot src={s.src} alt={s.alt} />{s.note && <p class="written-note"><b>Chief complaint</b>{s.note}</p>}</div><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+      <ol class="steps">{steps.map((s) => <li><div class="pic"><Shot src={s.src} alt={s.alt} />{s.note && <p class="written-note"><b>Chief complaint</b>{s.note}</p>}</div><h3>{s.title}</h3><p>{s.text}</p>{s.link && <p><a href={s.link}>Billing software</a></p>}</li>)}</ol>
       <p class="start"><a class="btn" href={signUpLink('lite')}>Start free</a><span>Sign up and begin on Starter. If you chose a paid plan, pay by UPI and we’ll switch it on.</span></p>
     </div>
   </section>

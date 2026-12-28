@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+import offline from '../assets/offline.webp';
+import { FREE_VISITS } from '../plans';
+import { signUpLink } from '../site';
+
+const does = [
+  ['Today’s visits', 'Home visits in time order, with the address, condition and therapist.'],
+  ['One tap away', 'Call, WhatsApp, copy the address or open it in Maps.'],
+  ['No signal? Keep going', 'Visits and notes save on your phone and sync when you’re back online.'],
+  ['Notes at the bedside', 'Tap what you find, and TheraNet writes the sentences.'],
+];
+const questions = [
+  ['Is it for a freelance physiotherapist?', 'Yes. Starter is free and made for one therapist with a few patients.'],
+  ['Does it plan my route or track my location?', 'No. It opens the address in your maps app.'],
+];
+---
+
+<Page title="Physiotherapy home visit software that works offline | TheraNet" description="Run physiotherapy home visits from your phone: today’s list, addresses, notes and payments, even without signal. Free plan for freelancers.">
+  <section class="modules">
+    <div class="wrap">
+      <h1>Home visits, run from your phone</h1>
+      <p class="sub">Your day’s addresses, notes and payments, with or without signal.</p>
+      <p class="act"><a class="btn" href={signUpLink('lite')}>Start free</a><a href="/pricing/">See pricing</a></p>
+      <figure class="lead tall"><img src={offline.src} width={offline.width} height={offline.height} alt="Three home visits today on a phone that is offline, each with address, call and arrived buttons" /></figure>
+      <div class="mods">{does.map(([name, what]) => <article class="mod"><div><h3>{name}</h3><p>{what}</p></div></article>)}</div>
+      <dl class="asks">{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      <p class="more">Free for good, up to {FREE_VISITS} visits a month.</p>
+    </div>
+  </section>
+</Page>
