@@ -24,12 +24,13 @@ const inShort = (l: PlanLimits) =>
 
 /** Rupees a month: `yearly` when paid once a year, `monthly` when paid each month. 0 is free. `code` is the app's name for the plan. */
 const plan = (name: string, code: PlanCode, who: string) => ({ name, code, who, ...NUMBERS.plans[code], limits: inShort(NUMBERS.plans[code].limits) });
-const { lite, clinic } = NUMBERS.plans;
+const { lite, clinic, clinic_plus } = NUMBERS.plans;
+const proTeam = clinic_plus.limits.therapists === null ? 'at any team size' : `for up to ${clinic_plus.limits.therapists} therapists`;
 export const PLANS = [
   plan('Starter', 'lite', 'Students, and freelancers with a few patients'),
   plan('Solo', 'solo', 'Freelancers, home care and one-person clinics'),
   plan('Practice', 'clinic', `Clinics with 2 to ${clinic.limits.therapists} therapists`),
-  plan('Practice Pro', 'clinic_plus', 'Run your clinic without being there. Control and profit in view, at any team size'),
+  plan('Practice Pro', 'clinic_plus', `Run your clinic without being there. Control and profit in view, ${proTeam}`),
 ];
 
 const YEARLY = NUMBERS.yearlyOffered;

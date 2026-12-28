@@ -7,12 +7,14 @@ import '@fontsource/ibm-plex-sans/latin-600.css';
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Share from '../components/Share.astro';
-import { LINKS, NAV, SITE } from '../site';
-const { title = SITE.title, description = SITE.description } = Astro.props;
+import { CONTACT, LINKS, NAV, SITE } from '../site';
+/** `schema`: extra structured data for this page, such as its questions and answers. */
+const { title = SITE.title, description = SITE.description, schema } = Astro.props as { title?: string; description?: string; schema?: object };
 /** Tells search engines what TheraNet is. Only facts that are on the page. */
 const about = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: SITE.name, url: `${SITE.url}/`, description: SITE.description,
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  publisher: { '@type': 'Organization', name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/apple-touch-icon.png`, email: CONTACT.email, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT.email, areaServed: 'IN' } },
 };
 ---
 
@@ -23,6 +25,7 @@ const about = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Share title={title} description={description} />
     {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(about)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <meta name="theme-color" content="#0c1516" />
     {!SITE.launched && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png?v=2" />
