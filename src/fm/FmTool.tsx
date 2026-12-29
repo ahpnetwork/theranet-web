@@ -10,6 +10,7 @@ import type { Patient } from './store';
 
 const pill = 'min-h-11 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--ink)] hover:border-[var(--teal)]';
 const primary = 'min-h-11 rounded-full bg-[var(--teal)] px-5 text-sm font-semibold text-white hover:bg-[var(--teal-strong)]';
+const outline = 'min-h-11 rounded-[10px] border border-[var(--teal)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--teal)] hover:bg-[var(--paper)]';
 const danger = 'min-h-11 rounded-full border border-[var(--rust)] px-4 text-sm font-semibold text-[var(--rust-text)] hover:bg-[var(--rust-light)]';
 const input = 'mt-1 block min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-base';
 const card = 'rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 tab:p-6';
@@ -167,6 +168,7 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
     setOpen(null);
   }
   function backup() {
+    if (!patients?.length) { setMessage('There are no charts to back up yet.'); return; }
     const url = URL.createObjectURL(store.backupFile(patients!));
     Object.assign(document.createElement('a'), { href: url, download: `fm-chart-backup-${store.today()}.json` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
@@ -280,17 +282,17 @@ export default function FmTool({ picture }: { picture?: { wide: string; narrow: 
         </section>
       )}
       <section className={card}>
-        <h2 className="font-display text-lg font-semibold">Your charts stay on this device</h2>
-        <p className="mt-2 text-[var(--muted)]">Saved only in this browser, on this device, and never sent anywhere. Clearing it, or a long break in Safari, can delete them, so download a backup often.</p>
+        <h2 className="font-display text-lg font-semibold">Back up your charts</h2>
+        <p className="mt-2 text-[var(--muted)]">Clearing the browser’s data, private browsing, a long break in Safari, or losing or resetting the device deletes them for good, so download a backup often.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="button" className={pill} disabled={!patients.length} onClick={backup}>Download backup</button>
-          <label className={`${pill} inline-flex cursor-pointer items-center focus-within:outline-2`}>Restore a backup
+          <button type="button" className={outline} onClick={backup}>Download backup</button>
+          <label className={`${outline} inline-flex cursor-pointer items-center focus-within:outline-2`}>Restore a backup
             <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => { void restore(e.target.files?.[0]); e.target.value = ''; }} />
           </label>
           {patients.length > 0 && <span className="text-sm text-[var(--muted)]">{backedUp ? `Last backup ${dmy(backedUp.slice(0, 10))}` : 'No backup yet'}</span>}
         </div>
         <p role="status" className="mt-2 text-sm">{message}</p>
-        <p className="mt-2 text-sm text-[var(--muted)]">The backup file holds patient details and isn’t locked. Keep it safe, and restore it to move devices.</p>
+        <p className="mt-2 text-sm text-[var(--muted)]">The backup file holds patient details and isn’t encrypted. Keep it safe, and restore it to move devices.</p>
       </section>
     </div>
   );

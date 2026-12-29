@@ -21,7 +21,7 @@ function Rows({ title, segments, cells }: { title: string; segments: readonly Fm
             const c = at.get(cellKey({ segment, side, plane }));
             return (
               <td key={side + plane} className={`${edge} ${cf ? 'cf' : ''} ${gradeTone(c?.grade)}`}>
-                {c && <><b>{c.grade}{c.treated && ' ✓'}</b>{c.post !== undefined && <small>→ {c.post}</small>}</>}
+                {c && <><b>{c.grade}{c.treated && <span className="tick"> ✓</span>}</b>{c.post !== undefined && <small>→ {c.post}</small>}</>}
               </td>
             );
           })}
