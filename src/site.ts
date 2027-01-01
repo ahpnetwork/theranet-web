@@ -42,7 +42,7 @@ export const LEGAL_UPDATED = '28 December 2026';
 /** The Terms changed after the privacy page. Set it to the day this goes live. */
 export const TERMS_UPDATED = '2 January 2027';
 /** At least 30 days after clinic admins are emailed about it, as the Terms promise. */
-export const UNUSED_CLINICS_FROM = '10 February 2027';
+export const UNUSED_CLINICS_FROM = '1 February 2027';
 
 if (SITE.launched && Object.values(LEGAL).includes(null)) throw new Error('Fill in LEGAL in src/site.ts before launch.');
 
