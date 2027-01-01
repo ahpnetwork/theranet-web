@@ -1,15 +1,15 @@
 ---
 import Page from './Page.astro';
 import { LEGAL_UPDATED, SITE } from '../site';
-interface Props { title: string; description: string; short: string[] }
-const { title, description, short } = Astro.props;
+interface Props { title: string; description: string; short: string[]; /** When it changed on another day than the other legal page. */ updated?: string }
+const { title, description, short, updated = LEGAL_UPDATED } = Astro.props;
 ---
 
 <Page title={`${title} | ${SITE.name}`} description={description}>
   <article class="wrap legal">
     {!SITE.launched && <p class="draft"><b>Draft.</b> Not yet checked by a lawyer.</p>}
     <h1>{title}</h1>
-    <p class="updated">Last updated {LEGAL_UPDATED}</p>
+    <p class="updated">Last updated {updated}</p>
     <section class="short"><h2>In short</h2><ul>{short.map((s) => <li>{s}</li>)}</ul></section>
     <slot />
   </article>
