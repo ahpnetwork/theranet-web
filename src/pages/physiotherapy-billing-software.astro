@@ -1,32 +1,43 @@
 ---
 import Shot from '../components/Shot.astro';
-import Page from '../layouts/Page.astro';
+import Landing from '../components/Landing.astro';
 import bill from '../assets/bill-step.webp';
-import { FREE_VISITS, FROM_PRICE, NUMBERS } from '../plans';
-import { signUpLink } from '../site';
+import billing from '../assets/billing.webp';
+import { FROM_PRICE, NUMBERS } from '../plans';
 
+const billed = NUMBERS.yearlyOffered ? ' billed yearly' : '';
 const does = [
   ['Numbered bills', 'Give a bill or receipt, then print it, save it as PDF or send it on WhatsApp.'],
   ['UPI at the desk', 'Show your own UPI QR with the amount to pay.'],
-  ['Packages', 'See sessions used and left, so renewals aren’t missed.'],
+  ['Packages', 'See sessions used and left on every visit, so renewals aren’t missed.'],
   ['Part payments and dues', 'Know who still owes, and send a WhatsApp reminder.'],
-];
+  ['Daily cash book', 'Every payment of the day in one place, at the front desk or on your phone.'],
+  ['Hospital revenue share', 'Your partner hospital’s share of every visit, with a monthly settlement. From Solo.'],
+] as const;
+const steps = [
+  ['Log the visit', 'The visit is the bill’s starting point, so nothing is typed twice.'],
+  ['Take the payment', 'In full or in part. A package session counts down by itself.'],
+  ['Give the bill', 'A numbered bill or receipt to print, save as PDF or send on WhatsApp.'],
+  ['Follow up on dues', 'See who still owes and send a reminder on WhatsApp.'],
+] as const;
 const questions = [
-  ['Is billing free?', `Packages, part payments, dues and the cash book are on every plan. Numbered bills and receipts are from Solo, ${FROM_PRICE} a month${NUMBERS.yearlyOffered ? ' billed yearly' : ''}.`],
+  ['Is billing free?', `Packages, part payments, dues and the cash book are on every plan. Numbered bills and receipts are from Solo, ${FROM_PRICE} a month${billed}.`],
   ['Does TheraNet take a cut of what patients pay?', 'No. Patients pay you directly, and TheraNet never handles that money or takes a share.'],
-];
+  ['Can patients pay by UPI?', 'Yes. Show your own UPI QR with the amount, and the money goes straight to your account.'],
+  ['Does billing work without internet?', 'Visits and payments save on your device and sync later. Numbered bills need a connection.'],
+  ['Can I bring in past visits?', 'Yes. Import them from Excel, and download your visits, bills and payments any time.'],
+] as const;
+const related = [['/physiotherapy-emr-software/', 'Assessments and notes'], ['/physiotherapy-appointment-software/', 'Appointments'], ['/pricing/', 'Pricing']] as const;
 ---
 
-<Page title="Physiotherapy billing software: bills, packages and dues | TheraNet" description="Bills and receipts, session packages, part payments and dues for physiotherapists and clinics. Send on WhatsApp or print. Start free.">
-  <section class="modules">
-    <div class="wrap">
-      <h1>Physiotherapy billing that follows the visit</h1>
-      <p class="sub">Log the visit, take the payment, give the bill. No second register.</p>
-      <p class="act"><a class="btn" href={signUpLink('lite')}>Start free</a><a href="/pricing/">See pricing</a></p>
-      <figure class="lead"><Shot src={bill} alt="An unpaid ₹800 visit with options to give a bill, send a WhatsApp reminder or set a follow-up" /></figure>
-      <div class="mods">{does.map(([name, what]) => <article class="mod"><div><h3>{name}</h3><p>{what}</p></div></article>)}</div>
-      <dl class="asks">{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
-      <p class="more">Free for good, up to {FREE_VISITS} visits a month.</p>
-    </div>
-  </section>
-</Page>
+<Landing
+  title="Physiotherapy billing software: bills, packages and dues | TheraNet"
+  description="Bills and receipts, session packages, part payments and dues for physiotherapists and clinics. UPI at the desk, send on WhatsApp or print. Start free."
+  crumb="Billing"
+  heading="Physiotherapy billing that follows the visit"
+  sub="Log the visit, take the payment, give the bill. No second register."
+  {does} {steps} stepsTitle="From visit to bill" {questions} {related}
+>
+  <figure class="lead"><Shot src={bill} alt="An unpaid ₹800 visit with options to give a bill, send a WhatsApp reminder or set a follow-up" /></figure>
+  <figure class="lead"><Shot src={billing} alt="Visit on a ₹7,000 package: session 1 of 10, with ₹4,000 still to collect" /></figure>
+</Landing>

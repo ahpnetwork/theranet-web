@@ -1,0 +1,41 @@
+---
+import Shot from '../components/Shot.astro';
+import Landing from '../components/Landing.astro';
+import booking from '../assets/booking.webp';
+import schedule from '../assets/schedule.webp';
+import schedulePhone from '../assets/schedule-phone.webp';
+
+const does = [
+  ['The whole team’s day', 'Every therapist’s schedule side by side, on one screen.'],
+  ['Online booking', 'Patients ask for a free time on your booking page, and you confirm it. From Solo.'],
+  ['Your link, where patients look', 'Add your booking link to Google Maps or your website.'],
+  ['Waitlist', 'Keep a list of patients waiting for a time.'],
+  ['Reminders on WhatsApp', 'Send patients a reminder of their visit from the app.'],
+  ['Front desk logins', 'Reception books, bills and collects. Front desk logins are included from Solo.'],
+] as const;
+const steps = [
+  ['A patient asks for a time', 'On your booking page, or by phone to the front desk.'],
+  ['You confirm it', 'The visit goes on the therapist’s schedule.'],
+  ['Remind the patient', 'Send a WhatsApp reminder before the visit.'],
+  ['Log the visit', 'Notes and payment follow from the same appointment.'],
+] as const;
+const questions = [
+  ['Is online booking included?', 'Yes, from Solo. Patients ask for a free time, and you confirm it, so nothing is booked without you.'],
+  ['Can patients book from Google Maps?', 'Yes. Add your booking link to your Google Maps listing or your website.'],
+  ['Are reminders sent automatically?', 'You send them on WhatsApp from the app, so you choose who gets one and when.'],
+  ['Can my front desk manage the schedule?', 'Yes. Front desk logins can book, bill and collect. They can open and print completed notes, not write them.'],
+] as const;
+const related = [['/physiotherapy-emr-software/', 'Assessments and notes'], ['/physiotherapy-billing-software/', 'Billing'], ['/modules/', 'Modules']] as const;
+---
+
+<Landing
+  title="Physiotherapy appointment and online booking software | TheraNet"
+  description="Appointments for physiotherapy clinics: every therapist’s schedule on one screen, online booking from Google Maps, a waitlist and WhatsApp reminders."
+  crumb="Appointments"
+  heading="Appointments and online booking for physiotherapy clinics"
+  sub="Every therapist’s day on one screen, and booking requests you confirm."
+  {does} {steps} stepsTitle="From request to visit" {questions} {related}
+>
+  <figure class="lead"><Shot src={schedule} phone={schedulePhone} alt="Day schedule with a colour for each of four therapists and their appointments" /></figure>
+  <figure class="lead tall"><img src={booking.src} width={booking.width} height={booking.height} alt="Clinic booking page on a patient’s phone, showing days and free times" loading="lazy" /></figure>
+</Landing>

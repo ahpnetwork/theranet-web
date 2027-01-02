@@ -1,31 +1,37 @@
 ---
-import Page from '../layouts/Page.astro';
+import Landing from '../components/Landing.astro';
 import offline from '../assets/offline.webp';
-import { FREE_VISITS } from '../plans';
-import { signUpLink } from '../site';
 
 const does = [
   ['Today’s visits', 'Home visits in time order, with the address, condition and therapist.'],
   ['One tap away', 'Call, WhatsApp, copy the address or open it in Maps.'],
   ['No signal? Keep going', 'Visits and notes save on your phone and sync when you’re back online.'],
   ['Notes at the bedside', 'Tap what you find, and TheraNet writes the sentences.'],
-];
+  ['Payments at the door', 'Take a part payment, count down a package and see what’s still due.'],
+  ['Reminders on WhatsApp', 'Remind patients of their visit or a payment due, from your phone.'],
+] as const;
+const steps = [
+  ['Open today’s list', 'Your home visits in time order, each with its address.'],
+  ['Get there', 'Open the address in your maps app, or call the patient on the way.'],
+  ['Assess and write the note', 'Tap your findings at the bedside, even with no signal.'],
+  ['Take the payment', 'Log what was paid, and it syncs when you’re back online.'],
+] as const;
 const questions = [
-  ['Is it for a freelance physiotherapist?', 'Yes. Starter is free and made for one therapist with a few patients.'],
+  ['Is it for a freelance physiotherapist?', 'Yes. Starter is free and made for one therapist with a few patients. Solo suits freelancers and home care with more visits.'],
   ['Does it plan my route or track my location?', 'No. It opens the address in your maps app.'],
-];
+  ['What works without signal?', 'Visits and notes save on your phone and sync later. Numbered bills need a connection.'],
+  ['Can a clinic send its team on home visits?', 'Yes. Every therapist’s visits sit on the clinic’s schedule, side by side.'],
+] as const;
+const related = [['/physiotherapy-emr-software/', 'Assessments and notes'], ['/physiotherapy-billing-software/', 'Billing'], ['/pricing/', 'Pricing']] as const;
 ---
 
-<Page title="Physiotherapy home visit software that works offline | TheraNet" description="Run physiotherapy home visits from your phone: today’s list, addresses, notes and payments, even without signal. Free plan for freelancers.">
-  <section class="modules">
-    <div class="wrap">
-      <h1>Home visits, run from your phone</h1>
-      <p class="sub">Your day’s addresses, notes and payments, with or without signal.</p>
-      <p class="act"><a class="btn" href={signUpLink('lite')}>Start free</a><a href="/pricing/">See pricing</a></p>
-      <figure class="lead tall"><img src={offline.src} width={offline.width} height={offline.height} alt="Three home visits today on a phone that is offline, each with address, call and arrived buttons" /></figure>
-      <div class="mods">{does.map(([name, what]) => <article class="mod"><div><h3>{name}</h3><p>{what}</p></div></article>)}</div>
-      <dl class="asks">{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
-      <p class="more">Free for good, up to {FREE_VISITS} visits a month.</p>
-    </div>
-  </section>
-</Page>
+<Landing
+  title="Physiotherapy home visit software that works offline | TheraNet"
+  description="Run physiotherapy home visits from your phone: today’s list, addresses, notes and payments, even without signal. Free plan for freelancers."
+  crumb="Home visits"
+  heading="Home visits, run from your phone"
+  sub="Your day’s addresses, notes and payments, with or without signal."
+  {does} {steps} stepsTitle="A home visit, step by step" {questions} {related}
+>
+  <figure class="lead tall"><img src={offline.src} width={offline.width} height={offline.height} alt="Three home visits today on a phone that is offline, each with address, call and arrived buttons" /></figure>
+</Landing>
