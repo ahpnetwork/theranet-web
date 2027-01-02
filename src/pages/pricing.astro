@@ -7,7 +7,8 @@ import day from '../assets/day.webp';
 import tap from '../assets/note-step.webp';
 import progress from '../assets/progress-step.webp';
 import { FEATURES, FREE_VISITS, FROM_PRICE, LIMITS, NUMBERS, PLANS, QUESTIONS, SOON, rupees, type Row } from '../plans';
-import { signUpLink } from '../site';
+import { breadcrumbSchema, faqSchema, graph } from '../seo';
+import { SITE, signUpLink } from '../site';
 
 const groups: { title: string; rows: Row[] }[] = [
   { title: 'Limits', rows: LIMITS },
@@ -26,11 +27,20 @@ const soloUnlimited = NUMBERS.plans.solo.limits.visitsPerMonth === null;
 const clinicFrom = rupees(yearly ? PLANS[2].yearly : PLANS[2].monthly);
 const description = `Free for good up to ${FREE_VISITS} visits a month. Solo${soloUnlimited ? ', with unlimited visits,' : ''} is ${FROM_PRICE} a month, and clinic plans for teams start at ${clinicFrom}${yearly ? ', billed yearly' : ''}. Prices in rupees, pay by UPI.`;
 /** Tells search engines the questions and answers below. Only what is on the page. */
-const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: QUESTIONS.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+/** Each plan's price as shown on the page: the monthly price, or the yearly price per month while it's offered. */
+const offers = PLANS.map((p) => {
+  const perMonth = yearly && p.yearly ? p.yearly : p.monthly;
+  return {
+    '@type': 'Offer', name: p.name, price: String(perMonth), priceCurrency: 'INR', url: `${SITE.url}/pricing/`,
+    ...(perMonth ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: String(perMonth), priceCurrency: 'INR', unitText: 'MONTH', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } } : {}),
+  };
+});
+const app = { '@type': 'SoftwareApplication', name: SITE.name, url: `${SITE.url}/`, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', offers };
+const schema = graph(faqSchema(QUESTIONS as [string, string][]), app, breadcrumbSchema('Pricing', '/pricing/'));
 const saving = Math.max(...PLANS.filter((p) => p.monthly).map((p) => Math.floor(100 - (p.yearly / p.monthly) * 100)));
 ---
 
-<Page title="Physiotherapy software pricing: free plan, solo and clinic plans | TheraNet" description={description} schema={faq}>
+<Page title="Physiotherapy software pricing: free plan, solo and clinic plans | TheraNet" description={description} schema={schema}>
   <section class="pricing">
     <div class="wrap">
       <div class="pricing-head">

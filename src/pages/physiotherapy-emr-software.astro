@@ -1,0 +1,43 @@
+---
+import Shot from '../components/Shot.astro';
+import Landing from '../components/Landing.astro';
+import report from '../assets/report.webp';
+import reportPhone from '../assets/report-phone.webp';
+import story from '../assets/story.webp';
+import storyPhone from '../assets/story-phone.webp';
+
+const does = [
+  ['Assessments made for physiotherapy', 'Body chart, range of motion, MMT and dynamometer readings, special tests, red flags and outcome scores.'],
+  ['You tap, it writes', 'Choose what you find, and TheraNet writes the complaint and history in clear clinical sentences.'],
+  ['History carries forward', 'The history and complaint come forward to the follow-up, so you don’t rewrite them at every visit.'],
+  ['Progress beside today', 'Last visit’s result sits beside today’s, and a re-assessment shows the change since the first visit.'],
+  ['Notes become the report', 'Print the assessment, session log or patient summary for the patient, surgeon or insurer. From Solo.'],
+  ['Records kept safe', 'Each login sees only what its role allows, every edit is logged, and the database is in Mumbai, India.'],
+] as const;
+const steps = [
+  ['Assess', 'Mark symptoms on the body chart and record range, strength and special tests.'],
+  ['Document', 'Tap your findings. TheraNet writes the sentences and tables.'],
+  ['Treat and log the visit', 'Each session’s note is added to the same record.'],
+  ['Re-assess and report', 'Compare with the first visit, then print the report.'],
+] as const;
+const questions = [
+  ['Does it work on a phone or tablet?', 'Yes. TheraNet works on your phone, tablet or computer, and visits and notes save on your device when the signal drops.'],
+  ['Which measures can I record?', 'Range of motion, manual muscle testing, readings from any handheld dynamometer, special tests, red flags and outcome scores such as SPADI.'],
+  ['Who can see a patient’s records?', 'Only your clinic. Each login can do only what its role allows, and other clinics can’t see your patients.'],
+  ['Where are the records stored?', 'In a database in Mumbai, India, encrypted at rest and in transit. You can download your patient records at any time.'],
+  ['Can I bring in my old records?', 'Yes. Import past visits from Excel.'],
+] as const;
+const related = [['/physiotherapy-appointment-software/', 'Appointments'], ['/physiotherapy-billing-software/', 'Billing'], ['/fm/', 'Free FM chart']] as const;
+---
+
+<Landing
+  title="Physiotherapy EMR software: assessments, notes and reports | TheraNet"
+  description="Physiotherapy EMR for assessments, session notes and reports: body chart, range of motion, strength and special tests. You tap, it writes. Start free."
+  crumb="Assessments and notes"
+  heading="Physiotherapy notes that write themselves"
+  sub="Assess on the body chart, tap your findings, and get clear clinical notes and reports."
+  {does} {steps} stepsTitle="From first visit to report" {questions} {related}
+>
+  <figure class="lead"><Shot src={story} phone={storyPhone} alt="Symptoms, onset, duration and episode chosen by tapping" /></figure>
+  <figure class="lead"><Shot src={report} phone={reportPhone} alt="Printed re-assessment with key findings, body map, range of motion and strength for both sides" /></figure>
+</Landing>

@@ -40,7 +40,7 @@ const about = {
         <p class="about"><b>{SITE.name}</b>Physiotherapy clinic software and EMR.</p>
         <nav aria-label="Footer">
           <div><h2>Product</h2>{NAV.filter((l) => l.href !== '/contact/').map((l) => <a href={l.href}>{l.label}</a>)}</div>
-          <div><h2>Explore</h2><a href="/fm/">Free FM chart</a><a href="/physiotherapy-billing-software/">Billing</a><a href="/physiotherapy-home-visit-software/">Home visits</a></div>
+          <div><h2>Explore</h2><a href="/physiotherapy-emr-software/">Assessments and notes</a><a href="/physiotherapy-appointment-software/">Appointments</a><a href="/physiotherapy-billing-software/">Billing</a><a href="/physiotherapy-home-visit-software/">Home visits</a><a href="/physiotherapy-software-india/">For clinics in India</a><a href="/fm/">Free FM chart</a></div>
           <div><h2>Company</h2><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href={LINKS.signIn}>Sign in</a></div>
         </nav>
         <p class="note">App screens are real; the clinic and patients shown are invented.</p>

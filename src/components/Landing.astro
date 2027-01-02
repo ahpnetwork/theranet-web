@@ -1,0 +1,49 @@
+---
+/**
+ * A page for one thing people search for: what it does, how a visit goes, questions, and where to read on.
+ * Every sentence must stay true of the app; the questions also go to search engines as they are.
+ */
+import Page from '../layouts/Page.astro';
+import { FREE_VISITS } from '../plans';
+import { breadcrumbSchema, faqSchema, graph, type QA } from '../seo';
+import { signUpLink } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Short name for the breadcrumb, such as "Billing". */
+  crumb: string;
+  heading: string;
+  sub: string;
+  does: readonly (readonly [string, string])[];
+  steps?: readonly (readonly [string, string])[];
+  stepsTitle?: string;
+  questions: readonly QA[];
+  /** Other pages to read next: [address, words]. */
+  related: readonly (readonly [string, string])[];
+}
+const { title, description, crumb, heading, sub, does, steps, stepsTitle = 'How it works', questions, related } = Astro.props;
+const schema = graph(faqSchema(questions), breadcrumbSchema(crumb, Astro.url.pathname));
+---
+
+<Page title={title} description={description} schema={schema}>
+  <section class="modules landing">
+    <div class="wrap">
+      <h1>{heading}</h1>
+      <p class="sub">{sub}</p>
+      <p class="act"><a class="btn" href={signUpLink('lite')}>Start free</a><a href="/pricing/">See pricing</a></p>
+      <slot />
+      <div class="mods">{does.map(([name, what]) => <article class="mod"><div><h3>{name}</h3><p>{what}</p></div></article>)}</div>
+      {steps && (
+        <>
+          <h2>{stepsTitle}</h2>
+          <ol class="flow">{steps.map(([name, what]) => <li><h3>{name}</h3><p>{what}</p></li>)}</ol>
+        </>
+      )}
+      <h2>Questions</h2>
+      <dl class="asks">{questions.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+      <p class="more">Free for good, up to {FREE_VISITS} visits a month.</p>
+      <nav class="read-on" aria-label="Read on"><span>Read on:</span>{related.map(([href, words]) => <a href={href}>{words}</a>)}</nav>
+    </div>
+  </section>
+</Page>

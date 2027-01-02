@@ -1,0 +1,35 @@
+---
+import Shot from '../components/Shot.astro';
+import Landing from '../components/Landing.astro';
+import billing from '../assets/billing.webp';
+import { FREE_VISITS, FROM_PRICE, NUMBERS } from '../plans';
+
+const billed = NUMBERS.yearlyOffered ? ', billed yearly' : '';
+const does = [
+  ['Prices in rupees', `Free for good up to ${FREE_VISITS} visits a month. Paid plans from ${FROM_PRICE} a month${billed}.`],
+  ['Pay by UPI', 'Pay for your plan by UPI, and show patients your own UPI QR at the desk.'],
+  ['WhatsApp built in', 'Send bills, visit reminders and payment reminders on WhatsApp.'],
+  ['Works on a weak connection', 'Visits and notes save on your device and sync when the signal is back.'],
+  ['Data stored in India', 'The database is in Mumbai, encrypted, with each clinic’s records kept apart.'],
+  ['Hospital revenue share', 'Working inside a hospital? See each side’s share of every visit, settled monthly. From Solo.'],
+] as const;
+const questions = [
+  ['How do I pay for TheraNet?', 'By UPI. Choose a plan and create your account, and we’ll show you how to pay. You’re on Starter until your payment reaches us.'],
+  ['Is GST added to the price?', 'We don’t add GST at the moment.'],
+  ['Where is my clinic’s data stored?', 'In Mumbai, India. You can download your patient records at any time.'],
+  ['Is there a free plan?', `Yes. Starter is free for good, for one therapist and up to ${FREE_VISITS} visits a month.`],
+  ['I have more than one clinic. Can I use one login?', 'Yes. One login opens all your clinics, and each keeps its own plan, patients and records.'],
+] as const;
+const related = [['/pricing/', 'Pricing'], ['/physiotherapy-emr-software/', 'Assessments and notes'], ['/physiotherapy-appointment-software/', 'Appointments']] as const;
+---
+
+<Landing
+  title="Physiotherapy software for clinics in India | TheraNet"
+  description="Physiotherapy clinic software made in India: prices in rupees, pay by UPI, WhatsApp bills and reminders, works on weak connections, data stored in Mumbai."
+  crumb="Physiotherapy software in India"
+  heading="Physiotherapy software made for clinics in India"
+  sub="Rupee prices, UPI, WhatsApp and data kept in India, built by a physiotherapist in Hyderabad."
+  {does} {questions} {related}
+>
+  <figure class="lead"><Shot src={billing} alt="Visit on a ₹7,000 package: session 1 of 10, with ₹4,000 still to collect" /></figure>
+</Landing>
