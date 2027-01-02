@@ -4,7 +4,7 @@ import Landing from '../components/Landing.astro';
 import billing from '../assets/billing.webp';
 import { FREE_VISITS, FROM_PRICE, NUMBERS } from '../plans';
 
-const billed = NUMBERS.yearlyOffered ? ' billed yearly' : '';
+const billed = NUMBERS.yearlyOffered ? ', billed yearly' : '';
 const does = [
   ['Prices in rupees', `Free for good up to ${FREE_VISITS} visits a month. Paid plans from ${FROM_PRICE} a month${billed}.`],
   ['Pay by UPI', 'Pay for your plan by UPI, and show patients your own UPI QR at the desk.'],
